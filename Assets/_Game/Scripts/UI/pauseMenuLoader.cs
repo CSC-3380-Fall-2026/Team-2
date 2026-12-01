@@ -13,7 +13,7 @@ public class pauseMenuLoader {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] 
     private static void Initialize() {
         SceneManager.sceneLoaded -= onSceneLoaded;
-        pauseMenu = findLoadedPrefab();
+        pauseMenu = Resources.Load<GameObject>("pauseMenu");
         if (pauseMenu == null) {
             Debug.LogError("pauseMenu prefab not found, add prefab into assets. pauseMenuLoader.cs");
             return;
@@ -21,18 +21,6 @@ public class pauseMenuLoader {
 
         SceneManager.sceneLoaded += onSceneLoaded;
         ensurePauseMenu(SceneManager.GetActiveScene());
-    }
-
-    //Finds the prefab asset by name "pauseMenu".
-    private static GameObject findLoadedPrefab() {
-        foreach (pauseMenu menu in Resources.FindObjectsOfTypeAll<pauseMenu>()) {
-            GameObject menuPrefab = menu.gameObject;
-            if (!menuPrefab.scene.IsValid() && menuPrefab.name == "pauseMenu") {
-                return menuPrefab;
-            }
-        }
-
-        return null;
     }
 
     //Checks new scene loads, additive loads are ignored 
@@ -49,7 +37,7 @@ public class pauseMenuLoader {
     //gameplay scenes marked in the referenced array.
     private static void ensurePauseMenu(Scene scene) {
         pauseMenu scenes = pauseMenu.GetComponent<pauseMenu>();
-        if (!scenes.isGameplayScene(scene)) {
+        if (!scenes.isntGameplayScene(scene)) {
             return;
         }
 
