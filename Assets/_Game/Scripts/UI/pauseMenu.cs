@@ -22,7 +22,7 @@ public class pauseMenu : MonoBehaviour {
 
     [Header("Scene Vars")]
     [SerializeField] private string mainMenuScene = "Start Menu";
-    [SerializeField] private string[] gameplayScenes = {"Game", "Game 2"};
+    [SerializeField] private string[] nonGameplayScenes = {"Start Menu"};
     
     //Preps the pause menu system for general use, includes error checks before init.
     private void Awake() {
@@ -31,7 +31,7 @@ public class pauseMenu : MonoBehaviour {
             Destroy(gameObject);
             return;
         }
-        if (!isGameplayScene(gameObject.scene)) {
+        if (!isntGameplayScene(gameObject.scene)) {
             Debug.LogError("pauseMenu instance in non-gameplay scene destroyed. pauseMenu.cs");
             Destroy(gameObject);
             return;
@@ -165,7 +165,7 @@ public class pauseMenu : MonoBehaviour {
         if (mode == LoadSceneMode.Additive) {
             return;
         }
-        if (isGameplayScene(scene)) {
+        if (isntGameplayScene(scene)) {
             Resume();
             return;
         }
@@ -201,16 +201,20 @@ public class pauseMenu : MonoBehaviour {
         }
     }
 
-    //Function determines whether the loaded scene is 
+    //Function determines whether the loaded scene isn't 
     //a gameplay scene related to the serialized string array.
-    public bool isGameplayScene(Scene scene) {
-        foreach (string sceneName in gameplayScenes) {
+    public bool isntGameplayScene(Scene scene) {
+        if(!scene.IsValid()) {
+            return false;
+        }
+        
+        foreach (string sceneName in nonGameplayScenes) {
             if (scene.name == sceneName) {
-                return true;
+                return false;
             }
         }
         
-        return false;
+        return true;
     }
 
     //Destroys all persistant gameplay objects that are currently in scene.
