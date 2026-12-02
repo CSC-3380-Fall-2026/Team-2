@@ -6,38 +6,52 @@ using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
+using System.IO;
 
 //Save Data Handler, manages all the logic that relating to save files currently.
 public class saveDataHandler : MonoBehaviour {
 
-[SerializeField] private string saveName;
-[SerializeField] private DefaultSaveData defaultSaveData;   
+    [SerializeField] private string saveName;
+    [SerializeField] private DefaultSaveData defaultSaveData;   
 
-//From SaveData.cs Script
-private SaveData saveData;
-private List<iSaveData> SaveDataObjects;
-private SceneData sceneData;
+    //From SaveData.cs Script
+    private SaveData saveData;
+    private List<iSaveData> SaveDataObjects;
+    private SceneData sceneData;
 
-//Creates a new instance of the saveFileHandler class, which is used to load and save data to a file.
-private saveFileHandler saveHandler;
+    //Creates a new instance of the saveFileHandler class, which is used to load and save data to a file.
+    private saveFileHandler saveHandler;
     public static saveDataHandler instance { get; private set; }
     public bool isLoading {get; private set;}
+    
+    //Holds the save slot until the game loads.
+    private static (string fileName, SaveData data, bool restoreCheckpoint)?pendingSlot;
+    
+    //Passes the seleceted file, and its relevant data to the gameplay handler.
+    private static void prepareSlotLaunch(string fileName, SaveData data, bool restoreCheckpoint) {
+        pendingSlot = (fileName, data, restoreCheckpoint);
+    }
 
-    //Set by the Start Menu's Continue; the next scene load respawns the player at the saved checkpoint.
-    public static bool continueRequested;
+    //Clears the pending slot when requested.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    public static void clearSlotLaunch() {
+        pendingSlot = null;
+    }
 
-    public static string SavePath(string fileName) {
+    //Builds the path to the save file inside unity.
+    public static string savePath(string fileName) {
         return System.IO.Path.Combine(Application.persistentDataPath, fileName);
     }
 
-    public static bool HasSave(string fileName) {
-        return !string.IsNullOrEmpty(fileName) && System.IO.File.Exists(SavePath(fileName));
+    //Checks if a savefile exists for a given slot.
+    public static bool hasSave(string fileName) {
+        return !string.IsNullOrEmpty(fileName) && System.IO.File.Exists(savePath(fileName));
     }
 
-    //Erases the save file and resets any save manager still alive from an earlier run.
-    public static void DeleteSave(string fileName) {
-        if (HasSave(fileName)) {
-            System.IO.File.Delete(SavePath(fileName));
+    //Deletes a save file for a given slot.
+    public static void deleteSave(string fileName) {
+        if (hasSave(fileName)) {
+            System.IO.File.Delete(savePath(fileName));
         }
         if (instance != null) {
             instance.newSave();
@@ -56,28 +70,24 @@ private saveFileHandler saveHandler;
         instance = this;
         DontDestroyOnLoad(gameObject);
 
-        saveHandler = new saveFileHandler(
-            Application.persistentDataPath,
-            saveName
-        );
-
-        saveData = saveHandler.Load();
-
-        if (saveData == null)
-        {
-            newSave();
+        if (pendingSlot.HasValue) {
+            return;
         }
+
+        string fileName = string.IsNullOrWhiteSpace(saveName) ? "devSave1" : saveName;
+        saveHandler = new saveFileHandler(Application.persistentDataPath, fileName);
+        saveData = saveHandler.Load() ?? createNewSave(defaultSaveData, 0);
     }
     
     //Listens for scene loads, to properly manage save manager.
     private void OnEnable() {
         if (instance == this)
-            SceneManager.sceneLoaded += OnSceneLoaded;
+            SceneManager.sceneLoaded += onSceneLoaded;
     }
 
     //opposite of the above, stops listening.
     private void OnDisable() {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded -= onSceneLoaded;
     }
 
     //Clears shared instances of save managers.
@@ -86,24 +96,26 @@ private saveFileHandler saveHandler;
             instance = null;
     }
 
-    //Responds to a completed scene load.
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode) {
-        if (isLoading || mode == LoadSceneMode.Additive) {
+    //Switches to the selected slot, and then loads data.
+    private void onSceneLoaded(Scene scene, LoadSceneMode mode) {
+        if (isLoading || mode == LoadSceneMode.Additive || scene.name == "Start Menu") {
             return;
         }        
     
-        applySceneData();
+        if (pendingSlot.HasValue) {
+            var slot = pendingSlot.Value;
+            clearSlotLaunch();
 
-        if (continueRequested) {
-            continueRequested = false;
-            SaveData fromDisk = saveHandler.Load();
-            if (fromDisk != null) {
-                saveData = fromDisk;
-                if (!string.IsNullOrWhiteSpace(fromDisk.checkpointId) && !string.IsNullOrWhiteSpace(fromDisk.checkpointScene)) {
-                    loadFile();
-                }
+            saveHandler = new saveFileHandler(Application.persistentDataPath, slot.fileName);
+            saveData = slot.data;
+
+            if (slot.restoreCheckpoint && !string.IsNullOrWhiteSpace(saveData.checkpointId) && !string.IsNullOrWhiteSpace(saveData.checkpointScene)) {
+                StartCoroutine(restoreCheckpoint(saveData));
+                return;
             }
         }
+        
+        applySceneData();
     }
 
     //Pushes saved data into current objects in the scene.
@@ -120,17 +132,19 @@ private saveFileHandler saveHandler;
         }
     }
 
-    //Calls for the creation of a new save file.
-    public void newSave()
-    {
-        saveData = new SaveData();
+    //Calls for the creation of a new save file, defaults to Medium.
+    public void newSave() {
+        saveData = createNewSave(defaultSaveData, 1);
+    }
 
-        if (defaultSaveData != null)
-        {
-            saveData.sceneData = JsonUtility.FromJson<SceneData>(
-                JsonUtility.ToJson(defaultSaveData.sceneData)
-            );
+    //Creates a save file with the player's selected difficulty.
+    public static SaveData createNewSave(DefaultSaveData temp, int difficulty) {
+        SaveData data = new SaveData { difficulty = difficulty };
+        if (temp != null) {
+            data.sceneData = JsonUtility.FromJson<SceneData>(JsonUtility.ToJson(temp.sceneData));
         }
+
+        return data;
     }
 
     //Calls for the save file to be loaded. if one doesn't exist, it will call "newSave()" to make a file.
@@ -163,7 +177,7 @@ private saveFileHandler saveHandler;
     //Debug method for saving and loading data manually pre-checkpoints.
     //MUST BE HOLDING CTRL, O = Save, L = Load
     private void Update() {
-        if (instance != this) {
+        if (instance != this || SceneManager.GetActiveScene().name == "Start Menu") {
             return;
         }
 
@@ -204,8 +218,13 @@ private saveFileHandler saveHandler;
         saveFile();
     }
 
-    //Loads the file, waits for scene changes, then will respawn the player. check hell.
+    //Starts the routine for loading the save file when requested.
     public IEnumerator loadFileRoutine() {
+        return restoreCheckpoint(null);
+    }    
+        
+    //Restores the player at the correct checkpoint in the loaded save.
+    private IEnumerator restoreCheckpoint(SaveData loadedData) {
         if (isLoading) {
             while (isLoading) { 
                 yield return null;
@@ -219,7 +238,7 @@ private saveFileHandler saveHandler;
     bool prevSimulated = false;
 
         try {
-            SaveData loadedData = saveHandler.Load();
+            loadedData ??= saveHandler.Load();
             if (loadedData == null) {
                 Debug.LogError("No Savedata Found.");
                 yield break;
