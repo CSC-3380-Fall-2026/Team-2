@@ -28,7 +28,7 @@ public class saveDataHandler : MonoBehaviour {
     private static (string fileName, SaveData data, bool restoreCheckpoint)?pendingSlot;
     
     //Passes the seleceted file, and its relevant data to the gameplay handler.
-    private static void prepareSlotLaunch(string fileName, SaveData data, bool restoreCheckpoint) {
+    public static void prepareSlotLaunch(string fileName, SaveData data, bool restoreCheckpoint) {
         pendingSlot = (fileName, data, restoreCheckpoint);
     }
 
@@ -76,7 +76,7 @@ public class saveDataHandler : MonoBehaviour {
 
         string fileName = string.IsNullOrWhiteSpace(saveName) ? "devSave1" : saveName;
         saveHandler = new saveFileHandler(Application.persistentDataPath, fileName);
-        saveData = saveHandler.Load() ?? createNewSave(defaultSaveData, 0);
+        saveData = saveHandler.Load() ?? createNewSave(defaultSaveData, 1);
     }
     
     //Listens for scene loads, to properly manage save manager.
