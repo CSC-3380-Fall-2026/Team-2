@@ -10,6 +10,7 @@ using System.IO;
 public class StartMenu : MonoBehaviour {
     //Vars & Constructors
     private const string map1ScenePath = "Assets/Scenes/Actual Rooms/Game.unity";
+    private const string map2ScenePath = "Assets/Scenes/Actual Rooms/Map 2/Map2 Hub.unity";
     private const int slotCount = 3;
     private static readonly string[] difficulties = { "Easy", "Medium", "Hard" };
 
@@ -29,9 +30,11 @@ public class StartMenu : MonoBehaviour {
     [SerializeField] private Button continueButton;
     [SerializeField] private TMP_Text status;
 
-    //[Header("Map #2")]
-    //Values go here later.
+    [Header("Map #2")]
+    [SerializeField] private DefaultSaveData map2Defaults;
+    [SerializeField] private TMP_Text[] map2SlotLabels = new TMP_Text[slotCount];
 
+    private int selectedMap = 1;
     private int selectedSlot;
     private bool overwrite;
     private bool launch;
@@ -48,8 +51,19 @@ public class StartMenu : MonoBehaviour {
 
     //
     public void play() {
+        refreshSlotLabels(1, slotLabels);
+        refreshSlotLabels(2, map2SlotLabels);
+        showPanel(mapSelectorPanel);
+    }
+
+    //Writes the difficulty (or New Game) of each save slot of a map into its labels.
+    private static void refreshSlotLabels(int map, TMP_Text[] labels) {
         for (int slot = 1; slot <= slotCount; slot++) {
-            string fileName = getFileName(slot);
+            if (labels == null || slot > labels.Length || labels[slot - 1] == null) {
+                continue;
+            }
+
+            string fileName = getFileName(map, slot);
             string detail = "New Game";
 
             if (saveDataHandler.hasSave(fileName)) {
@@ -57,18 +71,21 @@ public class StartMenu : MonoBehaviour {
                 detail = data == null ? "Save unavailable" : difficulties[data.difficulty];
             }
             
-            slotLabels[slot - 1].text = $"Slot {slot}\n{detail}";
+            labels[slot - 1].text = $"Slot {slot}\n{detail}";
         }
-
-        showPanel(mapSelectorPanel);
     }
 
     //
-    public void selectMap1Slot(int slot) {
+    public void selectMap1Slot(int slot) => selectMapSlot(1, slot);
+    public void selectMap2Slot(int slot) => selectMapSlot(2, slot);
+
+    //
+    private void selectMapSlot(int map, int slot) {
         if (launch || slot < 1 || slot > slotCount) {
             return;
         }
 
+        selectedMap = map;
         selectedSlot = slot;
         overwrite = false;
 
@@ -82,7 +99,7 @@ public class StartMenu : MonoBehaviour {
 
     //
     public void continueGame() {
-        if (launch || !tryGetMap1Scene(out int sceneIndex)) {
+        if (launch || !tryGetMapScene(out int sceneIndex)) {
             return;
         }
 
@@ -122,12 +139,12 @@ public class StartMenu : MonoBehaviour {
 
     //
     public void chooseDifficulty(int difficulty) {
-        if (launch || difficulty < 0 || difficulty >= difficulties.Length || !tryGetMap1Scene(out int sceneIndex)) {
+        if (launch || difficulty < 0 || difficulty >= difficulties.Length || !tryGetMapScene(out int sceneIndex)) {
             return;
         }
 
         string fileName = getFileName(selectedSlot);
-        SaveData data = saveDataHandler.createNewSave(map1Defaults, difficulty);
+        SaveData data = saveDataHandler.createNewSave(selectedMap == 2 ? map2Defaults : map1Defaults, difficulty);
 
         if (!openFile(fileName).trySave(data, overwrite)) {
             status.text = "Could not write in this save slot.";
@@ -140,7 +157,7 @@ public class StartMenu : MonoBehaviour {
     //
     private void showSlotAction() {
         string fileName = getFileName(selectedSlot);
-        slotDialogTitle.text = $"Map 1 - Slot {selectedSlot}";
+        slotDialogTitle.text = $"Map {selectedMap} - Slot {selectedSlot}";
         continueButton.interactable = readSlot(fileName) != null;
         showPanel(slotActionsPanel);
     }
@@ -173,14 +190,14 @@ public class StartMenu : MonoBehaviour {
     }
 
     //
-    private bool tryGetMap1Scene(out int sceneIndex) {
-        sceneIndex = SceneUtility.GetBuildIndexByScenePath(map1ScenePath);
+    private bool tryGetMapScene(out int sceneIndex) {
+        sceneIndex = SceneUtility.GetBuildIndexByScenePath(selectedMap == 2 ? map2ScenePath : map1ScenePath);
 
         if (sceneIndex >= 0 && Application.CanStreamedLevelBeLoaded(sceneIndex)) {
             return true;
         }
 
-        status.text = "Map 1 is not defined/found in the scene list.";
+        status.text = $"Map {selectedMap} is not defined/found in the scene list.";
         return false;
     }
 
@@ -196,14 +213,16 @@ public class StartMenu : MonoBehaviour {
             saveDataHandler.clearSlotLaunch();
             launch = false;
             showSlotAction();
-            status.text = "Unable to load Map 1.";
+            status.text = $"Unable to load Map {selectedMap}.";
             Debug.LogException(e, this);
         }
     }
 
     //
-    private static string getFileName(int slot) {
-        return $"map1-slot{slot}.json";
+    private string getFileName(int slot) => getFileName(selectedMap, slot);
+
+    private static string getFileName(int map, int slot) {
+        return $"map{map}-slot{slot}.json";
     }
 
     //

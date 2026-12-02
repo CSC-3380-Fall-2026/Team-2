@@ -18,6 +18,9 @@ public class SaveData {
 
     public List<SceneData> rooms = new List<SceneData>();
 
+    //IDs of keys the player has collected (Map 2 key rooms).
+    public List<string> collectedKeys = new List<string>();
+
     public SceneData sceneData;
     
     public SaveData() {

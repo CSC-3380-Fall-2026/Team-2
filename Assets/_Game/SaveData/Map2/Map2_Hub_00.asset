@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb77a415363d77548bb833a97bd3f33b, type: 3}
+  m_Name: Map2_Hub_00
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  roomID: Map2_Hub_00
+  currentScene: Map2 Hub
+  roomCenter: {x: 0, y: 0}
+  roomBounds: {x: 38, y: 20}
+  leftRoom: {fileID: 0}
+  rightRoom: {fileID: 11400000, guid: 805255fbbcb2ce343b6a0d2c7f6020e7, type: 2}
+  upRoom: {fileID: 11400000, guid: 3f71a12d10533034e9e7bd50b1f2c7f2, type: 2}
+  downRoom: {fileID: 11400000, guid: e1db4083eae713f48a512cabcaac984d, type: 2}
+  isPuzzleSolved: 0
+  isEnemyAliveList: 
+  isEnemyAbleRespawnList: 
+  enemyLocationList: []
+  enemyNameList: []
