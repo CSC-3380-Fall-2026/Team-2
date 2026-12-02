@@ -14,6 +14,7 @@ public class SaveData {
 
     public string checkpointId;
     public string checkpointScene;
+    public int difficulty;
 
     public List<SceneData> rooms = new List<SceneData>();
 
