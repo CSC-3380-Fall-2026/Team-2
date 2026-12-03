@@ -16,9 +16,9 @@ MonoBehaviour:
   currentScene: Map2 Room2
   roomCenter: {x: 38, y: 60}
   roomBounds: {x: 38, y: 20}
-  leftRoom: {fileID: 0}
-  rightRoom: {fileID: 0}
-  upRoom: {fileID: 0}
+  leftRoom: {fileID: 11400000, guid: c4aedff79f0915642aa3d8941fe15ed3, type: 2}
+  rightRoom: {fileID: 11400000, guid: 783d1c84b338e3f4a939228909f64e98, type: 2}
+  upRoom: {fileID: 11400000, guid: 0811a46a8c87b8a428e5d2c67477b09b, type: 2}
   downRoom: {fileID: 11400000, guid: 73c706726c9161e428e7a7cf67d0dd69, type: 2}
   isPuzzleSolved: 0
   isEnemyAliveList: 
