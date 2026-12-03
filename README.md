@@ -11,16 +11,17 @@ Quality Assurance Tester: Malcolm Jones (@MalcolmJ-Cyber)
 
 Rattom Phaser ™ is a top-down, puzzle-based, rogue-like game. You play as a fat rat named Nathaniel inside the "Quantum World" after he was shrunk down from a science experiment. The objective is to clear maps by completing puzzles, defeating enemies, and slaying the map's boss, by taking advantage of the player's movement and "atom phasing" abilities. This program was made on Unity with C#.
 
-## Platforms Tested on [TBA]
+## Platforms Tested on
 - Windows
-- macOS
 
 # Important Links
-Kanban Board: [link] <= Jira Link Goes Here \
-Designs: [link]\
-Styles Guide(s): [link]
+Kanban Board: https://project3380.atlassian.net/jira/software/projects/PROJ/boards/3?filter=&groupBy=none&atlOrigin=eyJpIjoiMjQwOWYwOGI0YjQwNDFmODgxOWNlOWJhYzVhZGYxOTYiLCJwIjoiaiJ9 \
+Designs: https://docs.google.com/document/d/1UxpJH42OR5xD8kOiIZTW70H3iBM0Vnb5hL0EZOIKJiY/edit?usp=sharing \
+Styles Guide(s): 
 
-# How to Run Dev and Test Environment [TBA]
+# How to Run Dev and Test Environment
+
+
 
 ## Dependencies
 - List all dependencies here
