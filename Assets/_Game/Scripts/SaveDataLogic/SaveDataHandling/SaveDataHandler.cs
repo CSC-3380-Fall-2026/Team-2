@@ -289,6 +289,7 @@ public class saveDataHandler : MonoBehaviour {
         }
 
         applySceneData();
+        FallingFloor.ResetInScene(checkpoint.gameObject.scene);
         checkpoint.respawn(player);
         }
         
