@@ -58,9 +58,6 @@ public class EnemyHealth : MonoBehaviour
         if (TryGetComponent(out BossEnemyAI boss)) {
             boss.ResetRoomMovement(revived);
         }
-        if (revived && TryGetComponent(out SummonerEnemyAI summoner)) {
-            summoner.resetAfterRevival();
-        }
         
         gameObject.SetActive(true);
     }

@@ -1,6 +1,7 @@
 
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SummonerEnemyAI : MonoBehaviour
 {
@@ -29,8 +30,8 @@ public class SummonerEnemyAI : MonoBehaviour
         nextSummonTime = Time.time + summonInterval;
     }
 
-    //Updates enemy home pos and clears previous states, like patrol or chase.
-    internal void resetAfterRevival() {
+    //Function to clear summoned enemies. 
+    internal void resetSummons() {
         foreach (GameObject minion in minions) {
             if (minion != null) {
                 minion.SetActive(false);
@@ -41,6 +42,15 @@ public class SummonerEnemyAI : MonoBehaviour
         minions.Clear();
         totalMinionsSpawned = 0;
         nextSummonTime = Time.time + summonInterval;
+    }
+
+    //Clears summons across the scene on checkpoint loads.
+    internal static void resetSummonScene(Scene scene) {
+        foreach (SummonerEnemyAI summoner in FindObjectsByType<SummonerEnemyAI>(FindObjectsInactive.Include)) {
+            if (summoner.gameObject.scene == scene) {
+                summoner.resetSummons();
+            }
+        }
     }
 
     void Update()
