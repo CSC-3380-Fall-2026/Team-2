@@ -9,6 +9,7 @@ public class BossEnemyAI : MonoBehaviour
     public float moveSpeed = 1.5f;
     public float detectionRange = 12f;
     public float stopDistance = 4f;
+    private float initMoveSpeed;
 
     [Header("Projectile Attack")]
     public GameObject projectilePrefab;
@@ -28,12 +29,30 @@ public class BossEnemyAI : MonoBehaviour
     private bool phaseOneStarted = false;
     private bool phaseTwoStarted = false;
 
-    private Vector2 moveDirection;
+    private Vector2 moveDirection;    
 
     void Start()
     {
         bossHealth = GetComponent<EnemyHealth>();
         rb = GetComponent<Rigidbody2D>();
+        initMoveSpeed = moveSpeed;
+    }
+
+    //Clears movement after reposition. restores original 
+    //speed, and boss phases after revival 
+    internal void ResetRoomMovement(bool revived) {
+        moveDirection = Vector2.zero;
+        if (!revived) {
+            return;
+        }
+        
+        if(phaseTwoStarted) {
+            moveSpeed = initMoveSpeed;
+        }
+
+        phaseOneStarted = false;
+        phaseTwoStarted = false;
+        nextAttackTime = 0f;
     }
 
     void Update()

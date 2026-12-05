@@ -29,6 +29,20 @@ public class SummonerEnemyAI : MonoBehaviour
         nextSummonTime = Time.time + summonInterval;
     }
 
+    //Updates enemy home pos and clears previous states, like patrol or chase.
+    internal void resetAfterRevival() {
+        foreach (GameObject minion in minions) {
+            if (minion != null) {
+                minion.SetActive(false);
+                Destroy(minion);
+            }
+        }
+
+        minions.Clear();
+        totalMinionsSpawned = 0;
+        nextSummonTime = Time.time + summonInterval;
+    }
+
     void Update()
     {
         if (player == null)

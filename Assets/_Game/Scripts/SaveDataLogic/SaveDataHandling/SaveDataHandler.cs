@@ -116,6 +116,7 @@ public class saveDataHandler : MonoBehaviour {
         }
         
         applySceneData();
+        enemyResetHandler.applyInScene(scene, saveData);
     }
 
     //Pushes saved data into current objects in the scene.
@@ -289,6 +290,7 @@ public class saveDataHandler : MonoBehaviour {
         }
 
         applySceneData();
+        enemyResetHandler.applyInScene(checkpoint.gameObject.scene, saveData);
         FallingFloor.ResetInScene(checkpoint.gameObject.scene);
         checkpoint.respawn(player);
         }
@@ -321,6 +323,50 @@ public class saveDataHandler : MonoBehaviour {
         }
 
         return match;
+    }
+
+    //The save flow writes a record of enemy deaths to the savefile.
+    internal void recordRoomEnemyDeath(string roomId, string enemyName) {
+        if (saveData == null || isLoading) {
+            return;
+        }
+
+        saveData.rooms ??= new List<SceneData>();
+        SceneData room = saveData.rooms.Find(entry => entry != null && entry.roomID == roomId);
+        if (room == null) {
+            room = new SceneData { roomID = roomId };
+            saveData.rooms.Add(room);
+        }
+
+        room.enemyNameList ??= new List<string>();
+        room.isEnemyAliveList ??= new List<bool>();
+        room.isEnemyAbleRespawnList ??= new List<bool>();
+
+        int index = room.enemyNameList.IndexOf(enemyName);
+        if (index < 0) {
+            index = room.enemyNameList.Count;
+            room.enemyNameList.Add(enemyName);
+        }
+
+        while (room.isEnemyAliveList.Count <= index) {
+            room.isEnemyAliveList.Add(true);
+        }
+
+        while (room.isEnemyAbleRespawnList.Count <= index) {
+            room.isEnemyAbleRespawnList.Add(true);
+        }
+
+        room.isEnemyAliveList[index] = false;
+        room.isEnemyAbleRespawnList[index] = false;
+
+    }
+
+    //Uses current run's enemy state when player enters new room inside 
+    //the same scene, checkpoints restore state thru restoreCheckpoint().
+    internal void applyEnemyRoom(Scene scene, RoomData room) {
+        if (!isLoading) {
+            enemyResetHandler.applyInScene(scene, saveData, room);
+        }
     }
 
     //fixed line to a non depreciated version.
