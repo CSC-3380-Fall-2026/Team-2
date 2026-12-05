@@ -1,5 +1,5 @@
-
 using UnityEngine;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(EnemyHealth))]
 [RequireComponent(typeof(Rigidbody2D))]
@@ -9,6 +9,7 @@ public class BossEnemyAI : MonoBehaviour
     public float moveSpeed = 1.5f;
     public float detectionRange = 12f;
     public float stopDistance = 4f;
+    private float initMoveSpeed;
 
     [Header("Projectile Attack")]
     public GameObject projectilePrefab;
@@ -19,6 +20,7 @@ public class BossEnemyAI : MonoBehaviour
     [Header("Summoning")]
     public GameObject minionPrefab;
     public float spawnDistance = 2f;
+    private readonly List<GameObject> spawnedMinions = new();
 
     private Transform player;
     private EnemyHealth bossHealth;
@@ -28,12 +30,30 @@ public class BossEnemyAI : MonoBehaviour
     private bool phaseOneStarted = false;
     private bool phaseTwoStarted = false;
 
-    private Vector2 moveDirection;
+    private Vector2 moveDirection;    
 
     void Start()
     {
         bossHealth = GetComponent<EnemyHealth>();
         rb = GetComponent<Rigidbody2D>();
+        initMoveSpeed = moveSpeed;
+    }
+
+    //Clears movement after reposition. restores original 
+    //speed, and boss phases after revival 
+    internal void ResetRoomMovement(bool revived) {
+        moveDirection = Vector2.zero;
+        if (!revived) {
+            return;
+        }
+        
+        if(phaseTwoStarted) {
+            moveSpeed = initMoveSpeed;
+        }
+
+        phaseOneStarted = false;
+        phaseTwoStarted = false;
+        nextAttackTime = 0f;
     }
 
     void Update()
@@ -130,13 +150,26 @@ public class BossEnemyAI : MonoBehaviour
                 0f
             ) * spawnDistance;
 
-            Instantiate(
+            GameObject minion = Instantiate(
                 minionPrefab,
                 transform.position + offset,
                 Quaternion.identity
             );
+            spawnedMinions.Add(minion);
         }
 
         Debug.Log("Boss spawned " + amount + " enemies!");
+    }
+
+    //Removes survivng minions from previous boss attempt.
+    internal void ClearSpawnedMinions() {
+        foreach (GameObject minion in spawnedMinions) {
+            if (minion != null) {
+                minion.SetActive(false);
+                Destroy(minion);
+            }
+        }
+    
+    spawnedMinions.Clear();
     }
 }

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.SceneManagement;
 
 public class FallingFloor : MonoBehaviour
 {
@@ -10,7 +11,9 @@ public class FallingFloor : MonoBehaviour
     [SerializeField] private float fallDelay = 1.5f;   // seconds before the tile disappears
 
     // The "guest list": cells that have already started falling
+    //Dictionary tracks tiles removed since last checkpoint load.
     private HashSet<Vector3Int> triggeredCells = new HashSet<Vector3Int>();
+    private readonly Dictionary<Vector3Int, TileBase> removedTiles = new();
 
     void Update()
     {
@@ -50,10 +53,53 @@ public class FallingFloor : MonoBehaviour
         // TODO: wait fallDelay seconds
         yield return new WaitForSeconds(fallDelay);
         // TODO: remove the tile from the tilemap
+        removeTile(cell);
+        removeTile(cell + Vector3Int.up);
+        removeTile(cell + Vector3Int.down);
+        removeTile(cell + Vector3Int.left);
+        removeTile(cell + Vector3Int.right);
+    }
+
+    //Stores in memory tiles original state before removing it.
+    //any overlaps result in keeping the original record.
+    private void removeTile(Vector3Int cell) {
+        TileBase tile = tilemap.GetTile(cell);
+        if (tile == null) {
+            return;
+        }
+
+        if (!removedTiles.ContainsKey(cell)) {
+            removedTiles.Add(cell, tile);
+        }
+
         tilemap.SetTile(cell, null);
-        tilemap.SetTile(cell + Vector3Int.up, null);
-        tilemap.SetTile(cell + Vector3Int.down, null);
-        tilemap.SetTile(cell + Vector3Int.left, null);
-        tilemap.SetTile(cell + Vector3Int.right, null);
+    }
+
+    //Cancels "falls" that are pending, restores tiles, and refreshes 
+    //collisions. History is then cleared so tiles fall again. 
+    private void ResetFloor() {
+        StopAllCoroutines();
+        triggeredCells.Clear();
+
+        if (tilemap != null && removedTiles.Count > 0) {
+            foreach (var entry in removedTiles) {
+                tilemap.SetTile(entry.Key, entry.Value);
+            }
+            
+            if (tilemap.TryGetComponent(out TilemapCollider2D floorCollider)) {
+                floorCollider.ProcessTilemapChanges();
+            }
+        }
+    
+        removedTiles.Clear();
+    }
+
+    //Resets all falling floors that are activly loaded.
+    public static void ResetInScene(Scene scene) {
+        foreach (FallingFloor floor in FindObjectsByType<FallingFloor>(FindObjectsInactive.Include)) {
+            if (floor.gameObject.scene == scene) {
+                floor.ResetFloor();
+            }
+        }
     }
 }

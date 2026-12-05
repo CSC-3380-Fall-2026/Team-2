@@ -27,6 +27,14 @@ public class EnemyAI : MonoBehaviour
         startPosition = transform.position;
     }
 
+    //Updates enemy home pos and clears previous states, like patrol or chase.
+    internal void ResetRoomMovement(Vector2 home) {
+        startPosition = home;
+        moveDirection = Vector2.zero;
+        patrolIndex = 0;
+        chasing = false;
+    }
+
     void Update()
     {
         if (player == null)

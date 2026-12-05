@@ -143,6 +143,9 @@ public class CameraManager : MonoBehaviour
 
         
         CenterCamera(cameraCenter, cameraBounds.transform.localScale);
+        if (roomData.currentScene == currentScene.name && saveDataHandler.instance !=null) {
+            saveDataHandler.instance.applyEnemyRoom(currentScene, roomData);
+        }
     }
 
     public void CenterCamera(Vector2 center, Vector2 bounds)

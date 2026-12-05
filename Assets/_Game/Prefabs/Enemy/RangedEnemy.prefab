@@ -218,7 +218,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bce731e860ce38a4f9cbdff9136fe503, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedEnemyAI
-  moveSpeed: 2.5
+  moveSpeed: 0
   detectionRange: 8
   shootingRange: 5
   stopDistance: 3

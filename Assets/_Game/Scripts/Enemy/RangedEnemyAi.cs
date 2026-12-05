@@ -31,6 +31,14 @@ public class RangedEnemyAI : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
+    //Clears movement after repositioning and clears the attack cooldown on revival.
+    internal void ResetRoomMovement(bool revived) {
+        moveDirection = Vector2.zero;
+        if (revived) {
+            nextAttackTime = 0f;
+        }
+    }
+
     void Update()
     {
         if (player == null)
