@@ -17,7 +17,7 @@ Rattom Phaser ™ is a top-down, puzzle-based, rogue-like game. You play as a fa
 # Important Links
 Kanban Board: https://project3380.atlassian.net/jira/software/projects/PROJ/boards/3?filter=&groupBy=none&atlOrigin=eyJpIjoiMjQwOWYwOGI0YjQwNDFmODgxOWNlOWJhYzVhZGYxOTYiLCJwIjoiaiJ9 \
 Designs: https://docs.google.com/document/d/1UxpJH42OR5xD8kOiIZTW70H3iBM0Vnb5hL0EZOIKJiY/edit?usp=sharing \
-Styles Guide(s): 
+Styles Guide(s): https://docs.google.com/document/d/1Yz1OhbzJJStCec292NNgdt1r_GBJsA2VJSNYZZ6JO60/edit?usp=sharing \
 
 # How to Run Dev and Test Environment
 
