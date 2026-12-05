@@ -1,5 +1,5 @@
-
 using UnityEngine;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(EnemyHealth))]
 [RequireComponent(typeof(Rigidbody2D))]
@@ -20,6 +20,7 @@ public class BossEnemyAI : MonoBehaviour
     [Header("Summoning")]
     public GameObject minionPrefab;
     public float spawnDistance = 2f;
+    private readonly List<GameObject> spawnedMinions = new();
 
     private Transform player;
     private EnemyHealth bossHealth;
@@ -149,13 +150,26 @@ public class BossEnemyAI : MonoBehaviour
                 0f
             ) * spawnDistance;
 
-            Instantiate(
+            GameObject minion = Instantiate(
                 minionPrefab,
                 transform.position + offset,
                 Quaternion.identity
             );
+            spawnedMinions.Add(minion);
         }
 
         Debug.Log("Boss spawned " + amount + " enemies!");
+    }
+
+    //Removes survivng minions from previous boss attempt.
+    internal void ClearSpawnedMinions() {
+        foreach (GameObject minion in spawnedMinions) {
+            if (minion != null) {
+                minion.SetActive(false);
+                Destroy(minion);
+            }
+        }
+    
+    spawnedMinions.Clear();
     }
 }

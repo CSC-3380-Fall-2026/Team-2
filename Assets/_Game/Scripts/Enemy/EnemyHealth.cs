@@ -30,7 +30,15 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    internal void applyRoomState(Vector2 startPosition, bool alive) {
+    internal void applyRoomState(Vector2 startPosition, bool alive, bool checkpointReload) {
+        //restarts boss fight
+        TryGetComponent(out BossEnemyAI boss);
+        bool restartFight = checkpointReload && boss != null;
+        
+        if (restartFight) {
+            boss.ClearSpawnedMinions();
+        }
+
         if (!alive) {
             health = 0;
             gameObject.SetActive(false);
@@ -38,7 +46,7 @@ public class EnemyHealth : MonoBehaviour
         }
 
         bool revived = !gameObject.activeSelf;
-        if (revived) {
+        if (revived || restartFight) {
             health = maxHealth;
         }
 
@@ -55,8 +63,8 @@ public class EnemyHealth : MonoBehaviour
         if (TryGetComponent(out RangedEnemyAI ranged)) {
             ranged.ResetRoomMovement(revived);
         }
-        if (TryGetComponent(out BossEnemyAI boss)) {
-            boss.ResetRoomMovement(revived);
+        if (boss != null) {
+            boss.ResetRoomMovement(revived || restartFight);
         }
         
         gameObject.SetActive(true);

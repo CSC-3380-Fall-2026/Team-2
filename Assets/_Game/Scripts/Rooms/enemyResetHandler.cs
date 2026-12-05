@@ -42,7 +42,7 @@ public class enemyResetHandler : MonoBehaviour {
     }
 
     //Applies enemy state thru the current scene or room currently in.
-    public static void applyInScene(Scene scene, SaveData data, RoomData onlyRoom = null) {
+    public static void applyInScene(Scene scene, SaveData data, RoomData onlyRoom = null, bool checkpointReload = false) {
         foreach (enemyResetHandler room in FindObjectsByType<enemyResetHandler>()) {
             if (room.gameObject.scene != scene || room.roomData == null) {
                 continue;
@@ -51,13 +51,13 @@ public class enemyResetHandler : MonoBehaviour {
                 continue;
             }
         
-        room.Apply(data);
+        room.Apply(data, checkpointReload);
         }
     }
 
     //Applies room defaults for enemies without records, conversly applies one
     //when an dead/alive state exists. living enemies return to start pos.
-    private void Apply(SaveData data) {
+    private void Apply(SaveData data, bool checkpointReload) {
         if (enemies == null) {
             return;
         }
@@ -79,7 +79,7 @@ public class enemyResetHandler : MonoBehaviour {
                 alive = savedRoom.isEnemyAliveList[savedIndex];
             }
         
-        enemy.applyRoomState(roomData.enemyLocationList[index], alive);
+        enemy.applyRoomState(roomData.enemyLocationList[index], alive, checkpointReload);
         }
     }
 }

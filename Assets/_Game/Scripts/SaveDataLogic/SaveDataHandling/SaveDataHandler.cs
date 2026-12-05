@@ -290,7 +290,7 @@ public class saveDataHandler : MonoBehaviour {
         }
 
         applySceneData();
-        enemyResetHandler.applyInScene(checkpoint.gameObject.scene, saveData);
+        enemyResetHandler.applyInScene(checkpoint.gameObject.scene, saveData, checkpointReload: true);
         SummonerEnemyAI.resetSummonScene(checkpoint.gameObject.scene);
         FallingFloor.ResetInScene(checkpoint.gameObject.scene);
         checkpoint.respawn(player);
