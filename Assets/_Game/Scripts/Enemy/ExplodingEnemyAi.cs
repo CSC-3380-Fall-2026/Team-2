@@ -13,6 +13,7 @@ public class ExplodingEnemyAI : MonoBehaviour
     public float explosionRadius = 3f;
     public int explosionDamage = 3;
     public float warningTime = 1.2f;
+    public GameObject explosionPrefab; // for effects
 
     private Rigidbody2D rb;
     private Transform player;
@@ -107,6 +108,10 @@ public class ExplodingEnemyAI : MonoBehaviour
         }
 
         Debug.Log("Enemy exploded!");
+        if (explosionPrefab != null)
+        {
+            Instantiate(explosionPrefab, transform.position, explosionPrefab.transform.rotation); // for particle and presave rotation
+        }
         Destroy(gameObject);
     }
 
