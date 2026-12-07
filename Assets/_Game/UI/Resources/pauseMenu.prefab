@@ -2246,7 +2246,6 @@ GameObject:
   - component: {fileID: 6044640622363120036}
   - component: {fileID: 1534059841935763861}
   - component: {fileID: 2515000648047387274}
-  - component: {fileID: 7613427675619168707}
   m_Layer: 0
   m_Name: Back Button
   m_TagString: Untagged
@@ -2368,18 +2367,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &7613427675619168707
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1471891150722988295}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0fc42190a2add84b93baa59ac3eddab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::menuButtonSFX
 --- !u!1 &1533668996215631530
 GameObject:
   m_ObjectHideFlags: 0

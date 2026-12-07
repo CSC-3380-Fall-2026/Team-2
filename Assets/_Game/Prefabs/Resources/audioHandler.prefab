@@ -182,6 +182,8 @@ MonoBehaviour:
   uiSource: {fileID: 1541422952641282872}
   uiHover: {fileID: 8300000, guid: 91ea8ae1fc8c7cb438e3f8463086c664, type: 3}
   uiClick: {fileID: 8300000, guid: 068d012a40ed2464a9de1e93aa81526e, type: 3}
+  checkpointOpen: {fileID: 8300000, guid: f4fd4801df06b814d9fe6167709f1e75, type: 3}
+  checkpointClose: {fileID: 8300000, guid: e6b11eacef39a1744b394f44c03583c5, type: 3}
 --- !u!1 &6032081517914196199
 GameObject:
   m_ObjectHideFlags: 0

@@ -177,6 +177,7 @@ public class pauseMenu : MonoBehaviour {
         checkpointStatus.text = "";
         pauseGameplay();
         checkpointPanel.SetActive(true);
+        audioHandler.Instance?.playCheckpointOpen();
     }
 
     //Checks if it can save, throws an error if it can't save, otherwise saves.
@@ -193,6 +194,7 @@ public class pauseMenu : MonoBehaviour {
     //Functions calls the resume function upon above being true.
     public void saveCheckpointResume() {
         if (checkpointOpen && skillTree == null && saveOpenCheckpoint()) {
+                audioHandler.Instance?.playCheckpointClose();
                 Resume();
         }
     }
@@ -212,7 +214,6 @@ public class pauseMenu : MonoBehaviour {
     skillTree = overlay;
     checkpointPanel.SetActive(false);
     }
-
 
     //Method handles returning to the main menu scene "start menu" from whatever gameplay scene
     //the player is currently in, and cleans up gameplay objects to prevent duplicates.
