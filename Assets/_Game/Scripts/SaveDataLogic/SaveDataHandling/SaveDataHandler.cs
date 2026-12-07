@@ -215,11 +215,12 @@ public class saveDataHandler : MonoBehaviour {
             return false;
         }
 
-        string prevId = checkpoint.checkpointId;
-        string prevScene = scenePath;
+        string prevId = saveData.checkpointId;
+        string prevScene = saveData.checkpointScene;
         saveData.checkpointId = checkpoint.checkpointId;
         saveData.checkpointScene = scenePath;
         if (saveFile()) {
+            Debug.Log("Save Called.");
             return true;
         }
 
