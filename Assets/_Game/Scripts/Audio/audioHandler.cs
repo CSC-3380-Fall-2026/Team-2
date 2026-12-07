@@ -27,6 +27,8 @@ public class audioHandler : MonoBehaviour {
     [Header("UI Sounds")]
     [SerializeField] private AudioClip uiHover;
     [SerializeField] private AudioClip uiClick;
+    [SerializeField] private AudioClip checkpointOpen;
+    [SerializeField] private AudioClip checkpointClose;
 
     //[Header("___ Sounds")]
     //Serialize go here
@@ -104,6 +106,20 @@ public class audioHandler : MonoBehaviour {
     public void playClick() {
         if (uiClick != null) {
             uiSource.PlayOneShot(uiClick);
+        }
+    }
+
+    //Plays checkpoint open sound.
+    public void playCheckpointOpen() {
+        if (checkpointOpen != null) {
+            uiSource.PlayOneShot(checkpointOpen);
+        }
+    }
+
+    //Plays checkpoint open sound.
+    public void playCheckpointClose() {
+        if (checkpointClose != null) {
+            uiSource.PlayOneShot(checkpointClose);
         }
     }
 

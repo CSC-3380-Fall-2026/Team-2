@@ -16,6 +16,10 @@ public class SkillTreeOverlay : MonoBehaviour
 
     void Update()
     {
+        if (pauseMenu.isPaused) {
+            return;
+        }
+       
         if (Keyboard.current != null &&
             Keyboard.current.mKey.wasPressedThisFrame)
         {
@@ -33,6 +37,19 @@ public class SkillTreeOverlay : MonoBehaviour
         {
             player.isSkillTreeOpen = isOpen;
         }
+    }
+
+    internal bool openSkillTree() {
+        if (skillTreePanel == null) {
+            return false;
+        }
+
+        player = Player.instance;
+        if (!skillTreePanel.activeSelf) {
+            ToggleSkillTree();
+        }
+
+        return true;
     }
 
     public void CloseSkillTree()

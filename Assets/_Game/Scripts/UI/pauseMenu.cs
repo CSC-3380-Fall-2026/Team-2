@@ -1,13 +1,14 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using TMPro;
 
 //Pause Menu System
 public class pauseMenu : MonoBehaviour {
     
     //Variables related to functions associated with the pause menu system.
     [Header("Pause Vars")]
-    private static pauseMenu instance;
+    internal static pauseMenu instance { get; private set; }
     public static bool isPaused => instance != null && (instance.paused || instance.returningToMenu);
     private bool paused;
     private bool returningToMenu;
@@ -24,6 +25,13 @@ public class pauseMenu : MonoBehaviour {
     [SerializeField] private string mainMenuScene = "Start Menu";
     [SerializeField] private string[] nonGameplayScenes = {"Start Menu"};
     
+    [Header("Checkpoint Menu")]
+    [SerializeField] private GameObject checkpointPanel;
+    [SerializeField] private TMP_Text checkpointStatus;
+    private bool checkpointOpen;
+    private checkpointIdent activeCheckpoint;
+    private SkillTreeOverlay skillTree;
+
     //Preps the pause menu system for general use, includes error checks before init.
     private void Awake() {
         if (instance != null && instance != this) {
@@ -65,7 +73,7 @@ public class pauseMenu : MonoBehaviour {
         hidePanels();
     }
     
-    //Handles exiting the pause menu with key presses, ESC closes the menu.
+    //Handles exiting the pause menu's with key presses, ESC closes the menu.
     private void Update() {
         if (instance != this || returningToMenu) {
             return;
@@ -75,6 +83,19 @@ public class pauseMenu : MonoBehaviour {
         if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) {
             return;
         }
+        if (checkpointOpen) {
+            if (skillTree != null) {
+                skillTree.CloseSkillTree();
+                skillTree = null;
+                checkpointPanel.SetActive(true);
+            }
+            else {
+                saveCheckpointResume();
+            }
+
+            return;
+        }
+
         if (!paused) {
             Pause();
         }
@@ -86,12 +107,19 @@ public class pauseMenu : MonoBehaviour {
         }
     }
 
-    //Main method for pausing the game, shows the initial menu and freezes gameplay.
+    //Main method for pausing the game, calls the actions method if checks are met.
     public void Pause() {
         if (instance != this || paused || returningToMenu) {
             return;
         }
 
+        pauseGameplay();
+        settingsPanel.SetActive(false);
+        pausePanel.SetActive(true);
+    }
+
+    //Action method that freezes gaemplay and allows player to move cursor.
+    private void pauseGameplay() {
         prevTimeScale = Time.timeScale;
         prevAudioPause = AudioListener.pause;
         prevCursorVisibility = Cursor.visible;
@@ -101,9 +129,6 @@ public class pauseMenu : MonoBehaviour {
         AudioListener.pause = true;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        settingsPanel.SetActive(false);
-        pausePanel.SetActive(true);
-        
     }
 
     //Main method for resuming the game, hides the pause menu and unfreezes gameplay.
@@ -128,7 +153,6 @@ public class pauseMenu : MonoBehaviour {
     }
 
     //Main method for closing the settings panel and returning to the pause menu.
-
     public void closeSettings() {
         if (instance != this || !paused || returningToMenu) {
             return;
@@ -138,6 +162,59 @@ public class pauseMenu : MonoBehaviour {
         pausePanel.SetActive(true); 
     }
 
+    //Locates selected checkpoint and opens the checkpoint panel/
+    internal void openCheckpoint(checkpointIdent checkpoint) {
+        if (paused || returningToMenu || checkpoint == null) {
+            return;
+        }
+        if (checkpointPanel == null || checkpointStatus == null) {
+            Debug.LogError("Assign the Panel and Status field son.");
+            return;
+        }
+
+        activeCheckpoint = checkpoint;
+        checkpointOpen = true;
+        checkpointStatus.text = "";
+        pauseGameplay();
+        checkpointPanel.SetActive(true);
+        audioHandler.Instance?.playCheckpointOpen();
+    }
+
+    //Checks if it can save, throws an error if it can't save, otherwise saves.
+    private bool saveOpenCheckpoint() {
+        saveDataHandler save = saveDataHandler.instance;
+        if (save == null || !save.saveCheckpoint(activeCheckpoint)) {
+            checkpointStatus.text = "Couldn't save, try again.";
+            return false;
+        }
+
+        return true;
+    }
+
+    //Functions calls the resume function upon above being true.
+    public void saveCheckpointResume() {
+        if (checkpointOpen && skillTree == null && saveOpenCheckpoint()) {
+                audioHandler.Instance?.playCheckpointClose();
+                Resume();
+        }
+    }
+
+    //Opens the existing skill tree, also maintains the checkpoint menu state.
+    public void openSkillTree() {
+        if (!checkpointOpen || skillTree != null) {
+            return;
+        }
+
+        SkillTreeOverlay overlay = FindAnyObjectByType<SkillTreeOverlay>();
+        if (overlay == null || !overlay.openSkillTree()) {
+            checkpointStatus.text = "Skill Tree Unavailable.";
+            return;
+        }
+
+    skillTree = overlay;
+    checkpointPanel.SetActive(false);
+    }
+
     //Method handles returning to the main menu scene "start menu" from whatever gameplay scene
     //the player is currently in, and cleans up gameplay objects to prevent duplicates.
     public void returnToMenu() {
@@ -145,6 +222,9 @@ public class pauseMenu : MonoBehaviour {
             return;
         }
         if (!Application.CanStreamedLevelBeLoaded(mainMenuScene)) {
+            return;
+        }
+        if (checkpointOpen && !saveOpenCheckpoint()) {
             return;
         }
 
@@ -199,6 +279,16 @@ public class pauseMenu : MonoBehaviour {
         if (settingsPanel != null) {
             settingsPanel.SetActive(false);
         }
+        if (skillTree != null) {
+            skillTree.CloseSkillTree();
+            skillTree = null;
+        }
+        if (checkpointPanel != null) {
+            checkpointPanel.SetActive(false);
+        }
+
+        checkpointOpen = false;
+        activeCheckpoint = null;
     }
 
     //Function determines whether the loaded scene isn't 
