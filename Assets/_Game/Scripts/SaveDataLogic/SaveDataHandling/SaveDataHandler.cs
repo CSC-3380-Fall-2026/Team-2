@@ -27,6 +27,9 @@ public class saveDataHandler : MonoBehaviour {
     //Holds the save slot until the game loads.
     private static (string fileName, SaveData data, bool restoreCheckpoint)?pendingSlot;
     
+    //Default checkpoint start variables.
+    private const string startM1Path = "Assets/Scenes/Actual Rooms/Game.unity";
+
     //Passes the seleceted file, and its relevant data to the gameplay handler.
     public static void prepareSlotLaunch(string fileName, SaveData data, bool restoreCheckpoint) {
         pendingSlot = (fileName, data, restoreCheckpoint);
@@ -243,69 +246,60 @@ public class saveDataHandler : MonoBehaviour {
             yield break;        
         }
     
-    isLoading = true;
-    Player player = null;
-    bool restorePhysics = false;
-    bool prevSimulated = false;
+        isLoading = true;
+        Player player = null;
+        bool restorePhysics = false;
+        bool prevSimulated = false;
 
         try {
             loadedData ??= saveHandler.Load();
-            if (loadedData == null) {
-                Debug.LogError("No Savedata Found.");
+            loadedData ??= createNewSave(defaultSaveData, saveData?.difficulty ?? 1);
+
+            bool hasCheckpoint = !string.IsNullOrWhiteSpace(loadedData.checkpointId) && !string.IsNullOrWhiteSpace(loadedData.checkpointScene);
+            string destinationScene = hasCheckpoint ? loadedData.checkpointScene : startM1Path;
+            string destinationId = hasCheckpoint ? loadedData.checkpointId : checkpointIdent.Start;
+            
+            if(!Application.CanStreamedLevelBeLoaded(destinationScene)) {
+                Debug.LogError ("Checkpoint Scene Unavailable: " + destinationScene);
                 yield break;
             }
 
-        if(string.IsNullOrWhiteSpace(loadedData.checkpointId) || string.IsNullOrWhiteSpace(loadedData.checkpointScene)) {
+            player = FindAnyObjectByType<Player>();
+            if (player == null || player.rb == null) {
+                Debug.LogError("Can't Respawn, Missing Player or RigidBody.");
+                yield break; 
+            }
+
+            prevSimulated = player.rb.simulated;
+            restorePhysics = true;
+            player.rb.linearVelocity = Vector2.zero;
+            player.rb.angularVelocity = 0f;
+            player.rb.simulated = false;
             saveData = loadedData;
+
+            if (SceneManager.GetActiveScene().path != destinationScene) {
+                AsyncOperation sceneLoad = SceneManager.LoadSceneAsync(destinationScene, LoadSceneMode.Single);
+                yield return sceneLoad;
+            }
+
+            yield return null;
+            checkpointIdent checkpoint = findSavedCheckpoint(destinationId, destinationScene);
+            if (checkpoint == null) {
+                Debug.LogError("Saved Checkpoint missing or duplicated: " + destinationId);
+                yield break;
+            }
+
+            if (!checkpoint.isConfigured()) {
+                Debug.LogError("Saved Checkpoint Missing Spawn or Room References.", checkpoint);
+                yield break;
+            }
+
             applySceneData();
-            Debug.LogError("Save has No Checkpoint Value");
-            yield break;
+            enemyResetHandler.applyInScene(checkpoint.gameObject.scene, saveData, checkpointReload: true);
+            SummonerEnemyAI.resetSummonScene(checkpoint.gameObject.scene);
+            FallingFloor.ResetInScene(checkpoint.gameObject.scene);
+            checkpoint.respawn(player);
         }
-
-        if(!Application.CanStreamedLevelBeLoaded(loadedData.checkpointScene)) {
-            Debug.LogError ("Checkpoint Scene Unavailable: " + loadedData.checkpointScene);
-            yield break;
-        }
-
-        player = FindAnyObjectByType<Player>();
-        
-        if (player == null || player.rb == null) {
-            Debug.LogError("Can't Respawn, Missing Player or RigidBody.");
-            yield break; 
-        }
-
-        prevSimulated = player.rb.simulated;
-        restorePhysics = true;
-        player.rb.linearVelocity = Vector2.zero;
-        player.rb.angularVelocity = 0f;
-        player.rb.simulated = false;
-        saveData = loadedData;
-
-        if (SceneManager.GetActiveScene().path != saveData.checkpointScene) {
-            AsyncOperation sceneLoad = SceneManager.LoadSceneAsync(saveData.checkpointScene, LoadSceneMode.Single);
-            yield return sceneLoad;
-        }
-
-        yield return null;
-        checkpointIdent checkpoint = findSavedCheckpoint(saveData.checkpointId, saveData.checkpointScene);
-        
-        if (checkpoint == null) {
-            Debug.LogError("Saved Checkpoint missing or duplicated: " + saveData.checkpointId);
-            yield break;
-        }
-
-        if (!checkpoint.isConfigured()) {
-            Debug.LogError("Saved Checkpoint Missing Spawn or Room References.", checkpoint);
-            yield break;
-        }
-
-        applySceneData();
-        enemyResetHandler.applyInScene(checkpoint.gameObject.scene, saveData, checkpointReload: true);
-        SummonerEnemyAI.resetSummonScene(checkpoint.gameObject.scene);
-        FallingFloor.ResetInScene(checkpoint.gameObject.scene);
-        checkpoint.respawn(player);
-        }
-        
         finally {
             if(restorePhysics && player != null && player.rb != null) {
                 player.rb.simulated = prevSimulated;

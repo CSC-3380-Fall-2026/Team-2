@@ -39,7 +39,6 @@ public class checkpointHandler : MonoBehaviour {
         if(checkpoint != null && checkpoint.isConfigured()) {
             cMenu.openCheckpoint(checkpoint);
         }
-        //Debug.Log("Save Called.");
     }
 
     //Searches for nearest checkpoint in range, via math calculations.
@@ -49,7 +48,7 @@ public class checkpointHandler : MonoBehaviour {
         checkpointIdent[] checkpoints = FindObjectsByType<checkpointIdent>();
 
         foreach (checkpointIdent checkpoint in checkpoints) {
-            if (!checkpoint.isActiveAndEnabled) {
+            if (!checkpoint.isActiveAndEnabled || checkpoint.isStart) {
                 continue;
             }
 
