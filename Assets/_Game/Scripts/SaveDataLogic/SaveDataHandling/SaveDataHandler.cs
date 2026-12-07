@@ -155,14 +155,14 @@ public class saveDataHandler : MonoBehaviour {
     }
     
 
-    //Saves the data to the save file.
-    public void saveFile() {
-        if (isLoading) {
-            return;
+    //Saves the current data to the file, reports whether it was written.
+    public bool saveFile() {
+        if (isLoading || saveHandler == null || saveData == null) {
+            return false;
         }
         
         captureSceneState();
-        saveHandler.Save(saveData);
+        return saveHandler.trySave(saveData, true);
     }
 
     //Captures state before loading next scene.
@@ -178,7 +178,7 @@ public class saveDataHandler : MonoBehaviour {
     //Debug method for saving and loading data manually pre-checkpoints.
     //MUST BE HOLDING CTRL, O = Save, L = Load
     private void Update() {
-        if (instance != this || SceneManager.GetActiveScene().name == "Start Menu") {
+        if (instance != this || SceneManager.GetActiveScene().name == "Start Menu" || pauseMenu.isPaused) {
             return;
         }
 
@@ -197,26 +197,35 @@ public class saveDataHandler : MonoBehaviour {
     }
 
     //Selects a checkpoint and writes the checkpoint to the save file.
-    public void saveCheckpoint(checkpointIdent checkpoint) {
-        if (isLoading || checkpoint == null) {
-            return;
+    //if the write fails, keep the previous data saved.
+    public bool saveCheckpoint(checkpointIdent checkpoint) {
+        if (isLoading || checkpoint == null || saveData == null) {
+            return false;
         }
 
         if (!checkpoint.isConfigured()) {
             Debug.LogError("Checkpoint missing information. SaveDataHandler.cs", checkpoint);
-            return;
+            return false;
         } 
 
         string scenePath = checkpoint.gameObject.scene.path;
 
         if(string.IsNullOrEmpty(scenePath) || !Application.CanStreamedLevelBeLoaded(scenePath)) {
             Debug.LogError("Checkpoint scene must be saved. SaveDataHandler.cs", checkpoint);
-            return;
+            return false;
         }
 
+        string prevId = checkpoint.checkpointId;
+        string prevScene = scenePath;
         saveData.checkpointId = checkpoint.checkpointId;
         saveData.checkpointScene = scenePath;
-        saveFile();
+        if (saveFile()) {
+            return true;
+        }
+
+        saveData.checkpointId = prevId;
+        saveData.checkpointScene = prevScene;
+        return false;
     }
 
     //Starts the routine for loading the save file when requested.

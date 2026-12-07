@@ -16,37 +16,30 @@ public class checkpointHandler : MonoBehaviour {
         if (keyboard != null && !keyboard.ctrlKey.isPressed && keyboard.oKey.wasPressedThisFrame) {
             interactWithCheckpoint();
         }
-
-        Player player = GetComponent<Player>();
-        
-        if (player == null || player.isDead) {
-            return;
-        }
-        if (saveDataHandler.instance != null && saveDataHandler.instance.isLoading) {
-            return;
-        }
     }
 
-    //Checks for nearest checkpoint, if none is in range or no saveHandler, return, otherwise saves.
+    //opens the menu for the nearest checkpoint, if the player can interact. 
     public void interactWithCheckpoint() {
         Player player = GetComponent<Player>();
-        checkpointIdent checkpoint = findNearestCheckpoint();
+        saveDataHandler save = saveDataHandler.instance;
+        pauseMenu cMenu = pauseMenu.instance;
 
-        if (player == null || player.isDead) {
+        if (player == null || player.isDead || player.isSkillTreeOpen) {
             return;
         }
-
-        if (checkpoint == null) {
+        if (save == null || cMenu == null || save.isLoading || pauseMenu.isPaused) {
             return;
         }
-
         if (saveDataHandler.instance == null) {
             Debug.LogError("Cannot save: no SaveHandler exists. checkpointHandler.cs", this);
             return;
         }
 
-        saveDataHandler.instance.saveCheckpoint(checkpoint);
-        Debug.Log("Save Called.");
+        checkpointIdent checkpoint = findNearestCheckpoint();
+        if(checkpoint != null && checkpoint.isConfigured()) {
+            cMenu.openCheckpoint(checkpoint);
+        }
+        //Debug.Log("Save Called.");
     }
 
     //Searches for nearest checkpoint in range, via math calculations.
