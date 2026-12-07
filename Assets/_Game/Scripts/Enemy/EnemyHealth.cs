@@ -7,25 +7,46 @@ public class EnemyHealth : MonoBehaviour
     public int CurrentHealth => health;
     internal enemyResetHandler RoomReset { get; set; }
 
+    [Header("Enemy Sound Effects")]
+    public AudioClip hitSound;
+    public AudioClip deathSound; // add sound 
+
     void Start()
     {
         health = maxHealth;
     }
 
-    //Applies damage. tracks enemy death so death can be turned on or off.
-    public void TakeDamage(int damage) {
+    //Applies damage. tracks enemy death so death can be turned on or off. (Reworked with adding sounds)
+    public void TakeDamage(int damage)
+    {
         if (damage <= 0 || health <= 0) return;
+
         health -= damage;
 
-        if (health > 0) {
+        if (health > 0)
+        {
+            // Plays sound when enemy takes damage
+            if (audioHandler.Instance != null && hitSound != null)
+            {
+                audioHandler.Instance.playSfx(hitSound);
+            }
+
             return;
         }
 
-        if (RoomReset != null) {
+        // Plays sound when enemy dies
+        if (audioHandler.Instance != null && deathSound != null)
+        {
+            audioHandler.Instance.playSfx(deathSound);
+        }
+
+        if (RoomReset != null)
+        {
             RoomReset.RecordDeath(this);
             gameObject.SetActive(false);
         }
-        else {
+        else
+        {
             Destroy(gameObject);
         }
     }
