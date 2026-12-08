@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 7603701057892333489}
   - component: {fileID: 4551987404955562815}
   - component: {fileID: 7438250584094189076}
+  - component: {fileID: 7633640080737052354}
   m_Layer: 0
   m_Name: RangedEnemy
   m_TagString: Untagged
@@ -246,3 +247,25 @@ MonoBehaviour:
   minimumSpeed: 10
   damage: 1
   hitDelay: 0.3
+--- !u!95 &7633640080737052354
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4167371420825506552}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 281108c1215058f4bbe11c4469ed731d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
