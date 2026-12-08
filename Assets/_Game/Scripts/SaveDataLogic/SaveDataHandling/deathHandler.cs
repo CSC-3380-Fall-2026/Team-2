@@ -9,7 +9,7 @@ public class deathHandler : MonoBehaviour
 {
     //Death Delay currently set to 3 seconds before respawning (3f).
     [SerializeField, Min(0f)] private float deathDelay = 3f;
-
+    private const float messageDelay = 3f;    
     private bool isHandlingDeath; //default = false
 
     //Method checks if death is already being handled & saveDataHandler exist.
@@ -31,9 +31,25 @@ public class deathHandler : MonoBehaviour
     //Method that does all the handling, restores the player
     //to the previous checkpoint after finishing.
     private IEnumerator loadAfterDeath(Action onFinished) {
-        yield return new WaitForSecondsRealtime(deathDelay);
+        deathUI screen = FindAnyObjectByType<deathUI>();
+        float respawn = Time.unscaledTime + deathDelay;
 
         try {
+            screen?.Show();
+            audioHandler.Instance?.playDeath();
+            if(screen != null && screen.isTyping) {
+                while (screen != null && screen.isTyping) {
+                    yield return null;
+                }
+                if (screen != null && screen.isActiveAndEnabled) {
+                    respawn = Mathf.Max(respawn, Time.unscaledTime + messageDelay);
+                }
+            }
+            
+            float remainingDelay = respawn - Time.unscaledTime;
+            if (remainingDelay > 0f) {
+                yield return new WaitForSecondsRealtime(remainingDelay);
+            }
             if (saveDataHandler.instance == null) {
                 Debug.LogError("Cannot load as no save data handler exists. deathHandler.cs", this);
             }
@@ -42,6 +58,10 @@ public class deathHandler : MonoBehaviour
             }
         }
         finally {
+            if (screen != null) {
+                screen.hide();
+            }
+            
             isHandlingDeath = false;
             onFinished?.Invoke();
         }

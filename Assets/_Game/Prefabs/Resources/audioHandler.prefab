@@ -184,6 +184,8 @@ MonoBehaviour:
   uiClick: {fileID: 8300000, guid: 068d012a40ed2464a9de1e93aa81526e, type: 3}
   checkpointOpen: {fileID: 8300000, guid: f4fd4801df06b814d9fe6167709f1e75, type: 3}
   checkpointClose: {fileID: 8300000, guid: e6b11eacef39a1744b394f44c03583c5, type: 3}
+  deathType: {fileID: 8300000, guid: d1d11f94c86c6084c92757d81e59f73a, type: 3}
+  Death: {fileID: 8300000, guid: 5f57fc7d054e962459743682b753f9c8, type: 3}
 --- !u!1 &6032081517914196199
 GameObject:
   m_ObjectHideFlags: 0
