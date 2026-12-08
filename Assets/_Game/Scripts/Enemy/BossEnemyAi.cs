@@ -1,5 +1,5 @@
-
 using UnityEngine;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(EnemyHealth))]
 [RequireComponent(typeof(Rigidbody2D))]
@@ -9,6 +9,7 @@ public class BossEnemyAI : MonoBehaviour
     public float moveSpeed = 1.5f;
     public float detectionRange = 12f;
     public float stopDistance = 4f;
+    private float initMoveSpeed;
 
     [Header("Projectile Attack")]
     public GameObject projectilePrefab;
@@ -16,9 +17,22 @@ public class BossEnemyAI : MonoBehaviour
     public float shootingRange = 8f;
     public float attackCooldown = 2f;
 
+    public AudioClip projectileSound; //adds projectile sound
+
     [Header("Summoning")]
     public GameObject minionPrefab;
     public float spawnDistance = 2f;
+
+
+
+    public AudioClip summonSound; //adds sound
+    private readonly List<GameObject> spawnedMinions = new();
+
+    [Header("Boss Music")]
+    public AudioClip bossMusic;
+    public AudioClip explorationMusic;
+
+    private bool bossMusicPlaying = false; //entirely for the music
 
     private Transform player;
     private EnemyHealth bossHealth;
@@ -28,12 +42,31 @@ public class BossEnemyAI : MonoBehaviour
     private bool phaseOneStarted = false;
     private bool phaseTwoStarted = false;
 
-    private Vector2 moveDirection;
+    private Vector2 moveDirection;    
 
     void Start()
     {
         bossHealth = GetComponent<EnemyHealth>();
         rb = GetComponent<Rigidbody2D>();
+        initMoveSpeed = moveSpeed;
+    }
+
+    //Clears movement after reposition. restores original 
+    //speed, and boss phases after revival 
+    internal void ResetRoomMovement(bool revived) {
+        moveDirection = Vector2.zero;
+        if (!revived) {
+            return;
+        }
+        StopBossMusic(); // resets music on player death/restart 
+
+        if (phaseTwoStarted) {
+            moveSpeed = initMoveSpeed;
+        }
+
+        phaseOneStarted = false;
+        phaseTwoStarted = false;
+        nextAttackTime = 0f;
     }
 
     void Update()
@@ -72,6 +105,12 @@ public class BossEnemyAI : MonoBehaviour
 
         if (distance > detectionRange)
             return;
+        if (!bossMusicPlaying && bossMusic != null &&
+    audioHandler.Instance != null)
+        {
+            audioHandler.Instance.playMusic(bossMusic);
+            bossMusicPlaying = true;
+        } // For music
 
         Vector2 direction =
             (player.position - transform.position).normalized;
@@ -110,6 +149,12 @@ public class BossEnemyAI : MonoBehaviour
 
         if (projectile != null)
             projectile.SetDirection(direction);
+
+        // Plays the projectile shooting sound
+        if (audioHandler.Instance != null && projectileSound != null)
+        {
+            audioHandler.Instance.playSfx(projectileSound);
+        }
     }
 
     void SpawnMinions(int amount)
@@ -130,13 +175,50 @@ public class BossEnemyAI : MonoBehaviour
                 0f
             ) * spawnDistance;
 
-            Instantiate(
+            GameObject minion = Instantiate(
                 minionPrefab,
                 transform.position + offset,
                 Quaternion.identity
             );
+            spawnedMinions.Add(minion);
+        }
+
+        // Plays sound when the boss summons enemies
+        if (audioHandler.Instance != null && summonSound != null)
+        {
+            audioHandler.Instance.playSfx(summonSound);
         }
 
         Debug.Log("Boss spawned " + amount + " enemies!");
+    }
+
+    //Removes survivng minions from previous boss attempt.
+    internal void ClearSpawnedMinions() {
+        foreach (GameObject minion in spawnedMinions) {
+            if (minion != null) {
+                minion.SetActive(false);
+                Destroy(minion);
+            }
+        }
+    
+    spawnedMinions.Clear();
+    }
+    private void StopBossMusic()
+    {
+        if (!bossMusicPlaying)
+            return;
+
+        bossMusicPlaying = false;
+
+        if (audioHandler.Instance != null &&
+            explorationMusic != null)
+        {
+            audioHandler.Instance.playMusic(explorationMusic);
+        }
+    } //restores background music
+
+    private void OnDisable()
+    {
+        StopBossMusic();
     }
 }

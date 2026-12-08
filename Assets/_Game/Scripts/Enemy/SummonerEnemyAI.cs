@@ -1,6 +1,7 @@
 
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SummonerEnemyAI : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class SummonerEnemyAI : MonoBehaviour
     public float spawnDistance = 1.5f;
 
     public int maxMinions = 3;
+
+    [Header("Summoning Sound")] // adds sound
+    public AudioClip summonSound;
 
 
     private Transform player;
@@ -27,6 +31,29 @@ public class SummonerEnemyAI : MonoBehaviour
     void Start()
     {
         nextSummonTime = Time.time + summonInterval;
+    }
+
+    //Function to clear summoned enemies. 
+    internal void resetSummons() {
+        foreach (GameObject minion in minions) {
+            if (minion != null) {
+                minion.SetActive(false);
+                Destroy(minion);
+            }
+        }
+
+        minions.Clear();
+        totalMinionsSpawned = 0;
+        nextSummonTime = Time.time + summonInterval;
+    }
+
+    //Clears summons across the scene on checkpoint loads.
+    internal static void resetSummonScene(Scene scene) {
+        foreach (SummonerEnemyAI summoner in FindObjectsByType<SummonerEnemyAI>(FindObjectsInactive.Include)) {
+            if (summoner.gameObject.scene == scene) {
+                summoner.resetSummons();
+            }
+        }
     }
 
     void Update()
@@ -103,6 +130,12 @@ public class SummonerEnemyAI : MonoBehaviour
         );
 
         minions.Add(minion);
+
+        // Plays sound when a minion is summoned
+        if (audioHandler.Instance != null && summonSound != null)
+        {
+            audioHandler.Instance.playSfx(summonSound);
+        }
 
         Debug.Log("Summoner spawned a minion!");
     }
