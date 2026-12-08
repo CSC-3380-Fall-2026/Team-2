@@ -154,10 +154,10 @@ MonoBehaviour:
   bounceSpeedDuration: 1
   maxBounceSpeed: 60
   currentCharge: 0
-  chargePerMash: 4
-  maxCharge: 30
+  chargePerMash: 7
+  maxCharge: 50
   spinDecayRate: 2
-  spinDeceleration: 1
+  spinDeceleration: 0.1
   isSpinning: 0
   isLaunching: 0
   rb: {fileID: 1761649164596192525}

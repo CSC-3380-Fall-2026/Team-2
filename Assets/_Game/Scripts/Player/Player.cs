@@ -78,7 +78,7 @@ public class Player : MonoBehaviour
 
 
     [Header("Skill Points")]
-    [System.NonSerialized] public int skillPoints = 9;
+    [System.NonSerialized] public int skillPoints = 0;
 
     void Awake()
     {
@@ -101,6 +101,9 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        if (pauseMenu.isPaused) {
+            return;
+        }
 
         //The player dies only when fully over a hazard and not touching any floor
         if (Time.time >= hazardImmuneUntil && !playerCollider.IsTouchingLayers(floorLayerMask) && IsFullyOnHazard())
@@ -183,7 +186,7 @@ public class Player : MonoBehaviour
 
     void OnMove(InputValue move)
     {
-        if (controlsBlocked)
+        if (isDead || (saveDataHandler.instance != null && saveDataHandler.instance.isLoading))
         {
             return;
         }
@@ -193,7 +196,7 @@ public class Player : MonoBehaviour
 
     void OnSpin(InputValue spin)
     {
-        if (controlsBlocked)
+        if (controlsBlocked || pauseMenu.isPaused)
         {
             return;
         }
@@ -217,7 +220,7 @@ public class Player : MonoBehaviour
 
     void OnShoot(InputValue shoot)
     {
-        if (controlsBlocked)
+        if (controlsBlocked || pauseMenu.isPaused)
         {
             return;
         }

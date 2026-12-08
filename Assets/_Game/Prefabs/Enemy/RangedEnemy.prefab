@@ -207,6 +207,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 3
   health: 0
+  hitSound: {fileID: 8300000, guid: 227c97e3b2522bb4a87458ba6cdd9e96, type: 3}
+  deathSound: {fileID: 8300000, guid: f450b693915890d48a0ddbf1daf25d9d, type: 3}
 --- !u!114 &4551987404955562815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,9 +221,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bce731e860ce38a4f9cbdff9136fe503, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedEnemyAI
-  moveSpeed: 2.5
+  moveSpeed: 0
   detectionRange: 8
-  shootingRange: 5
+  shootingRange: 10
   stopDistance: 3
   attackCooldown: 1.5
   projectilePrefab: {fileID: 637217472112597133, guid: 877e35bfeb65efc4b884e276b3623707, type: 3}
@@ -229,6 +231,7 @@ MonoBehaviour:
   wallLayers:
     serializedVersion: 2
     m_Bits: 64
+  projectileSound: {fileID: 8300000, guid: 421c604405841684db69f29a4eff0328, type: 3}
 --- !u!114 &7438250584094189076
 MonoBehaviour:
   m_ObjectHideFlags: 0

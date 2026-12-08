@@ -35,6 +35,18 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/archived-rooms/Maze 1.unity
     guid: 4803fbd73bad2354a8fc0b1bd6c97595
+  - enabled: 1
+    path: Assets/Scenes/Actual Rooms/Map 2/Map2 Hub.unity
+    guid: a6f15df3fa3b7c148912f4b9ee4652b4
+  - enabled: 1
+    path: Assets/Scenes/Actual Rooms/Map 2/Map2 Room1.unity
+    guid: cedf3405392d7e74ba98c8b8f2bfe661
+  - enabled: 1
+    path: Assets/Scenes/Actual Rooms/Map 2/Map2 Room2.unity
+    guid: 5c3ef761da1772b49af6439448960e33
+  - enabled: 1
+    path: Assets/Scenes/Actual Rooms/Map 2/Map2 Room3.unity
+    guid: 95fd046229a02b94e9fd4792e061e8d3
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

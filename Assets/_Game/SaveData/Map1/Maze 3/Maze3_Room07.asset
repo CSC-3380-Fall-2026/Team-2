@@ -21,7 +21,9 @@ MonoBehaviour:
   upRoom: {fileID: 0}
   downRoom: {fileID: 11400000, guid: cce5060225aa1ff4496b8b0a776d22c7, type: 2}
   isPuzzleSolved: 0
-  isEnemyAliveList: 
-  isEnemyAbleRespawnList: 
-  enemyLocationList: []
-  enemyNameList: []
+  isEnemyAliveList: 01y
+  isEnemyAbleRespawnList: 00y
+  enemyLocationList:
+  - {x: 38, y: 0}
+  enemyNameList:
+  - SummonerEnemy

@@ -6,6 +6,8 @@ public class checkpointIdent : MonoBehaviour {
 
 //Variables
 public string checkpointId;
+internal const string Start = "default";
+internal bool isStart => checkpointId == Start;
 public Transform spawn;
 public RoomData roomData;
 public CameraManager roomCamera;
