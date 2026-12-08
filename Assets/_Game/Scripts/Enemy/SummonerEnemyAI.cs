@@ -15,6 +15,9 @@ public class SummonerEnemyAI : MonoBehaviour
 
     public int maxMinions = 3;
 
+    [Header("Summoning Sound")] // adds sound
+    public AudioClip summonSound;
+
 
     private Transform player;
 
@@ -127,6 +130,12 @@ public class SummonerEnemyAI : MonoBehaviour
         );
 
         minions.Add(minion);
+
+        // Plays sound when a minion is summoned
+        if (audioHandler.Instance != null && summonSound != null)
+        {
+            audioHandler.Instance.playSfx(summonSound);
+        }
 
         Debug.Log("Summoner spawned a minion!");
     }

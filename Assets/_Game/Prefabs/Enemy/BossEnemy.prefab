@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4025251526708773464}
   - component: {fileID: 9137159229362125159}
   - component: {fileID: 6433140458146857947}
+  - component: {fileID: 3226337688689364527}
   m_Layer: 0
   m_Name: BossEnemy
   m_TagString: Untagged
@@ -34,7 +35,8 @@ Transform:
   m_LocalPosition: {x: 5, y: 2, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7381310099614104049}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4458424999772550442
@@ -174,6 +176,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 30
   health: 0
+  hitSound: {fileID: 8300000, guid: aed687d032d675e4aacd0dc7bbfdb76c, type: 3}
+  deathSound: {fileID: 8300000, guid: 55be9b732bf4a5542a6ad4754f68c419, type: 3}
 --- !u!114 &9137159229362125159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,3 +215,59 @@ MonoBehaviour:
   minimumSpeed: 10
   damage: 2
   hitDelay: 0.3
+--- !u!114 &3226337688689364527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646635886796327330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04cc01f0879867a41a4dbc615f1c517c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossEnemyAI
+  moveSpeed: 1.5
+  detectionRange: 12
+  stopDistance: 4
+  projectilePrefab: {fileID: 637217472112597133, guid: 877e35bfeb65efc4b884e276b3623707, type: 3}
+  firePoint: {fileID: 7381310099614104049}
+  shootingRange: 11
+  attackCooldown: 2
+  projectileSound: {fileID: 8300000, guid: 421c604405841684db69f29a4eff0328, type: 3}
+  minionPrefab: {fileID: 1646635886796327330, guid: 29e2cc6af09e115488d64b3955b2ca8d, type: 3}
+  spawnDistance: 2
+  summonSound: {fileID: 8300000, guid: c1a2b7bb2f765214c942fd08dc9e7bc3, type: 3}
+  bossMusic: {fileID: 8300000, guid: e04bcd4907f32de4aa64ada4925ce380, type: 3}
+  explorationMusic: {fileID: 8300000, guid: 47e14b49aedbd904a9ad5ead3972fac6, type: 3}
+--- !u!1 &6167679689341390140
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7381310099614104049}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7381310099614104049
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6167679689341390140}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 755929800399888103}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
