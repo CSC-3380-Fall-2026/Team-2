@@ -2,12 +2,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-//Row of pips at the top of the screen showing how many Room 2 torches are lit (never which).
+//Row of pips showing how many torches of a TorchPuzzle are lit. Put the prefab under the scene's Canvas.
 //Only shown while the player is burning. Flashes red and empties when a torch is lit out of order.
 public class TorchPipsHUD : MonoBehaviour
 {
+    [Tooltip("Optional. Leave empty to use the TorchPuzzle in the scene.")]
     [SerializeField] private TorchPuzzle puzzle;
-    [SerializeField] private BurnStatus burnStatus;
     [SerializeField] private float pipSize = 28f;
     [SerializeField] private float pipSpacing = 12f;
     [SerializeField] private Color unlitColor = new Color(0.35f, 0.35f, 0.4f, 0.9f);
@@ -29,6 +29,16 @@ public class TorchPipsHUD : MonoBehaviour
         group.alpha = 0f;
         group.blocksRaycasts = false;
         group.interactable = false;
+
+        if (puzzle == null)
+        {
+            puzzle = FindAnyObjectByType<TorchPuzzle>();
+        }
+    }
+
+    //Built in Start so the puzzle has already found its torches in Awake
+    void Start()
+    {
         BuildPips();
     }
 
@@ -52,7 +62,7 @@ public class TorchPipsHUD : MonoBehaviour
 
     void BuildPips()
     {
-        int count = puzzle != null ? puzzle.TorchCount : 5;
+        int count = puzzle != null ? puzzle.TorchCount : 0;
         pips = new Image[count];
         float width = count * pipSize + (count - 1) * pipSpacing;
         for (int i = 0; i < count; i++)
@@ -71,8 +81,13 @@ public class TorchPipsHUD : MonoBehaviour
 
     void Update()
     {
+        BurnStatus burnStatus = BurnStatus.Instance;
         bool burning = burnStatus != null && burnStatus.IsBurning;
         group.alpha = burning ? 1f : 0f;
+        if (pips == null)
+        {
+            return;
+        }
 
         //Re-sync whenever not mid-flash (covers resets from water and respawns)
         if (flashRoutine == null && puzzle != null)

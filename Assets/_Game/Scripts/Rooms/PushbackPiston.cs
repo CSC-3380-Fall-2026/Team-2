@@ -1,7 +1,6 @@
 using UnityEngine;
 
-//Pushback wall (Map 2 Room 1). Every interval seconds it slams out extendDistance tiles
-//in pushDirection, holds, then retracts. Touching it while it extends launches the player.
+//Pushback wall (Map 2 Room 1). Every interval seconds it slams out extendDistance tiles in pushDirection, holds, then retracts. Touching it while it extends launches the player.
 [RequireComponent(typeof(Rigidbody2D))]
 public class PushbackPiston : MonoBehaviour
 {

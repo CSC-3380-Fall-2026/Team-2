@@ -23,6 +23,9 @@ public class saveDataHandler : MonoBehaviour {
     private saveFileHandler saveHandler;
     public static saveDataHandler instance { get; private set; }
     public bool isLoading {get; private set;}
+
+    //Set when the next checkpoint restore must reload the scene even if it is already open (e.g. a carried key was lost).
+    private bool forceSceneReload;
     
     //Holds the save slot until the game loads.
     private static (string fileName, SaveData data, bool restoreCheckpoint)?pendingSlot;
@@ -218,6 +221,11 @@ public class saveDataHandler : MonoBehaviour {
         saveFile();
     }
 
+    //Makes the next checkpoint restore reload its scene from scratch, so every puzzle in it resets.
+    public void reloadSceneOnNextRestore() {
+        forceSceneReload = true;
+    }
+
     //Starts the routine for loading the save file when requested.
     public IEnumerator loadFileRoutine() {
         return restoreCheckpoint(null);
@@ -236,9 +244,13 @@ public class saveDataHandler : MonoBehaviour {
     Player player = null;
     bool restorePhysics = false;
     bool prevSimulated = false;
+    bool reloadScene = false;
 
         try {
             loadedData ??= saveHandler.Load();
+            //Used up by this restore whether or not it gets to the scene load
+            reloadScene = forceSceneReload;
+            forceSceneReload = false;
             if (loadedData == null) {
                 Debug.LogError("No Savedata Found.");
                 yield break;
@@ -270,7 +282,7 @@ public class saveDataHandler : MonoBehaviour {
         player.rb.simulated = false;
         saveData = loadedData;
 
-        if (SceneManager.GetActiveScene().path != saveData.checkpointScene) {
+        if (reloadScene || SceneManager.GetActiveScene().path != saveData.checkpointScene) {
             AsyncOperation sceneLoad = SceneManager.LoadSceneAsync(saveData.checkpointScene, LoadSceneMode.Single);
             yield return sceneLoad;
         }

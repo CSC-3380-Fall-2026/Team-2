@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-//Tracks whether the player is on fire (Map 2 Room 2). Once lit, the player has burnDuration
-//seconds before bursting into flames and dying. The timer is never refilled while burning.
+//Tracks whether the player is on fire. Once lit, the player has burnDuration seconds before bursting into flames and dying.
+//Put one BurnStatus prefab in any scene that uses FlameSource, WaterPool or Torch. They find it through BurnStatus.Instance, so nothing needs to be linked by hand.
 public class BurnStatus : MonoBehaviour
 {
     [SerializeField] private float burnDuration = 10f;
@@ -14,19 +14,36 @@ public class BurnStatus : MonoBehaviour
     private SpriteRenderer playerSprite;
     private Color playerColor;
 
+    //The BurnStatus in the loaded scene, or null if the scene has none
+    public static BurnStatus Instance { get; private set; }
+
     public bool IsBurning { get; private set; }
     public float TimeLeft => timeLeft;
+    public float BurnDuration => burnDuration;
 
-    //Fires when the fire is put out by water (not by dying)
+    //Fires when the player catches fire
+    public event Action Ignited;
+    //Fires when the fire is put out by water
     public event Action Extinguished;
 
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Debug.LogWarning($"More than one BurnStatus in the scene. Using {Instance.name}, ignoring {name}.", this);
+            return;
+        }
+        Instance = this;
         Player.Respawned += StopBurning;
     }
 
     void OnDestroy()
     {
+        if (Instance != this)
+        {
+            return;
+        }
+        Instance = null;
         Player.Respawned -= StopBurning;
     }
 
@@ -46,6 +63,7 @@ public class BurnStatus : MonoBehaviour
 
         IsBurning = true;
         timeLeft = burnDuration;
+        Ignited?.Invoke();
     }
 
     //Put out by water

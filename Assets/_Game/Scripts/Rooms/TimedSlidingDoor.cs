@@ -1,8 +1,7 @@
 using UnityEngine;
 
 //Two door halves that slowly slide shut over closeDuration seconds (Map 2 Room 1).
-//Once fully closed, touching a half kills the player. Restarts open after every respawn,
-//and opens for good once keyId has been collected.
+//Once fully closed, touching the door kills the player. Restarts open after every respawn. Opens once keyId is picked up (dying with it reloads the room) and stays open once it has been collected.
 public class TimedSlidingDoor : MonoBehaviour, iSaveData
 {
     [SerializeField] private float closeDuration = 20f;
@@ -37,13 +36,13 @@ public class TimedSlidingDoor : MonoBehaviour, iSaveData
         rightHalf.gameObject.AddComponent<DoorHalfContact>().door = this;
 
         Player.Respawned += ResetDoor;
-        KeyItem.Collected += OnKeyCollected;
+        KeyItem.PickedUp += OnKeyCollected;
     }
 
     void OnDestroy()
     {
         Player.Respawned -= ResetDoor;
-        KeyItem.Collected -= OnKeyCollected;
+        KeyItem.PickedUp -= OnKeyCollected;
     }
 
     void FixedUpdate()

@@ -1,15 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-//Boss room lock that needs every key in requiredKeys (collected with KeyItem).
+//Boss room lock that needs every key in requiredKeys (collected by carrying a KeyItem back to a KeyDropOff).
 //Lights one slot sprite per key held and opens the doors once all of them are held.
 public class BossKeyLock : MonoBehaviour, iSaveData
 {
     [SerializeField] private string[] requiredKeys = { "Map2_Key1", "Map2_Key2", "Map2_Key3" };
-    //Door wall objects that get turned off when unlocked
+    //Door wall objects get turned off when unlocked
     [SerializeField] private GameObject[] doorObjects;
-    //Slot sprites; slot i lights up when requiredKeys[i % requiredKeys.Length] is held
-    [SerializeField] private SpriteRenderer[] slotRenderers;
+    [SerializeField] private SpriteRenderer[] slotRenderers; //Slot Sprites
     [SerializeField] private Color litColor = Color.white;
     [SerializeField] private Color dimColor = new Color(0.2f, 0.2f, 0.2f, 0.6f);
 
