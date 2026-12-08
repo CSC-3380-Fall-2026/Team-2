@@ -75,7 +75,7 @@ public class pauseMenu : MonoBehaviour {
     
     //Handles exiting the pause menu's with key presses, ESC closes the menu.
     private void Update() {
-        if (instance != this || returningToMenu) {
+        if (instance != this || returningToMenu || (Player.instance != null && Player.instance.isDead)) {
             return;
         }
 

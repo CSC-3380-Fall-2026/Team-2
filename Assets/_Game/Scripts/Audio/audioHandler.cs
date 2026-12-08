@@ -29,9 +29,10 @@ public class audioHandler : MonoBehaviour {
     [SerializeField] private AudioClip uiClick;
     [SerializeField] private AudioClip checkpointOpen;
     [SerializeField] private AudioClip checkpointClose;
-
-    //[Header("___ Sounds")]
-    //Serialize go here
+    [SerializeField] private AudioClip deathType;
+    
+    [Header("Player Sounds")]
+    [SerializeField] private AudioClip Death;
 
     //Keeps one audio handler on scene changes.
     private void Awake() {
@@ -120,6 +121,17 @@ public class audioHandler : MonoBehaviour {
     public void playCheckpointClose() {
         if (checkpointClose != null) {
             uiSource.PlayOneShot(checkpointClose);
+        }
+    }
+
+    //Plays death sound.
+    public void playDeath() {
+        playSfx(Death);
+    }
+    //Plays death splash text type sound.
+    public void playdeathType() {
+        if (deathType != null) {
+            uiSource.PlayOneShot(deathType);
         }
     }
 
