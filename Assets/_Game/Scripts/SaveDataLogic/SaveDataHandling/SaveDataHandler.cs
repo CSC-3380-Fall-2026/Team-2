@@ -27,14 +27,17 @@ public class saveDataHandler : MonoBehaviour {
     private bool forceSceneReload;
     
     //Holds the save slot until the game loads.
-    private static (string fileName, SaveData data, bool restoreCheckpoint)? pendingSlot;
+    private static (string fileName, SaveData data, bool restoreCheckpoint, string startPath, string startMarker, DefaultSaveData defaults)? pendingSlot;
     
     //Default checkpoint start variables.
     private const string startM1Path = "Assets/Scenes/Actual Rooms/Game.unity";
+    private string activeStartPath = startM1Path;
+    private string activeStartMarker = checkpointIdent.Start;
+    private DefaultSaveData activeDefault;
 
     //Passes the seleceted file, and its relevant data to the gameplay handler.
-    public static void prepareSlotLaunch(string fileName, SaveData data, bool restoreCheckpoint) {
-        pendingSlot = (fileName, data, restoreCheckpoint);
+    public static void prepareSlotLaunch(string fileName, SaveData data, bool restoreCheckpoint, string startPath, string startMarker, DefaultSaveData defaults) {
+        pendingSlot = (fileName, data, restoreCheckpoint, startPath, startMarker, defaults);
     }
 
     //Clears the pending slot when requested.
@@ -113,6 +116,9 @@ public class saveDataHandler : MonoBehaviour {
 
             saveHandler = new saveFileHandler(Application.persistentDataPath, slot.fileName);
             saveData = slot.data;
+            activeStartPath = slot.startPath;
+            activeStartMarker = slot.startMarker;
+            activeDefault = slot.defaults;
 
             if (slot.restoreCheckpoint && !string.IsNullOrWhiteSpace(saveData.checkpointId) && !string.IsNullOrWhiteSpace(saveData.checkpointScene)) {
                 StartCoroutine(restoreCheckpoint(saveData));
@@ -265,11 +271,11 @@ public class saveDataHandler : MonoBehaviour {
             forceSceneReload = false;
 
             loadedData ??= saveHandler.Load();
-            loadedData ??= createNewSave(defaultSaveData, saveData?.difficulty ?? 1);
+            loadedData ??= createNewSave(activeDefault ?? defaultSaveData, saveData?.difficulty ?? 1);
 
             bool hasCheckpoint = !string.IsNullOrWhiteSpace(loadedData.checkpointId) && !string.IsNullOrWhiteSpace(loadedData.checkpointScene);
-            string destinationScene = hasCheckpoint ? loadedData.checkpointScene : startM1Path;
-            string destinationId = hasCheckpoint ? loadedData.checkpointId : checkpointIdent.Start;
+            string destinationScene = hasCheckpoint ? loadedData.checkpointScene : activeStartPath;
+            string destinationId = hasCheckpoint ? loadedData.checkpointId : activeStartMarker;
             
             if (!Application.CanStreamedLevelBeLoaded(destinationScene)) {
                 Debug.LogError("Checkpoint Scene Unavailable: " + destinationScene);
