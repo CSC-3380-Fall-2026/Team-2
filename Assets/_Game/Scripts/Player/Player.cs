@@ -38,6 +38,8 @@ public class Player : MonoBehaviour
     public GameObject playerObject;
     public static Player instance;
 
+    [SerializeField] private Animator animator;
+
     [SerializeField] public CameraManager cameraManager;
 
     public GameObject cameraBounds;
@@ -165,6 +167,8 @@ public class Player : MonoBehaviour
 
         currentState.PhysicsUpdate();
         checkRoom();
+
+        checkMovementDirection();
     }
 
     public void ChangeState(PlayerState newState)
@@ -304,6 +308,46 @@ public class Player : MonoBehaviour
             cameraManager.EnterRoom(Vector2.up);
             //OnUnBindCamera();
         }
+    }
+
+    void checkMovementDirection()
+    {
+        Vector3 scale = transform.localScale;
+        if(direction.x >= 0)
+        {
+            scale.x = 1f;
+        }
+        else
+        {
+            scale.x = 1f;
+        }
+        transform.localScale = scale;
+        if (rb.linearVelocity.magnitude<1)
+        {
+            animator.SetInteger("DirectionX", 0);
+            animator.SetInteger("DirectionY", 0);
+        }
+        else if (Mathf.Abs(rb.linearVelocity.x)>=Mathf.Abs(rb.linearVelocity.y) && rb.linearVelocity.x>0)
+        {
+            animator.SetInteger("DirectionX", 1);
+            animator.SetInteger("DirectionY", 0);
+        }
+        else if (Mathf.Abs(rb.linearVelocity.x)>=Mathf.Abs(rb.linearVelocity.y) && rb.linearVelocity.x<0)
+        {
+            animator.SetInteger("DirectionX", -1);
+            animator.SetInteger("DirectionY", 0);
+        }
+        else if (Mathf.Abs(rb.linearVelocity.x)<=Mathf.Abs(rb.linearVelocity.y) && rb.linearVelocity.y>0)
+        {
+            animator.SetInteger("DirectionX", 0);
+            animator.SetInteger("DirectionY", 1);
+        }
+        else
+        {
+            animator.SetInteger("DirectionX", 0);
+            animator.SetInteger("DirectionY", -1);
+        }
+
     }
 
     //Checks if player is dead, has a handler, and has a rigidbody. If none are true, player dies,
