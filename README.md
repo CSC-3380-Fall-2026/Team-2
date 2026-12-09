@@ -12,7 +12,8 @@ Quality Assurance Tester: Malcolm Jones (@MalcolmJ-Cyber)
 Rattom Phaser ™ is a top-down, puzzle-based, rogue-like game. You play as a fat rat named Nathaniel inside the "Quantum World" after he was shrunk down from a science experiment. The objective is to clear maps by completing puzzles, defeating enemies, and slaying the map's boss, by taking advantage of the player's movement and "atom phasing" abilities. This program was made on Unity with C#.
 
 ## Platforms Tested on
-- Windows
+- Windows 11
+- Mac OS - 27
 
 # Important Links
 Kanban Board: https://project3380.atlassian.net/jira/software/projects/PROJ/boards/3?filter=&groupBy=none&atlOrigin=eyJpIjoiMjQwOWYwOGI0YjQwNDFmODgxOWNlOWJhYzVhZGYxOTYiLCJwIjoiaiJ9 \
@@ -20,37 +21,25 @@ Designs: https://docs.google.com/document/d/1UxpJH42OR5xD8kOiIZTW70H3iBM0Vnb5hL0
 Styles Guide(s): https://docs.google.com/document/d/1Yz1OhbzJJStCec292NNgdt1r_GBJsA2VJSNYZZ6JO60/edit?usp=sharing
 
 # How to Run Dev and Test Environment
-
+Clone the repository onto your device, and open the repository in Unity Editor version 6000.6.2f1.
 
 
 ## Dependencies
-- List all dependencies here
-- Don't forget to include versions
+To contribute to the project
+Unity Engine 6000.6.2f1
+VS Code Extensions:
+C# Extension
+C# Dev Kit Extension
+Unity Engine Extension 
+
 ### Downloading Dependencies
-Describe where to download the dependencies here. Some will likely require a web download. Provide links here. For IDE extensions, make sure your project works with the free version of them, and detail which IDE(s) these are available in. 
+https://docs.unity.com/en-us/hub/install-hub
+These extensions are available in the VS Code Extension Marketplace:
+https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp
+https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit
+https://marketplace.visualstudio.com/items?itemName=VisualStudioToolsForUnity.vstuc
 
 ## Commands
-Describe how the commands and process to launch the project on the main branch in such a way that anyone working on the project knows how to check the affects of any code they add.
+To run the game inside of unity, navigate to Scenes > Actual Rooms, select the Start Menu Scene, and press play at the top of the screen.
 
-```sh
-Example terminal command syntax
-```
-
-It is very common in these sections to see code in peculiar boxes to help them stand out. Check the markdown section of the Project Specifications to see how to add more / customize these.
-
-```python
-def code_highlight_example(m: int, m: float, s: str) -> str:
-	return s + str(n*m)
-```
-
-```java
-public static void main(String[] args){
-	System.out.println("Hello, World!");
-}
-```
-
-```c#
-static void Main(){
-	Console.WriteLine("Hello, World!");
-}
-```
+To build the game, navigate to File, Build Profiles, select Mac or Windows, navigate to the Add Settings button, select add scene list, and then drag each scene into the scene list, with the start menu at the top of the hierarchy. Then build and run the project.
