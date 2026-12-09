@@ -1,0 +1,678 @@
+fileFormatVersion: 2
+guid: 780cdc72143e8c8468f7f9d86973f54b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3916850626953456489
+    second: Slime3_Attack_front8_0
+  - first:
+      213: -5446197953677462381
+    second: Slime3_Attack_front8_1
+  - first:
+      213: -4283811559277257414
+    second: Slime3_Attack_front8_2
+  - first:
+      213: -3672616329751222233
+    second: Slime3_Attack_front8_3
+  - first:
+      213: -424592834200211125
+    second: Slime3_Attack_front8_4
+  - first:
+      213: -586037985359533035
+    second: Slime3_Attack_front8_5
+  - first:
+      213: 3100593164213795002
+    second: Slime3_Attack_front8_6
+  - first:
+      213: -1444957431409044481
+    second: Slime3_Attack_front8_7
+  - first:
+      213: -489311626474993995
+    second: Slime3_Attack_front8_8
+  - first:
+      213: -5778364604458776124
+    second: Slime3_Attack_front8_9
+  - first:
+      213: -7025129598007483917
+    second: Slime3_Attack_front8_10
+  - first:
+      213: 2946138112416621537
+    second: Slime3_Attack_front8_11
+  - first:
+      213: -1655663657675857022
+    second: Slime3_Attack_front8_12
+  - first:
+      213: -1353118114523932965
+    second: Slime3_Attack_front8_13
+  - first:
+      213: 70987914750089853
+    second: Slime3_Attack_front8_14
+  - first:
+      213: -1599106611252728197
+    second: Slime3_Attack_front8_15
+  - first:
+      213: -1621864370366330706
+    second: Slime3_Attack_front8_16
+  - first:
+      213: -362140645602985663
+    second: Slime3_Attack_front8_17
+  - first:
+      213: 5956576728077038501
+    second: Slime3_Attack_front8_18
+  - first:
+      213: -9198533791955620113
+    second: Slime3_Attack_front8_19
+  - first:
+      213: -1988454284389335703
+    second: Slime3_Attack_front8_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 160
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_0
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 509
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7945c2e6b1d84a9c0800000000000000
+      internalID: -3916850626953456489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 449
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 394789af0d73b64b0800000000000000
+      internalID: -5446197953677462381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_2
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 479
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d119c5518dc84c0800000000000000
+      internalID: -4283811559277257414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_3
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 499
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72821ec08ee380dc0800000000000000
+      internalID: -3672616329751222233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_4
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 359
+        width: 32
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b41f15f111b8b1af0800000000000000
+      internalID: -424592834200211125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_5
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 429
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c62c9ae89fdd7f0800000000000000
+      internalID: -586037985359533035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_6
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 139
+        width: 222
+        height: 362
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab8b7f12e05870b20800000000000000
+      internalID: 3100593164213795002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_7
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 379
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff39d413fda72fbe0800000000000000
+      internalID: -1444957431409044481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_8
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 319
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b64d7f0bad9539f0800000000000000
+      internalID: -489311626474993995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_9
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 339
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c94b80e1002fcfa0800000000000000
+      internalID: -5778364604458776124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_10
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 239
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f16ea1f9d9b18e90800000000000000
+      internalID: -7025129598007483917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_11
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 239
+        width: 42
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e325d10109c2e820800000000000000
+      internalID: 2946138112416621537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_12
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 259
+        width: 42
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283e4b8eca6e509e0800000000000000
+      internalID: -1655663657675857022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_13
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 249
+        width: 42
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd697a47e32c83de0800000000000000
+      internalID: -1353118114523932965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_14
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 239
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a5602e1233cf000800000000000000
+      internalID: 70987914750089853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_15
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 199
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e6d4e6205dec9e0800000000000000
+      internalID: -1599106611252728197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_16
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 189
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea8c37ab2fafd79e0800000000000000
+      internalID: -1621864370366330706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_17
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 209
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1497a14600b69faf0800000000000000
+      internalID: -362140645602985663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_18
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 199
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a3f36299f20aa250800000000000000
+      internalID: 5956576728077038501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_19
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 159
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feeee0c804e385080800000000000000
+      internalID: -9198533791955620113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Attack_front8_20
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 109
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96dbed61d579764e0800000000000000
+      internalID: -1988454284389335703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Slime3_Attack_front8_0: -3916850626953456489
+      Slime3_Attack_front8_1: -5446197953677462381
+      Slime3_Attack_front8_10: -7025129598007483917
+      Slime3_Attack_front8_11: 2946138112416621537
+      Slime3_Attack_front8_12: -1655663657675857022
+      Slime3_Attack_front8_13: -1353118114523932965
+      Slime3_Attack_front8_14: 70987914750089853
+      Slime3_Attack_front8_15: -1599106611252728197
+      Slime3_Attack_front8_16: -1621864370366330706
+      Slime3_Attack_front8_17: -362140645602985663
+      Slime3_Attack_front8_18: 5956576728077038501
+      Slime3_Attack_front8_19: -9198533791955620113
+      Slime3_Attack_front8_2: -4283811559277257414
+      Slime3_Attack_front8_20: -1988454284389335703
+      Slime3_Attack_front8_3: -3672616329751222233
+      Slime3_Attack_front8_4: -424592834200211125
+      Slime3_Attack_front8_5: -586037985359533035
+      Slime3_Attack_front8_6: 3100593164213795002
+      Slime3_Attack_front8_7: -1444957431409044481
+      Slime3_Attack_front8_8: -489311626474993995
+      Slime3_Attack_front8_9: -5778364604458776124
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
