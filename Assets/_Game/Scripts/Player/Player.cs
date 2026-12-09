@@ -78,7 +78,7 @@ public class Player : MonoBehaviour
 
 
     [Header("Skill Points")]
-    [SerializeField] public int skillPoints;
+    [SerializeField] public double skillPoints;
 
     [Header("Active xpMultiplier")]
     [SerializeField] public double xpMultiplier = 1.0;
@@ -96,9 +96,6 @@ public class Player : MonoBehaviour
     }
     void Start()
     {
-
-        xpMultiplier = StartMenu.xpMultiplier;
-        Debug.Log("Player xp multiplier:" + xpMultiplier);
         
         ChangeState(new PlayerIdleState(this));
         //getCameraBounds();
@@ -440,5 +437,12 @@ public class Player : MonoBehaviour
 
         ChangeState(new PlayerIdleState(this));
         Physics2D.SyncTransforms();
+    }
+
+    public double addSkillPoints(int pointVal)
+    {
+        skillPoints += pointVal * xpMultiplier;
+
+        return skillPoints;
     }
 }

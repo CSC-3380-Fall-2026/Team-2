@@ -12,7 +12,7 @@ public class Skill
 
     public string skillName;
     public int skillBranch;
-    public int skillCost;
+    public double skillCost;
     public bool isUnlocked;
     public float maxSpeedEffect;
     public float shieldEffect;

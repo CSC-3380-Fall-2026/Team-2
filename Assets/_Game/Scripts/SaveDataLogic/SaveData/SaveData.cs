@@ -16,12 +16,16 @@ public class SaveData {
     public string checkpointScene;
     public int difficulty;
 
+    public double skillPoints = 0.0;
+
     public List<SceneData> rooms = new List<SceneData>();
 
     //IDs of keys the player has collected (Map 2 key rooms).
     public List<string> collectedKeys = new List<string>();
 
     public SceneData sceneData;
+
+    public List<int> unlockedSkills = new List<int>();
     
     public SaveData() {
         //this.placeholder = 0; <- Assign default here.

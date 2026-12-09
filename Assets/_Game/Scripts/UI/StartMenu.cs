@@ -40,7 +40,6 @@ public class StartMenu : MonoBehaviour {
     private bool overwrite;
     private bool launch;
 
-    public static double xpMultiplier = 1.0;
 
     //Shows panel when the menu loads.
     private void Start() {
@@ -116,20 +115,6 @@ public class StartMenu : MonoBehaviour {
             return;
         }
 
-        switch (data.difficulty)
-        {
-            case 0:
-            xpMultiplier = 1.50;
-            break;
-
-            case 1:
-            xpMultiplier = 1.0;
-            break;
-
-            case 2:
-            xpMultiplier = 0.50;
-            break;
-        }
 
         launchMap(sceneIndex, fileName, data, true);
     }
@@ -165,28 +150,13 @@ public class StartMenu : MonoBehaviour {
 
         string fileName = getFileName(selectedSlot);
         SaveData data = saveDataHandler.createNewSave(selectedMap == 2 ? map2Defaults : map1Defaults, difficulty);
-
+        data.skillPoints = 0.0;
         if (!openFile(fileName).trySave(data, overwrite)) {
             status.text = "Could not write in this save slot.";
             return;
         }
         
         launchMap(sceneIndex, fileName, data, false);
-
-        switch (difficulty)
-        {   //easy
-            case 0:
-                xpMultiplier = 1.50;
-                break;
-            //medium
-            case 1:
-                xpMultiplier = 1.0;
-                break;
-            //hard
-            case 2:
-                xpMultiplier = 0.50;
-                break;
-        }
 
     }
 
@@ -242,6 +212,8 @@ public class StartMenu : MonoBehaviour {
     //Gives the selected slot to the save handler and loads the
     //the starting scene of the selected map.
     private void launchMap(int sceneIndex, string fileName, SaveData data, bool restoreCheckpoint) {
+
+    
         launch = true;
         string startPath = SceneUtility.GetScenePathByBuildIndex(sceneIndex);
         string startMarker = selectedMap == 2 ? "Map2_Start" : checkpointIdent.Start;
