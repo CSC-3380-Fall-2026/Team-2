@@ -12,30 +12,28 @@ public class SkillTreeUI : MonoBehaviour
 
     public Player player;
     public TMP_Text[] skillDescText;
-    private void Start()
-    {
-        skillTree = FindAnyObjectByType<SkillTree>();
-
-        if (skillTree == null)
-        {
-            Debug.LogError("Skill Tree OBJ not found");
+    
+    //Refreshes the points balance, descriptions, and buttons.
+    public void refreshUi() {
+        if (skillTree == null) {
+            skillTree = FindAnyObjectByType<SkillTree>();
+        }
+        if (skillTree == null) {
+            Debug.LogError("Skill Tree not found");
             return;
         }
 
         player = skillTree.player;
-
         UpdateSkillPointsUI();
-        
-
-
-        for (int i = 0; i < skillTree.skills.Count; i++)
-        {
+        for (int i = 0; i < skillTree.skills.Count; i++) {
+            Skill skill = skillTree.skills[i];
             ShowSkillDesc(i);
-            if (skillTree.skills[i].isUnlocked)
-            {
-                skillButtonText[i].text = "Skill Unlocked";
+            if (skillButtons != null && i < skillButtons.Length && skillButtons[i] != null) {
+                skillButtons[i].interactable = player != null && !skill.isUnlocked && player.skillPoints >= skill.skillCost;
             }
-
+            if (skillButtonText != null && i < skillButtonText.Length && skillButtonText[i] != null) {
+                skillButtonText[i].text = skill.isUnlocked ? "Unlocked" : "Unlock";
+            }
         }
     }
 
@@ -56,23 +54,16 @@ public class SkillTreeUI : MonoBehaviour
             return;
 
         skillTree.UnlockSkill(index);
-
-        UpdateSkillPointsUI();
-
-        if (skillTree.skills[index].isUnlocked)
-        {
-            skillButtonText[index].text = "Skill Unlocked";
-        }
+        refreshUi();
     }
 
 
     public void ShowSkillDesc(int index)
     {
-        if (index < 0 || index >= skillTree.skills.Count)
+        if (skillTree == null || skillDescText == null || index < 0 || index >= skillTree.skills.Count || index >= skillDescText.Length || skillDescText[index] == null) {
             return;
+        }
 
         skillDescText[index].text = skillTree.skills[index].skillName;
     }
-
-
 }
