@@ -8,13 +8,16 @@ public class EnemyAI : MonoBehaviour
     public float detectionRange = 7f;
     public float stopChasingRange = 10f;
     public float attackRange = 1.2f;
-    public int attackDamage = 1;
+    [Tooltip("Gap between this enemy's collider and the player's that still counts as touching, so big colliders can always land a hit.")]
+    public float contactReach = 0.15f;
     public float attackDelay = 1.2f;
     public Transform[] patrolPoints;
     public LayerMask wallLayers;
 
     private Rigidbody2D rb;
+    private Collider2D bodyCollider;
     private Transform player;
+    private Collider2D playerCollider;
     private Vector2 startPosition;
     private Vector2 moveDirection;
     private int patrolIndex;
@@ -24,6 +27,7 @@ public class EnemyAI : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        bodyCollider = GetComponent<Collider2D>();
         startPosition = transform.position;
     }
 
@@ -40,7 +44,11 @@ public class EnemyAI : MonoBehaviour
         if (player == null)
         {
             GameObject foundPlayer = GameObject.FindGameObjectWithTag("Player");
-            if (foundPlayer != null) player = foundPlayer.transform;
+            if (foundPlayer != null)
+            {
+                player = foundPlayer.transform;
+                playerCollider = foundPlayer.GetComponent<Collider2D>();
+            }
         }
 
         Vector2 destination = startPosition;
@@ -59,17 +67,15 @@ public class EnemyAI : MonoBehaviour
         if (chasing && player != null)
         {
             destination = player.position;
-            if (distance <= attackRange)
+            if (distance <= attackRange || IsTouchingPlayer())
             {
                 moveDirection = Vector2.zero;
                 if (Time.time >= nextAttack)
                 {
                     PlayerHealth health = player.GetComponent<PlayerHealth>();
 
-                    
-
-                    if (health != null) 
-                        health.TakeDamage(attackDamage);
+                    if (health != null)
+                        health.TakeHit(true);
                     nextAttack = Time.time + attackDelay;
                 }
                 return;
@@ -94,6 +100,16 @@ public class EnemyAI : MonoBehaviour
 
         Vector2 difference = destination - (Vector2)transform.position;
         moveDirection = difference.magnitude > 0.2f ? difference.normalized : Vector2.zero;
+    }
+
+    //Measures edge to edge, since the two colliders stop the centers from ever getting within attackRange
+    bool IsTouchingPlayer()
+    {
+        if (bodyCollider == null || playerCollider == null || !bodyCollider.enabled || !playerCollider.enabled)
+            return false;
+
+        ColliderDistance2D gap = Physics2D.Distance(bodyCollider, playerCollider);
+        return gap.isValid && gap.distance <= contactReach;
     }
 
     bool CanSeePlayer()

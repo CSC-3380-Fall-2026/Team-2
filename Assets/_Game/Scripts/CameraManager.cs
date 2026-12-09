@@ -49,32 +49,51 @@ public class CameraManager : MonoBehaviour
         StartCoroutine(FindPlayer());
     }
 
+    //Uses Player.instance (the player that carries over between scenes). A tag search could return this
+    //scene's own copy of the Player, which is still around for one frame before it deletes itself.
     private IEnumerator FindPlayer()
     {
-        while (playerScript == null)
+        while (Player.instance == null)
         {
-            playerObj = GameObject.FindWithTag("Player");
-
-            if (playerObj != null)
-            {
-                playerScript = playerObj.GetComponent<Player>();
-            }
-
-            if (playerScript == null)
-            {
-                yield return null;
-                Debug.Log("null");
-            }
+            yield return null;
         }
 
-        SetPlayer(playerScript);
+        SetPlayer(Player.instance);
     }
 
     public void SetPlayer(Player player)
     {
         playerScript = player;
+        playerObj = player.gameObject;
         player.cameraManager = this;
         player.cameraBounds = this.cameraBounds;
+        FollowPlayer(player);
+    }
+
+    //Each scene's camera is set to follow that scene's own copy of the Player, which deletes itself when a
+    //player carries over from an earlier scene. Point the camera at the real player and snap it there.
+    private void FollowPlayer(Player player)
+    {
+        CinemachineCamera sceneCamera = confiner != null ? confiner.GetComponent<CinemachineCamera>() : null;
+        if (sceneCamera == null)
+        {
+            foreach (CinemachineCamera cam in FindObjectsByType<CinemachineCamera>())
+            {
+                if (cam.gameObject.scene == gameObject.scene)
+                {
+                    sceneCamera = cam;
+                    break;
+                }
+            }
+        }
+
+        if (sceneCamera == null || sceneCamera.Follow == player.transform)
+        {
+            return;
+        }
+
+        sceneCamera.Follow = player.transform;
+        sceneCamera.PreviousStateIsValid = false;
     }
 
     private void ResetLevelVariables()

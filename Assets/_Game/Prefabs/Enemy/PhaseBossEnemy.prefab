@@ -173,7 +173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 034990ba4e892144eb737816346d1302, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 30
+  enemyType: 7
   health: 0
   hitSound: {fileID: 8300000, guid: aed687d032d675e4aacd0dc7bbfdb76c, type: 3}
   deathSound: {fileID: 8300000, guid: 55be9b732bf4a5542a6ad4754f68c419, type: 3}
@@ -189,9 +189,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87c2d8ec1817a064fb52326cb8334c2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCollisionDamage
-  minimumSpeed: 15
-  damage: 1
-  hitDelay: 0.5
 --- !u!114 &8247111823080259291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,11 +204,8 @@ MonoBehaviour:
   detectionRange: 15
   attackRange: 2
   phase1Speed: 2
-  phase1Damage: 1
   phase2Speed: 3.5
-  phase2Damage: 2
   phase3Speed: 5
-  phase3Damage: 3
   projectilePrefab: {fileID: 637217472112597133, guid: 877e35bfeb65efc4b884e276b3623707, type: 3}
   firePoint: {fileID: 5153924236334972466}
   shootingRange: 10

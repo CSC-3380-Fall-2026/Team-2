@@ -174,7 +174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 034990ba4e892144eb737816346d1302, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 30
+  enemyType: 6
   health: 0
   hitSound: {fileID: 8300000, guid: aed687d032d675e4aacd0dc7bbfdb76c, type: 3}
   deathSound: {fileID: 8300000, guid: 55be9b732bf4a5542a6ad4754f68c419, type: 3}
@@ -194,7 +194,6 @@ MonoBehaviour:
   detectionRange: 114
   stopChasingRange: 115
   attackRange: 0.9
-  attackDamage: 1
   attackDelay: 1.2
   patrolPoints: []
   wallLayers:
@@ -212,9 +211,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87c2d8ec1817a064fb52326cb8334c2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCollisionDamage
-  minimumSpeed: 10
-  damage: 2
-  hitDelay: 0.3
 --- !u!114 &3226337688689364527
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -2,18 +2,32 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public int maxHealth = 3;
+    [Tooltip("Which health value to use from the CombatSettings asset.")]
+    [SerializeField] private EnemyType enemyType = EnemyType.Normal;
     [SerializeField] private int health;
+    public EnemyType Type => enemyType;
+    public int maxHealth => CombatSettings.Instance.GetMaxHealth(enemyType);
     public int CurrentHealth => health;
+    public bool HasBeenHit { get; private set; } //health bars stay hidden until this is true
     internal enemyResetHandler RoomReset { get; set; }
 
     [Header("Enemy Sound Effects")]
     public AudioClip hitSound;
-    public AudioClip deathSound; // add sound 
+    public AudioClip deathSound; // add sound
 
-    void Start()
+    void Awake()
     {
         health = maxHealth;
+
+        bool isBoss = enemyType == EnemyType.Boss || enemyType == EnemyType.PhaseBoss;
+        if (isBoss && !TryGetComponent(out BossHealthBar _))
+        {
+            gameObject.AddComponent<BossHealthBar>();
+        }
+        else if (!isBoss && !TryGetComponent(out EnemyHealthBar _))
+        {
+            gameObject.AddComponent<EnemyHealthBar>();
+        }
     }
 
     //Applies damage. tracks enemy death so death can be turned on or off. (Reworked with adding sounds)
@@ -21,7 +35,9 @@ public class EnemyHealth : MonoBehaviour
     {
         if (damage <= 0 || health <= 0) return;
 
-        health -= damage;
+        health = Mathf.Max(0, health - damage);
+        HasBeenHit = true;
+        Debug.Log(name + " took " + damage + " damage (" + health + "/" + maxHealth + " HP left)");
 
         if (health > 0)
         {
@@ -69,6 +85,7 @@ public class EnemyHealth : MonoBehaviour
         bool revived = !gameObject.activeSelf;
         if (revived || restartFight) {
             health = maxHealth;
+            HasBeenHit = false;
         }
 
         transform.position = new Vector3(startPosition.x, startPosition.y, transform.position.z);

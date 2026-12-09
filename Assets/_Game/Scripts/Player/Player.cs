@@ -61,6 +61,11 @@ public class Player : MonoBehaviour
     [SerializeField] public float numOfShield = 0;
     [SerializeField, Min(0f)] private float shieldInvulnerability = 1f;
     private float hazardImmuneUntil;
+    public bool IsInvulnerable => Time.time < hazardImmuneUntil;
+
+    //Speed going into the last physics step. Collision callbacks run after the bounce has
+    //already changed rb.linearVelocity, so enemy damage reads this instead.
+    public float ImpactSpeed { get; private set; }
     //[SerializeField] public float maxSpeed = 20f;
 
     [Header("Death Fields")]
@@ -95,6 +100,12 @@ public class Player : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(playerObject);
         gameObject.tag = "Player";
+
+        //Enemy attacks look for PlayerHealth on the Player object
+        if (!TryGetComponent(out PlayerHealth _))
+        {
+            gameObject.AddComponent<PlayerHealth>();
+        }
     }
     void Start()
     {
@@ -110,19 +121,14 @@ public class Player : MonoBehaviour
         }
 
         //The player dies only when fully over a hazard and not touching any floor
-        if (Time.time >= hazardImmuneUntil && !playerCollider.IsTouchingLayers(floorLayerMask) && IsFullyOnHazard())
+        if (!IsInvulnerable && !playerCollider.IsTouchingLayers(floorLayerMask) && IsFullyOnHazard())
         {
-            if (numOfShield >= 1)
+            //A shield absorbs the hit and gives a short window to get off the hazard.
+            if (TryUseShield())
             {
-                //A shield absorbs the hit and gives a short window to get off the hazard.
-                numOfShield -= 1;
-                hazardImmuneUntil = Time.time + shieldInvulnerability;
                 return;
             }
-            else
-            {
-                Death();
-            }
+            Death();
         }
 
         //MOST IMPORTANT FUNCTION, EVERY ACTION THAT THE PLAYER 
@@ -165,10 +171,24 @@ public class Player : MonoBehaviour
         return true;
     }
 
+    //Spends one shield and starts the invulnerability window. False when there are no shields.
+    public bool TryUseShield()
+    {
+        if (numOfShield < 1)
+        {
+            return false;
+        }
+
+        numOfShield -= 1;
+        hazardImmuneUntil = Time.time + shieldInvulnerability;
+        return true;
+    }
+
     void FixedUpdate()
     {
         if (controlsBlocked)
         {
+            ImpactSpeed = 0f;
             return;
         }
 
@@ -176,6 +196,7 @@ public class Player : MonoBehaviour
         checkRoom();
 
         checkMovementDirection();
+        ImpactSpeed = rb.linearVelocity.magnitude;
     }
 
     public void ChangeState(PlayerState newState)

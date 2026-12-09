@@ -19,7 +19,6 @@ public class ChargerEnemyAI : MonoBehaviour
     public float chargeDuration = 0.5f;
     public float warningTime = 0.8f;
     public float recoveryTime = 2f;
-    public int chargeDamage = 2;
     private bool hasHitPlayer = false;
 
     private Rigidbody2D rb;
@@ -167,7 +166,7 @@ public class ChargerEnemyAI : MonoBehaviour
 
             if (health != null)
             {
-                health.TakeDamage(chargeDamage);
+                health.TakeHit(true);
                 hasHitPlayer = true;
             }
         }
