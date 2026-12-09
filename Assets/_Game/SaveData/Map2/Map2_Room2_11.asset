@@ -23,5 +23,7 @@ MonoBehaviour:
   isPuzzleSolved: 0
   isEnemyAliveList: 
   isEnemyAbleRespawnList: 
-  enemyLocationList: []
-  enemyNameList: []
+  enemyLocationList:
+  - {x: 31.96376, y: 88.53068}
+  enemyNameList:
+  - enemy (1)
