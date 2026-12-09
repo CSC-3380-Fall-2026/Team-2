@@ -78,8 +78,10 @@ public class Player : MonoBehaviour
 
 
     [Header("Skill Points")]
-    [System.NonSerialized] public int skillPoints = 9;
+    [SerializeField] public int skillPoints;
 
+    [Header("Active xpMultiplier")]
+    [SerializeField] public double xpMultiplier = 1.0;
     void Awake()
     {
         if (instance != null && instance != this)
@@ -95,6 +97,9 @@ public class Player : MonoBehaviour
     void Start()
     {
 
+        xpMultiplier = StartMenu.xpMultiplier;
+        Debug.Log("Player xp multiplier:" + xpMultiplier);
+        
         ChangeState(new PlayerIdleState(this));
         //getCameraBounds();
     }

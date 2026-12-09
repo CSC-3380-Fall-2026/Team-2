@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using System.IO;
+using System.Collections;
 
 //Start Menu Logic.
 public class StartMenu : MonoBehaviour {
@@ -38,6 +39,8 @@ public class StartMenu : MonoBehaviour {
     private int selectedSlot;
     private bool overwrite;
     private bool launch;
+
+    public static double xpMultiplier = 1.0;
 
     //Shows panel when the menu loads.
     private void Start() {
@@ -113,6 +116,21 @@ public class StartMenu : MonoBehaviour {
             return;
         }
 
+        switch (data.difficulty)
+        {
+            case 0:
+            xpMultiplier = 1.50;
+            break;
+
+            case 1:
+            xpMultiplier = 1.0;
+            break;
+
+            case 2:
+            xpMultiplier = 0.50;
+            break;
+        }
+
         launchMap(sceneIndex, fileName, data, true);
     }
 
@@ -154,6 +172,22 @@ public class StartMenu : MonoBehaviour {
         }
         
         launchMap(sceneIndex, fileName, data, false);
+
+        switch (difficulty)
+        {   //easy
+            case 0:
+                xpMultiplier = 1.50;
+                break;
+            //medium
+            case 1:
+                xpMultiplier = 1.0;
+                break;
+            //hard
+            case 2:
+                xpMultiplier = 0.50;
+                break;
+        }
+
     }
 
     //Shows the selected slot's options, continue is enabled 
