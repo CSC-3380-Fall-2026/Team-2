@@ -175,8 +175,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 30
   health: 0
-  hitSound: {fileID: 8300000, guid: aed687d032d675e4aacd0dc7bbfdb76c, type: 3}
-  deathSound: {fileID: 8300000, guid: 55be9b732bf4a5542a6ad4754f68c419, type: 3}
 --- !u!114 &6433140458146857947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,9 +218,6 @@ MonoBehaviour:
   chargeSpeed: 14
   chargeDuration: 0.4
   chargeCooldown: 4
-  bossMusic: {fileID: 8300000, guid: e04bcd4907f32de4aa64ada4925ce380, type: 3}
-  explorationMusic: {fileID: 8300000, guid: 47e14b49aedbd904a9ad5ead3972fac6, type: 3}
-  projectileSound: {fileID: 8300000, guid: 421c604405841684db69f29a4eff0328, type: 3}
   currentPhase: 1
 --- !u!1 &2493370358616650012
 GameObject:

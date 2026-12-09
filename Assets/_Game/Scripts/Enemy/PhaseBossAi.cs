@@ -33,13 +33,6 @@ public class PhaseBossAI : MonoBehaviour
     public float chargeDuration = 0.4f;
     public float chargeCooldown = 4f;
 
-    [Header("Audio Settings")]
-    public AudioClip bossMusic;
-    public AudioClip explorationMusic;
-    public AudioClip projectileSound;
-
-    private bool bossMusicPlaying = false;
-
     private Rigidbody2D rb;
     private EnemyHealth enemyHealth;
     private SpriteRenderer sprite;
@@ -105,11 +98,6 @@ public class PhaseBossAI : MonoBehaviour
         {
             rb.linearVelocity = Vector2.zero;
             return;
-        }
-        if (!bossMusicPlaying && bossMusic != null)
-        {
-            audioHandler.Instance?.playMusic(bossMusic);
-            bossMusicPlaying = true;
         }
 
         float speed = phase1Speed;
@@ -229,21 +217,5 @@ public class PhaseBossAI : MonoBehaviour
 
         if (projectile != null)
             projectile.SetDirection(direction);
-        if (projectileSound != null)
-        {
-            audioHandler.Instance?.playSfx(projectileSound);
-        }
-    }
-    void OnDisable()
-    {
-        if (bossMusicPlaying)
-        {
-            if (explorationMusic != null)
-            {
-                audioHandler.Instance?.playMusic(explorationMusic);
-            }
-
-            bossMusicPlaying = false;
-        }
     }
 }
