@@ -14,7 +14,7 @@ public class deathHandler : MonoBehaviour
 
     //Method checks if death is already being handled & saveDataHandler exist.
     //If true, then starts handling death loading.
-    public bool handleDeath(Action onFinished = null) {
+    public bool handleDeath(Action onFinished = null, IEnumerator deathAnim = null) {
         if (isHandlingDeath) {
             return false;
         }
@@ -24,19 +24,24 @@ public class deathHandler : MonoBehaviour
         }
         
         isHandlingDeath = true;
-        StartCoroutine(loadAfterDeath(onFinished));
+        StartCoroutine(loadAfterDeath(onFinished, deathAnim));
         return true;
     }
 
-    //Method that does all the handling, restores the player
-    //to the previous checkpoint after finishing.
-    private IEnumerator loadAfterDeath(Action onFinished) {
+    //Method that does all the death function handling, restores
+    //the player to the previous checkpoint after finishing.
+    private IEnumerator loadAfterDeath(Action onFinished, IEnumerator deathAnim) {
         deathUI screen = FindAnyObjectByType<deathUI>();
-        float respawn = Time.unscaledTime + deathDelay;
 
         try {
-            screen?.Show();
             audioHandler.Instance?.playDeath();
+            
+            if (deathAnim != null) {
+                yield return deathAnim;
+            }
+            
+            float respawn = Time.unscaledTime + deathDelay;
+            screen?.Show();
             if(screen != null && screen.isTyping) {
                 while (screen != null && screen.isTyping) {
                     yield return null;
