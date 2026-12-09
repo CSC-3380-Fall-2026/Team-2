@@ -135,12 +135,35 @@ public class saveDataHandler : MonoBehaviour {
         foreach (iSaveData saveDataObject in findSaveDataObjects()) {
             saveDataObject.loadData(saveData);
         }
+
+        if(Player.instance != null)
+        {
+            Player.instance.skillPoints = saveData.skillPoints;
+        
+            //each difficulty has seperate xp multiplier 
+         switch (saveData.difficulty) {
+            case 0:
+                Player.instance.xpMultiplier = 1.50;
+                break;
+            case 1:
+                Player.instance.xpMultiplier = 1.0;
+                break;
+            case 2:
+                Player.instance.xpMultiplier = 0.50;
+                break;
+        }
+        }
     }
 
     //Collects the states of current objects, pushes them into save data.
     private void captureSceneState() {
         foreach (iSaveData saveDataObject in findSaveDataObjects()) {
             saveDataObject.saveData(ref saveData);
+        }
+
+        if (Player.instance != null)
+        {
+            saveData.skillPoints = Player.instance.skillPoints;
         }
     }
 
@@ -172,6 +195,12 @@ public class saveDataHandler : MonoBehaviour {
             return false;
         }
         
+        //Cannot save on hard difficulty
+        if(saveData.difficulty == 2)
+        {
+            return false;
+        }
+
         captureSceneState();
         return saveHandler.trySave(saveData, true);
     }

@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using System.IO;
+using System.Collections;
 
 //Start Menu Logic.
 public class StartMenu : MonoBehaviour {
@@ -38,6 +39,7 @@ public class StartMenu : MonoBehaviour {
     private int selectedSlot;
     private bool overwrite;
     private bool launch;
+
 
     //Shows panel when the menu loads.
     private void Start() {
@@ -113,6 +115,7 @@ public class StartMenu : MonoBehaviour {
             return;
         }
 
+
         launchMap(sceneIndex, fileName, data, true);
     }
 
@@ -147,13 +150,14 @@ public class StartMenu : MonoBehaviour {
 
         string fileName = getFileName(selectedSlot);
         SaveData data = saveDataHandler.createNewSave(selectedMap == 2 ? map2Defaults : map1Defaults, difficulty);
-
+        data.skillPoints = 0.0;
         if (!openFile(fileName).trySave(data, overwrite)) {
             status.text = "Could not write in this save slot.";
             return;
         }
         
         launchMap(sceneIndex, fileName, data, false);
+
     }
 
     //Shows the selected slot's options, continue is enabled 
@@ -208,6 +212,8 @@ public class StartMenu : MonoBehaviour {
     //Gives the selected slot to the save handler and loads the
     //the starting scene of the selected map.
     private void launchMap(int sceneIndex, string fileName, SaveData data, bool restoreCheckpoint) {
+
+    
         launch = true;
         string startPath = SceneUtility.GetScenePathByBuildIndex(sceneIndex);
         string startMarker = selectedMap == 2 ? "Map2_Start" : checkpointIdent.Start;
