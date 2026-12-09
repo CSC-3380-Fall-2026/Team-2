@@ -10,7 +10,7 @@ public class SkillTreeOverlay : MonoBehaviour {
     [SerializeField] private GameObject shieldPanel;
     [SerializeField] private GameObject speedPanel;
     [SerializeField] private GameObject controlPanel;
-    [SerializeField] private GameObject skillTreeUI;
+    [SerializeField] private SkillTreeUI skillTreeUI;
 
     private Player player;
 
@@ -22,7 +22,7 @@ public class SkillTreeOverlay : MonoBehaviour {
     //Method that opens the skill tree if all skill tree objects exist.
     internal bool openSkillTree() {
         player = Player.instance;
-        if (skillTreePanel == null || skillTreePanel == null || overviewPanel == null | shieldPanel == null || speedPanel == null || controlPanel == null || skillTreeUI == null) {
+        if (player == null || skillTreePanel == null || overviewPanel == null || shieldPanel == null || speedPanel == null || controlPanel == null || skillTreeUI == null) {
             return false;
         }
 
@@ -49,6 +49,7 @@ public class SkillTreeOverlay : MonoBehaviour {
         shieldPanel.SetActive(panel == shieldPanel);
         speedPanel.SetActive(panel == speedPanel);
         controlPanel.SetActive(panel == controlPanel);
+        skillTreeUI.refreshUi();
     }
     
     //Methods which show each specific UI branch.

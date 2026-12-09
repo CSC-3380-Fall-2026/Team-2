@@ -215,16 +215,15 @@ public class pauseMenu : MonoBehaviour {
 
     //Returns to checkpoint panel when called.
     internal void skillTreeReturn(SkillTreeOverlay overlay) {
-        if(!checkpointOpen || skillTree == null || skillTree != overlay) {
-            if (!checkpointOpen || skillTree == null || skillTree != overlay) {
-                return;
-            }
-
-            skillTree.CloseSkillTree();
-            skillTree = null;
-            checkpointPanel.SetActive(true);
+        if (!checkpointOpen || skillTree == null || skillTree != overlay) {
+            return;
         }
+
+        skillTree.CloseSkillTree();
+        skillTree = null;
+        checkpointPanel.SetActive(true);
     }
+    
 
     //Method handles returning to the main menu scene "start menu" from whatever gameplay scene
     //the player is currently in, and cleans up gameplay objects to prevent duplicates.
