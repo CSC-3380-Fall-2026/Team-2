@@ -195,6 +195,12 @@ public class saveDataHandler : MonoBehaviour {
             return false;
         }
         
+        //Cannot save on hard difficulty
+        if(saveData.difficulty == 2)
+        {
+            return false;
+        }
+
         captureSceneState();
         return saveHandler.trySave(saveData, true);
     }
