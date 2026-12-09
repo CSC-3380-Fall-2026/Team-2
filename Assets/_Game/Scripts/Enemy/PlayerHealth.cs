@@ -1,23 +1,42 @@
 using UnityEngine;
 
+//The player has no health: any enemy hit uses up a shield, or kills the player if there are none.
+[RequireComponent(typeof(Player))]
 public class PlayerHealth : MonoBehaviour
 {
-    public int maxHealth = 5;
-    public float damageCooldown = 0.6f;
-    [SerializeField] private int health;
-    private float nextDamageTime;
+    private Player player;
+    private float ramGraceUntil;
 
-    void Start()
+    void Awake()
     {
-        health = maxHealth;
+        player = GetComponent<Player>();
     }
 
-    public void TakeDamage(int damage)
+    //Called when the player damages an enemy, so that enemy can't hit back with its body right after the bounce.
+    public void RegisterRam()
     {
-        if (damage <= 0 || health <= 0 || Time.time < nextDamageTime) return;
-        health = Mathf.Max(0, health - damage); //added after test run
-        nextDamageTime = Time.time + damageCooldown;
-        Debug.Log("Player health: " + health);
-        if (health <= 0) Debug.Log("Player defeated");
+        ramGraceUntil = Time.time + CombatSettings.Instance.ramGraceTime;
+    }
+
+    //contactAttack = body, melee or charge attacks. A fast-moving player wins those.
+    //Projectiles and explosions pass false and always hit.
+    public void TakeHit(bool contactAttack)
+    {
+        if (player == null || player.isDead || player.IsInvulnerable) return;
+
+        if (contactAttack)
+        {
+            bool movingFast = player.ImpactSpeed >= CombatSettings.Instance.speedThreshold;
+            if (movingFast || Time.time < ramGraceUntil) return;
+        }
+
+        if (player.TryUseShield())
+        {
+            Debug.Log("Shield absorbed an enemy hit. Shields left: " + player.numOfShield);
+            return;
+        }
+
+        Debug.Log("Player defeated by an enemy");
+        player.Death();
     }
 }

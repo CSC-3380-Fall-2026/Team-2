@@ -11,7 +11,6 @@ public class ExplodingEnemyAI : MonoBehaviour
     [Header("Explosion Settings")]
     public float triggerRange = 2f;
     public float explosionRadius = 3f;
-    public int explosionDamage = 3;
     public float warningTime = 1.2f;
     public GameObject explosionPrefab; // for effects
     [Header("Sound Effects")]
@@ -105,7 +104,7 @@ public class ExplodingEnemyAI : MonoBehaviour
                     player.GetComponent<PlayerHealth>();
 
                 if (health != null)
-                    health.TakeDamage(explosionDamage);
+                    health.TakeHit(false);
             }
         }
 

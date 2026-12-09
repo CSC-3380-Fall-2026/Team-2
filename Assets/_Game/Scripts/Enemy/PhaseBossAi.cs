@@ -11,15 +11,12 @@ public class PhaseBossAI : MonoBehaviour
 
     [Header("Phase 1")]
     public float phase1Speed = 2f;
-    public int phase1Damage = 1;
 
     [Header("Phase 2")]
     public float phase2Speed = 3.5f;
-    public int phase2Damage = 2;
 
     [Header("Phase 3")]
     public float phase3Speed = 5f;
-    public int phase3Damage = 3;
 
     [Header("Projectiles")]
     public GameObject projectilePrefab;
@@ -39,6 +36,9 @@ public class PhaseBossAI : MonoBehaviour
     public AudioClip projectileSound;
 
     private bool bossMusicPlaying = false;
+
+    //True once the player has come within detection range. The boss health bar shows while this is on.
+    public bool InFight { get; private set; }
 
     private Rigidbody2D rb;
     private EnemyHealth enemyHealth;
@@ -97,7 +97,7 @@ public class PhaseBossAI : MonoBehaviour
             chargeTimer -= Time.fixedDeltaTime;
 
             if (distance <= attackRange)
-                AttackPlayer(phase3Damage);
+                AttackPlayer();
             return;
         }
 
@@ -106,6 +106,7 @@ public class PhaseBossAI : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
             return;
         }
+        InFight = true;
         if (!bossMusicPlaying && bossMusic != null)
         {
             audioHandler.Instance?.playMusic(bossMusic);
@@ -113,18 +114,11 @@ public class PhaseBossAI : MonoBehaviour
         }
 
         float speed = phase1Speed;
-        int damage = phase1Damage;
 
         if (currentPhase == 2)
-        {
             speed = phase2Speed;
-            damage = phase2Damage;
-        }
         else if (currentPhase == 3)
-        {
             speed = phase3Speed;
-            damage = phase3Damage;
-        }
 
         if (distance > attackRange)
         {
@@ -133,7 +127,7 @@ public class PhaseBossAI : MonoBehaviour
         else
         {
             rb.linearVelocity = Vector2.zero;
-            AttackPlayer(damage);
+            AttackPlayer();
         }
 
         // Projectile attacks during phases 2 and 3
@@ -192,7 +186,7 @@ public class PhaseBossAI : MonoBehaviour
         }
     }
 
-    void AttackPlayer(int damage)
+    void AttackPlayer()
     {
         if (Time.time < nextAttack)
             return;
@@ -202,7 +196,7 @@ public class PhaseBossAI : MonoBehaviour
 
         if (health != null)
         {
-            health.TakeDamage(damage);
+            health.TakeHit(true);
             nextAttack = Time.time + 1.5f;
         }
     }
@@ -236,6 +230,7 @@ public class PhaseBossAI : MonoBehaviour
     }
     void OnDisable()
     {
+        InFight = false;
         if (bossMusicPlaying)
         {
             if (explorationMusic != null)

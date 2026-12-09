@@ -34,6 +34,9 @@ public class BossEnemyAI : MonoBehaviour
 
     private bool bossMusicPlaying = false; //entirely for the music
 
+    //True once the player has come within detection range. The boss health bar shows while this is on.
+    public bool InFight { get; private set; }
+
     private Transform player;
     private EnemyHealth bossHealth;
     private Rigidbody2D rb;
@@ -58,7 +61,8 @@ public class BossEnemyAI : MonoBehaviour
         if (!revived) {
             return;
         }
-        StopBossMusic(); // resets music on player death/restart 
+        StopBossMusic(); // resets music on player death/restart
+        InFight = false;
 
         if (phaseTwoStarted) {
             moveSpeed = initMoveSpeed;
@@ -80,13 +84,15 @@ public class BossEnemyAI : MonoBehaviour
                 player = target.transform;
         }
 
-        if (bossHealth.CurrentHealth <= 15 && !phaseOneStarted)
+        //Minion waves trigger at a fraction of max health, set in the CombatSettings asset
+        CombatSettings settings = CombatSettings.Instance;
+        if (bossHealth.CurrentHealth <= bossHealth.maxHealth * settings.bossFirstSummonPercent && !phaseOneStarted)
         {
             phaseOneStarted = true;
             SpawnMinions(3);
         }
 
-        if (bossHealth.CurrentHealth <= 10 && !phaseTwoStarted)
+        if (bossHealth.CurrentHealth <= bossHealth.maxHealth * settings.bossSecondSummonPercent && !phaseTwoStarted)
         {
             phaseTwoStarted = true;
             SpawnMinions(3);
@@ -105,6 +111,7 @@ public class BossEnemyAI : MonoBehaviour
 
         if (distance > detectionRange)
             return;
+        InFight = true;
         if (!bossMusicPlaying && bossMusic != null &&
     audioHandler.Instance != null)
         {
@@ -219,6 +226,7 @@ public class BossEnemyAI : MonoBehaviour
 
     private void OnDisable()
     {
+        InFight = false;
         StopBossMusic();
     }
 }
