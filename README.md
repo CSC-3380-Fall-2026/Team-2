@@ -28,6 +28,7 @@ Clone the repository onto your device, and open the repository in Unity Editor v
 To contribute to the project
 Unity Engine 6000.6.2f1
 VS Code Extensions:
+.NET Install Tool 3.2.0
 C# Extension 11.10.7
 C# Dev Kit Extension 11.12.6
 Unity Engine Extension 1.3.2
@@ -35,6 +36,7 @@ Unity Engine Extension 1.3.2
 ### Downloading Dependencies
 https://docs.unity.com/en-us/hub/install-hub
 These extensions are available in the VS Code Extension Marketplace:
+https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.vscode-dotnet-runtime
 https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp
 https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit
 https://marketplace.visualstudio.com/items?itemName=VisualStudioToolsForUnity.vstuc
