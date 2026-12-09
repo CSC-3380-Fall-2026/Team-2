@@ -28,9 +28,9 @@ Clone the repository onto your device, and open the repository in Unity Editor v
 To contribute to the project
 Unity Engine 6000.6.2f1
 VS Code Extensions:
-C# Extension
-C# Dev Kit Extension
-Unity Engine Extension 
+C# Extension 11.10.7
+C# Dev Kit Extension 11.12.6
+Unity Engine Extension 1.3.2
 
 ### Downloading Dependencies
 https://docs.unity.com/en-us/hub/install-hub
