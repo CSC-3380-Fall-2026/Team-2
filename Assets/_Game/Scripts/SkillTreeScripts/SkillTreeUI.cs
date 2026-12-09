@@ -29,7 +29,7 @@ public class SkillTreeUI : MonoBehaviour
             Skill skill = skillTree.skills[i];
             ShowSkillDesc(i);
             if (skillButtons != null && i < skillButtons.Length && skillButtons[i] != null) {
-                skillButtons[i].interactable = player != null && !skill.isUnlocked && player.skillPoints >= skill.skillCost;
+                skillButtons[i].interactable = player != null && !skill.isUnlocked && player.skillPoints >= skill.skillCost && skillTree.meetsPrereq(i);
             }
             if (skillButtonText != null && i < skillButtonText.Length && skillButtonText[i] != null) {
                 skillButtonText[i].text = skill.isUnlocked ? "Unlocked" : "Unlock";
