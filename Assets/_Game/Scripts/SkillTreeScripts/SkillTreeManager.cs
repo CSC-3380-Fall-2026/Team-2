@@ -27,10 +27,20 @@ public class SkillTree : MonoBehaviour
             return;
         }
         AddSkills();
-
-
     }
 
+    //Method checks whether previous skills in the branch are unlocked.
+    internal bool meetsPrereq(int index) {
+        int branch = skills[index].skillBranch;
+        for (int prereqIndex = 0; prereqIndex < index; prereqIndex++) {
+            Skill prereqSkill = skills[prereqIndex];
+            if (prereqSkill.skillBranch == branch && !prereqSkill.isUnlocked) {
+                return false;
+            }
+        }
+
+    return true;
+    }
 
     public void UnlockSkill(int index)
     {
@@ -48,6 +58,12 @@ public class SkillTree : MonoBehaviour
             return;
         }
 
+        if (!meetsPrereq(index)) {
+            Debug.Log("unlock earlier skills in this branch first.");
+            return;
+        }
+
+        
         if (player.skillPoints >= skill.skillCost)
         {
 

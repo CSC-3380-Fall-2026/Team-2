@@ -78,7 +78,7 @@ public class Player : MonoBehaviour
 
 
     [Header("Skill Points")]
-    [System.NonSerialized] public int skillPoints = 0;
+    [System.NonSerialized] public int skillPoints = 9;
 
     void Awake()
     {
