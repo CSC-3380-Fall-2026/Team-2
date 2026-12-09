@@ -2,6 +2,7 @@ using System.Collections;
 using System.Data.Common;
 using NUnit.Framework;
 using Unity.VisualScripting;
+using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -71,6 +72,7 @@ public class Player : MonoBehaviour
     [SerializeField, Min(4)] private int hazardSamples = 12;
     private readonly System.Collections.Generic.List<Collider2D> hazardHits = new System.Collections.Generic.List<Collider2D>();
     public bool isDead { get; private set; }
+    private static readonly int deathHash = Animator.StringToHash("Base Layer.death");
     public static event System.Action Respawned; //fired when the player gets control back after dying
     private bool physicsSimmed;
     private bool controlsBlocked => isDead || isSkillTreeOpen || (saveDataHandler.instance != null && saveDataHandler.instance.isLoading);
@@ -373,7 +375,7 @@ public class Player : MonoBehaviour
         }
 
         isDead = true;
-        Debug.Log("Debug Kill Called.");
+        Debug.Log("Player Dead.");
         direction = Vector2.zero;
         currentCharge = 0f;
         ChangeState(new PlayerIdleState(this));
@@ -384,19 +386,40 @@ public class Player : MonoBehaviour
         rb.angularVelocity = 0f;
         rb.simulated = false;
 
-        //Death Amim Starts Here V
-
-        if (!playerDeathHandler.handleDeath(finishDeath))
-        {
+        if (!playerDeathHandler.handleDeath(finishDeath, playDeathAnim())) {
             finishDeath();
         }
     }
 
-    //Restores control to player.
-    private void finishDeath()
-    {
-        //Death Anim Finish Here V
+    //Plays the death animation once and waits for it to finish.
+    private IEnumerator playDeathAnim() {
+        if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null || !animator.HasState(0, deathHash)) {
+            yield break;
+        }
 
+        AnimatorUpdateMode previousUpdateMode = animator.updateMode;
+        try {
+            animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            animator.SetBool("isDead", true);
+            animator.Update(0f);
+            yield return null;
+            while (animator != null && animator.isActiveAndEnabled && animator.speed > 0f) {
+                AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+                if (state.fullPathHash != deathHash || state.length <= 0f || state.normalizedTime >= 1f) {
+                    break;
+                }
+            yield return null;
+            }
+        }
+        finally {
+            if (animator != null) {
+                animator.updateMode = previousUpdateMode;
+            }
+        }
+    }
+
+    //Restores control to player.
+    private void finishDeath() {
         direction = Vector2.zero;
         currentCharge = 0f;
         isSpinning = false;
@@ -405,13 +428,20 @@ public class Player : MonoBehaviour
         rb.angularVelocity = 0f;
         rb.simulated = physicsSimmed;
         ChangeState(new PlayerIdleState(this));
+
+        if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null && animator.HasState(0, deathHash)) {
+            animator.SetInteger("DirectionX", 0);
+            animator.SetInteger("DirectionY", 0);
+            animator.SetBool("isDead", false);
+            animator.Update(0f);
+        }
+
         isDead = false;
         Respawned?.Invoke();
     }
 
     //Clears movement variables, moves player to spawnpoint, returns player to idle state.
-    public void restoreCheckpointPos(Vector3 position)
-    {
+    public void restoreCheckpointPos(Vector3 position) {
         if (speedResetCoroutine != null)
         {
             StopCoroutine(speedResetCoroutine);

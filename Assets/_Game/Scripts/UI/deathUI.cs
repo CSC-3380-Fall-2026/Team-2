@@ -15,7 +15,28 @@ public class deathUI : MonoBehaviour {
     
     //Death messages go inside the string.
     private static readonly string[] deathSplash = {
-        "Curiousity got the rat."
+        "Curiousity got the rat.",
+        "Someone here drastically overestimated their skill.",
+        "Next time try not to touch the obvious danger.",
+        "Maybe you should start a new save and allocate points better.",
+        "That looked painful.                 How about you do it again?",
+        "The AI is embarrassed for you.",
+        "Back to the last checkpoint.                                    Again.",
+        "That barely counted as an attempt.",
+        "Your hitbox is not that big, you walked into it.",
+        "The loading screen lasted longer than you did.",
+        "One Hit.                  you are a rat, not a tank.",
+        "All whiskers, zero reflexes.",
+        "Scurry a little faster next time?",
+        "The pi remains unclaimed.",
+        "Congrats, You are now a cautionary tail.",
+        "Turns out being quantum sized has its downsides.",
+        "Maybe you should use that ChickFilA Red membership instead of playing this game?",
+        "Don't worry, theres plenty more from where that came from.",
+        "No pi, no glory.         Just a tiny chalk outline.",
+        "Your ancestors survived the plague for this?"
+
+
         //more go here
     };
 
@@ -35,6 +56,7 @@ public class deathUI : MonoBehaviour {
     }
 
     //Promptly reveals the message at a standard rate, holds set text format.
+    //Plays a typing sound for characters, but not spaces.
     private IEnumerator Type() {
         deathSplashText.ForceMeshUpdate();
         int charCount = deathSplashText.textInfo.characterCount;
@@ -42,7 +64,9 @@ public class deathUI : MonoBehaviour {
         for (int v = 1; v <= charCount; v++) {
             yield return new WaitForSecondsRealtime(typeCharacter);
             deathSplashText.maxVisibleCharacters = v;
-            audioHandler.Instance?.playdeathType();
+            if (!char.IsWhiteSpace(deathSplashText.textInfo.characterInfo[v - 1].character)) {
+                audioHandler.Instance?.playdeathType();
+            }
         }
 
         typeRoutine = null;
