@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: ccd957a3d3f15074cbf21d6bcd35e064
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2208157079284666612
+    second: Slime3_Death_front9_0
+  - first:
+      213: -3738594976760131770
+    second: Slime3_Death_front9_1
+  - first:
+      213: 7497927357171404351
+    second: Slime3_Death_front9_2
+  - first:
+      213: -4830691052956385038
+    second: Slime3_Death_front9_3
+  - first:
+      213: -5203333660994807192
+    second: Slime3_Death_front9_4
+  - first:
+      213: -2336532375345453830
+    second: Slime3_Death_front9_5
+  - first:
+      213: -2594389193777310153
+    second: Slime3_Death_front9_6
+  - first:
+      213: -4393075133147244118
+    second: Slime3_Death_front9_7
+  - first:
+      213: -7478275865124513968
+    second: Slime3_Death_front9_8
+  - first:
+      213: -2081485778645848094
+    second: Slime3_Death_front9_9
+  - first:
+      213: 8233897794505790161
+    second: Slime3_Death_front9_10
+  - first:
+      213: -2798178560843869091
+    second: Slime3_Death_front9_11
+  - first:
+      213: -6394196194623397789
+    second: Slime3_Death_front9_12
+  - first:
+      213: -3285651665127001514
+    second: Slime3_Death_front9_13
+  - first:
+      213: -1880095814295023097
+    second: Slime3_Death_front9_14
+  - first:
+      213: 903601256201477287
+    second: Slime3_Death_front9_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 160
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Slime3_Death_front9_0
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 419
+        width: 22
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f29f0f5dc0b51e0800000000000000
+      internalID: -2208157079284666612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_1
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 409
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64f07233da7dd1cc0800000000000000
+      internalID: -3738594976760131770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_2
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 429
+        width: 22
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3e82e3a43dfd0860800000000000000
+      internalID: 7497927357171404351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_3
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 389
+        width: 22
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f080e8d410f5fcb0800000000000000
+      internalID: -4830691052956385038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_4
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 409
+        width: 12
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86a52909a9b0ac7b0800000000000000
+      internalID: -5203333660994807192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_5
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 389
+        width: 22
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af4a5512f28f29fd0800000000000000
+      internalID: -2336532375345453830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_6
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 399
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7369acf16c0eefbd0800000000000000
+      internalID: -2594389193777310153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_7
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 409
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa918212179a803c0800000000000000
+      internalID: -4393075133147244118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_8
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 339
+        width: 22
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05750e6e8b3d73890800000000000000
+      internalID: -7478275865124513968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_9
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 379
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef69c666b31d13e0800000000000000
+      internalID: -2081485778645848094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_10
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 349
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d2d3664b6ea44270800000000000000
+      internalID: 8233897794505790161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_11
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 329
+        width: 22
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5499ce9c6fda29d0800000000000000
+      internalID: -2798178560843869091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_12
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 339
+        width: 22
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 360615b50704347a0800000000000000
+      internalID: -6394196194623397789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_13
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 359
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6523f6cf7350762d0800000000000000
+      internalID: -3285651665127001514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_14
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 329
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7021f3d61de88e5e0800000000000000
+      internalID: -1880095814295023097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime3_Death_front9_15
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 229
+        width: 342
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ac5c761e8c3a8c00800000000000000
+      internalID: 903601256201477287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Slime3_Death_front9_0: -2208157079284666612
+      Slime3_Death_front9_1: -3738594976760131770
+      Slime3_Death_front9_10: 8233897794505790161
+      Slime3_Death_front9_11: -2798178560843869091
+      Slime3_Death_front9_12: -6394196194623397789
+      Slime3_Death_front9_13: -3285651665127001514
+      Slime3_Death_front9_14: -1880095814295023097
+      Slime3_Death_front9_15: 903601256201477287
+      Slime3_Death_front9_2: 7497927357171404351
+      Slime3_Death_front9_3: -4830691052956385038
+      Slime3_Death_front9_4: -5203333660994807192
+      Slime3_Death_front9_5: -2336532375345453830
+      Slime3_Death_front9_6: -2594389193777310153
+      Slime3_Death_front9_7: -4393075133147244118
+      Slime3_Death_front9_8: -7478275865124513968
+      Slime3_Death_front9_9: -2081485778645848094
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

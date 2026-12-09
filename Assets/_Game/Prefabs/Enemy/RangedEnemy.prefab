@@ -232,6 +232,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   projectileSound: {fileID: 8300000, guid: 421c604405841684db69f29a4eff0328, type: 3}
+  animator: {fileID: 7633640080737052354}
 --- !u!114 &7438250584094189076
 MonoBehaviour:
   m_ObjectHideFlags: 0
