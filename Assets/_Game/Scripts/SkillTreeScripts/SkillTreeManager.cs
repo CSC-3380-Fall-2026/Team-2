@@ -39,7 +39,7 @@ public class SkillTree : MonoBehaviour
             }
         }
 
-    return false;
+    return true;
     }
 
     public void UnlockSkill(int index)
