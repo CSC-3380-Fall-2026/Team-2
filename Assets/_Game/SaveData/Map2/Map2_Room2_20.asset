@@ -23,5 +23,11 @@ MonoBehaviour:
   isPuzzleSolved: 0
   isEnemyAliveList: 
   isEnemyAbleRespawnList: 
-  enemyLocationList: []
-  enemyNameList: []
+  enemyLocationList:
+  - {x: 73.27871, y: 66.01768}
+  - {x: 73.51517, y: 53.091385}
+  - {x: 90.54, y: 59.63}
+  enemyNameList:
+  - RangedEnemy
+  - RangedEnemy (1)
+  - ChargerEnemy

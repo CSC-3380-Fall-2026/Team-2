@@ -14,6 +14,8 @@ public class ExplodingEnemyAI : MonoBehaviour
     public int explosionDamage = 3;
     public float warningTime = 1.2f;
     public GameObject explosionPrefab; // for effects
+    [Header("Sound Effects")]
+    public AudioClip explosionSound;
 
     private Rigidbody2D rb;
     private Transform player;
@@ -108,6 +110,10 @@ public class ExplodingEnemyAI : MonoBehaviour
         }
 
         Debug.Log("Enemy exploded!");
+        if (explosionSound != null)
+        {
+            audioHandler.Instance?.playSfx(explosionSound);
+        }
         if (explosionPrefab != null)
         {
             Instantiate(explosionPrefab, transform.position, explosionPrefab.transform.rotation); // for particle and presave rotation

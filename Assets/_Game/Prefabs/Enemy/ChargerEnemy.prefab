@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 9137159229362125159}
   - component: {fileID: 6433140458146857947}
   - component: {fileID: -4505938772753163795}
+  - component: {fileID: 3177340147056547982}
   m_Layer: 0
   m_Name: ChargerEnemy
   m_TagString: Untagged
@@ -87,8 +88,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8782673483756014231, guid: 7a1470ee45aa3864dac647a4356e696b, type: 3}
-  m_Color: {r: 0.8235295, g: 0.4117647, b: 0.1176471, a: 1}
+  m_Sprite: {fileID: 1605306909770755718, guid: aff50c6126518ce468bef5fba1016e41, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -175,6 +176,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 5
   health: 0
+  hitSound: {fileID: 8300000, guid: 227c97e3b2522bb4a87458ba6cdd9e96, type: 3}
+  deathSound: {fileID: 8300000, guid: f450b693915890d48a0ddbf1daf25d9d, type: 3}
 --- !u!114 &9137159229362125159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,3 +234,26 @@ MonoBehaviour:
   chargeDuration: 0.5
   warningTime: 0.8
   recoveryTime: 2
+  chargeDamage: 2
+--- !u!95 &3177340147056547982
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646635886796327330}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 76bbf9f7da2c2834fa2665097c7704db, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

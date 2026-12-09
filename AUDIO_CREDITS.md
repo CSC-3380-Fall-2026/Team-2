@@ -28,10 +28,25 @@
   - License: CC0
   - Source: https://opengameart.org/content/teleport
 
+  ### Explosion Sound
+- Asset: Explosion
+- Creator: TinyWorlds
+- License: CC0
+- Source: https://opengameart.org/content/explosion-0
+- Used for: Exploding Enemy sound effect
+
+### Explosion Animation Sprites
+- Asset: Explosion Animation
+- Provider: CraftPix.net
+- Source: https://craftpix.net/download/38003/
+- License: CraftPix Asset License
+- Used for: Exploding Enemy visual effects
+- License URL: https://craftpix.net/file-licenses/
+
 ## Licenses
 
 - CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
 - CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
 - CC0: https://creativecommons.org/publicdomain/zero/1.0/
 
-Audio assets were renamed for organization within the Unity project.
+Audio assets were renamed  within the Unity project.

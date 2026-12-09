@@ -27,6 +27,9 @@ public class RangedEnemyAI : MonoBehaviour
     private Transform player;
     private Vector2 moveDirection;
     private float nextAttackTime;
+    private Vector2 direction;
+
+    [SerializeField] private Animator animator;
 
     void Start()
     {
@@ -60,7 +63,7 @@ public class RangedEnemyAI : MonoBehaviour
         if (distance > detectionRange || !CanSeePlayer())
             return;
 
-        Vector2 direction =
+        direction =
             (player.position - transform.position).normalized;
 
         if (distance > stopDistance)
@@ -77,6 +80,9 @@ public class RangedEnemyAI : MonoBehaviour
     void FixedUpdate()
     {
         rb.linearVelocity = moveDirection * moveSpeed;
+        facePlayer();
+        bool canSee = CanSeePlayer();
+        animator.SetBool("idle", !canSee);
     }
 
     bool CanSeePlayer()
@@ -109,10 +115,24 @@ public class RangedEnemyAI : MonoBehaviour
         EnemyProjectile bullet =  projectile.GetComponent<EnemyProjectile>();
 
         if (bullet != null) bullet.SetDirection(direction);
-        // Plays sound when the enemy shoots
+    // Plays sound when the enemy shoots
         if (audioHandler.Instance != null && projectileSound != null)
         {
             audioHandler.Instance.playSfx(projectileSound);
         }
+
+    
+    }
+
+    void facePlayer()
+    {
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        if (angle < 0)
+        {
+            angle += 360f;
+        }
+        int facingDirection = Mathf.RoundToInt(angle /45f)% 8;
+        animator.SetInteger("directionFacing", facingDirection);
     }
 }
