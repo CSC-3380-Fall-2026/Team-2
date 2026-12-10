@@ -96,14 +96,12 @@ git lfs install
 
 ### 1. Clone the Project
 
-Open **Git Bash** on Windows or **Terminal** on macOS. Replace the placeholder with the clone URL supplied by the team.
+Open **Git Bash** on Windows or **Terminal** on macOS. Replace the placeholder with the clone URL under the code option above.
 
 ```bash
 mkdir -p "$HOME/Projects"
 cd "$HOME/Projects"
-
-repo_url='PASTE_CLONE_URL_HERE'
-git clone "$repo_url" rattom-phaser && cd rattom-phaser && git lfs pull
+git clone "https://github.com/CSC-3380-Fall-2026/Team-2.git" rattom-phaser && cd rattom-phaser && git lfs pull
 ```
 
 After cloning, the project is in `~/Projects/rattom-phaser`. Select the folder containing `Assets`, `Packages`, and `ProjectSettings` when opening it in Unity.
