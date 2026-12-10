@@ -4,9 +4,7 @@ using System.Timers;
 using TMPro;
 using UnityEngine;
 
-//Code that runs the death screen logic.
 public class deathUI : MonoBehaviour {
-    //Variables
     [SerializeField] private GameObject deathPanel;
     [SerializeField] private TMP_Text deathSplashText;
     private const float typeCharacter = 0.055f;
@@ -37,7 +35,6 @@ public class deathUI : MonoBehaviour {
         "Your ancestors survived the plague for this?"
 
 
-        //more go here
     };
 
     //Shows the deathscreen, and then randomly picks a splash text.

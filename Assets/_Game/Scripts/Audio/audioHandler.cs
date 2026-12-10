@@ -1,12 +1,10 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-//Handler for all audio related features within the game.
 [DisallowMultipleComponent] 
 public class audioHandler : MonoBehaviour {
 
-    //Sound Effect Variables, if you want to add new sound effects
-    //make sure to add the name of the clips below in a new header.
+    //To add a sound effect, add its clip under a new header below.
     public enum Channel {
         Music, SFX
     }
@@ -57,14 +55,11 @@ public class audioHandler : MonoBehaviour {
         }
     }
 
-    //Reads the saved volume settings for selected channel, default
-    //value is 100% and holds the range to between 0% and 100%.
+    //Saved volume for a channel, clamped to 0-100% (default 100%).
     public static int getStep(Channel channel) {
         return Mathf.Clamp(PlayerPrefs.GetInt(getKey(channel), maxStep), 0 , maxStep);
     }
 
-    //Adjusts the volume for the selected channel by the amount of steps
-    //decided on by the user and saves it.
     public void changeVolume (Channel channel, int change) {
         
         int currentStep = getStep(channel);
@@ -79,7 +74,7 @@ public class audioHandler : MonoBehaviour {
         PlayerPrefs.Save();
     }
 
-    //Switches and plays the correct audio track, checks if correct one is running.
+    //Doesn't restart the track if it is already playing.
     public void playMusic(AudioClip clip) {
         if (clip == null || (musicSource.clip == clip && musicSource.isPlaying)) {
             return;
@@ -89,54 +84,46 @@ public class audioHandler : MonoBehaviour {
         musicSource.Play();
     }
 
-    //Plays a sound effec through the sfx source.
     public void playSfx(AudioClip clip) {
         if (clip != null) {
             sfxSource.PlayOneShot(clip);
         }
     }
 
-    //Plays hover sound.
     public void playHover() {
         if (uiHover != null) {
             uiSource.PlayOneShot(uiHover);
         }
     }
 
-    //Plays click sound.
     public void playClick() {
         if (uiClick != null) {
             uiSource.PlayOneShot(uiClick);
         }
     }
 
-    //Plays checkpoint open sound.
     public void playCheckpointOpen() {
         if (checkpointOpen != null) {
             uiSource.PlayOneShot(checkpointOpen);
         }
     }
 
-    //Plays checkpoint open sound.
     public void playCheckpointClose() {
         if (checkpointClose != null) {
             uiSource.PlayOneShot(checkpointClose);
         }
     }
 
-    //Plays death sound.
     public void playDeath() {
         playSfx(Death);
     }
-    //Plays death splash text type sound.
     public void playdeathType() {
         if (deathType != null) {
             uiSource.PlayOneShot(deathType);
         }
     }
 
-    //Converts the volume step to decibles, -80 = 0% & 20 = 100%,
-    //and applies it to it's mixer group.
+    //Volume step to decibels: 0% = -80 dB, 100% = 20 dB.
     private void applyVolume(Channel channel, int step) {
         string para = channel == Channel.Music ? "MusicVolume" : "SfxVolume";
         float decibels = step == 0 ? -80f : 20f * Mathf.Log10(step / (float)maxStep);
@@ -146,12 +133,10 @@ public class audioHandler : MonoBehaviour {
         }
     }
 
-    //Returns the PlayerPrefs key for a given audio channel.
     private static string getKey(Channel channel) {
         return channel == Channel.Music ? musicVol : sfxVol;
     }
 
-    //Clears the reference when the audio handler is destroyed.
     private void OnDestroy(){
         if(Instance == this) {
             Instance = null;

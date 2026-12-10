@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 
 //Decides which swapping belt set is running. Only one of Blue, Orange and Red is ever on.
-//Every ConveyorBelt in the scene is switched by its own pattern, wherever it sits in the hierarchy. Bridge belts are never touched.
 //Goes back to startPattern every time the player respawns.
 public class BeltPatternController : MonoBehaviour
 {

@@ -1,7 +1,6 @@
 using UnityEngine;
 
 //Moves a player who arrives inside this area onto a safe spot, so a room transition can't drop them on a hazard.
-//Saving is not done here; checkpoints are saved through checkpointHandler (press O near a checkpointIdent).
 [RequireComponent(typeof(Collider2D))]
 public class ArrivalSpawn : MonoBehaviour
 {

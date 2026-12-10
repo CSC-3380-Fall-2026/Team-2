@@ -3,7 +3,7 @@ using UnityEngine;
 //Solid exit wall that opens when the player bumps it while carrying the key
 public class LockedExit : MonoBehaviour
 {
-    [SerializeField] private KeyPickup key;   // the key that opens the exit
+    [SerializeField] private KeyPickup key;
 
     void Awake()
     {

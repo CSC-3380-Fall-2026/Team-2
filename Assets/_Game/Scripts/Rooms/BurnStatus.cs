@@ -21,9 +21,7 @@ public class BurnStatus : MonoBehaviour
     public float TimeLeft => timeLeft;
     public float BurnDuration => burnDuration;
 
-    //Fires when the player catches fire
     public event Action Ignited;
-    //Fires when the fire is put out by water
     public event Action Extinguished;
 
     void Awake()
@@ -66,7 +64,6 @@ public class BurnStatus : MonoBehaviour
         Ignited?.Invoke();
     }
 
-    //Put out by water
     public void Extinguish()
     {
         if (!IsBurning)

@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Data.Common;
-using NUnit.Framework;
 using Unity.VisualScripting;
 using UnityEditor.Animations;
 using UnityEngine;
@@ -60,7 +59,6 @@ public class Player : MonoBehaviour
 
     public float maxSpeed => baseMaxSpeed + skillMaxSpeedBonus + bounceMaxSpeedBonus;
     public Vector2 direction;
-    //Perk Stuff
     [Header("Shield Settings")]
     [SerializeField] public float numOfShield = 0;
     [SerializeField, Min(0f)] private float shieldInvulnerability = 1f;
@@ -70,7 +68,6 @@ public class Player : MonoBehaviour
     //Speed going into the last physics step. Collision callbacks run after the bounce has
     //already changed rb.linearVelocity, so enemy damage reads this instead.
     public float ImpactSpeed { get; private set; }
-    //[SerializeField] public float maxSpeed = 20f;
 
     [Header("Death Fields")]
     [SerializeField] private deathHandler playerDeathHandler;
@@ -117,7 +114,6 @@ public class Player : MonoBehaviour
     {
         
         ChangeState(new PlayerIdleState(this));
-        //getCameraBounds();
     }
 
     void Update()
@@ -137,8 +133,7 @@ public class Player : MonoBehaviour
             Death();
         }
 
-        //MOST IMPORTANT FUNCTION, EVERY ACTION THAT THE PLAYER 
-        //CAN DO MUST HAVE THIS IF STATEMENT AT THE VERY TOP.
+        //Every player action must check controlsBlocked first.
         if (controlsBlocked)
         {
             return;
@@ -311,36 +306,23 @@ public class Player : MonoBehaviour
         speedResetCoroutine = null;
     }
 
-
-    void OnUnBindCamera() // for debuggin mostly
-    {
-        if (cameraManager != null)
-        {
-            cameraManager.ToggleCameraBound();
-        }
-    }
-
     void checkRoom()
     {
         if (gameObject.transform.position.x <= cameraBounds.transform.position.x - cameraBounds.transform.localScale.x/2)
         {
             cameraManager.EnterRoom(Vector2.left);
-            //OnUnBindCamera();
         }
         if (gameObject.transform.position.x >= cameraBounds.transform.position.x + cameraBounds.transform.localScale.x/2)
         {
             cameraManager.EnterRoom(Vector2.right);
-            //OnUnBindCamera();
         }
         if (gameObject.transform.position.y <= cameraBounds.transform.position.y - cameraBounds.transform.localScale.y/2)
         {
             cameraManager.EnterRoom(Vector2.down);
-            //OnUnBindCamera();
         }
         if (gameObject.transform.position.y >= cameraBounds.transform.position.y + cameraBounds.transform.localScale.y/2)
         {
             cameraManager.EnterRoom(Vector2.up);
-            //OnUnBindCamera();
         }
     }
 
@@ -384,8 +366,7 @@ public class Player : MonoBehaviour
 
     }
 
-    //Checks if player is dead, has a handler, and has a rigidbody. If none are true, player dies,
-    //freezes, and all controls are taken away, until the total respawn time (3 secs) has elapsed.
+    //Freezes the player and takes away controls until the respawn time (3 s) has passed.
     public void Death()
     {
         if (controlsBlocked)
@@ -404,7 +385,6 @@ public class Player : MonoBehaviour
         }
 
         isDead = true;
-        Debug.Log("Player Dead.");
         direction = Vector2.zero;
         currentCharge = 0f;
         ChangeState(new PlayerIdleState(this));
@@ -523,8 +503,6 @@ public class Player : MonoBehaviour
             pointsEarned++;
         }
 
-        Debug.Log("Gained " + gained + " XP (" + System.Math.Floor(xp) + "/" + xpPerPoint + ")" +
-            (pointsEarned > 0 ? ", earned " + pointsEarned + " skill point(s). Total: " + skillPoints : ""));
 
         //Keep the run's data current so the next scene load doesn't roll XP back
         if (saveDataHandler.instance != null)
@@ -539,8 +517,7 @@ public class Player : MonoBehaviour
     {
         acceleration += accelerationBonus - appliedAccelerationBonus;
         deceleration += decelerationBonus - appliedDecelerationBonus;
-        //Shields refill to full (base + skill shields) whenever skills are applied: every scene load,
-        //checkpoint respawn and skill unlock. Before, each scene load added the skill shields again on top.
+        //Shields refill to full (base + skill shields) on every scene load, checkpoint respawn and skill unlock.
         if (baseShieldCount < 0f)
         {
             baseShieldCount = Mathf.Max(0f, numOfShield - appliedShieldBonus);

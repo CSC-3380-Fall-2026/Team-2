@@ -2,36 +2,31 @@ using UnityEngine;
 using UnityEngine.UI;
 
 //Strip at the top of the screen showing how far the cheese is along the belt route.
-//One segment per belt run, sized by how long the cheese rides it (length / speed) and tinted with its pattern color. Switched-off segments are dimmed, and the next one flashes red when it is off.
+//Each segment child stands for one belt run and is tinted with its pattern color. Switched-off segments are dimmed, and the next one flashes red when it is off.
 //Shown while the cheese rides the route, hidden when it falls or sits on the goal button.
+[RequireComponent(typeof(CanvasGroup))]
 public class CheeseRouteHUD : MonoBehaviour
 {
     [SerializeField] private PushableBlock cheese;
     [SerializeField] private BlockPressureButton goal;
-    //Belt runs in the order the cheese travels them, each segment takes its belt's color
+    //Belt runs in the order the cheese travels them, one segment per belt
     [SerializeField] private ConveyorBelt[] route;
+    [SerializeField] private Image[] segments;
+    //Sibling of the segments, moved along them to the cheese's position
+    [SerializeField] private RectTransform marker;
 
     [Header("Look")]
-    [SerializeField] private float stripWidth = 420f;
-    [SerializeField] private float stripHeight = 12f;
-    [SerializeField] private float segmentGap = 3f;
-    [SerializeField] private float markerSize = 20f;
-    [SerializeField] private Color markerColor = new Color(1f, 0.85f, 0.2f, 1f);
-    [SerializeField] private Color markerOutline = new Color(0.1f, 0.08f, 0f, 1f);
     [SerializeField] private Color offColor = new Color(0.25f, 0.25f, 0.3f, 0.6f);
     [SerializeField] private Color dangerColor = new Color(1f, 0.1f, 0.1f, 1f);
     [SerializeField] private float flashRate = 6f;
     //Keeps the strip up this long after the cheese leaves a belt, so seams between belts don't flicker it
     [SerializeField] private float lingerTime = 0.4f;
+    //Only used by Fit Segments To Route
+    [SerializeField] private float segmentGap = 3f;
 
-    private Image[] segmentImages;
-    private float[] segmentStart;
-    private float[] segmentWidth;
     private Vector2[] beltStart;
     private float[] beltLength;
-    private float[] rideTime;
     private BoxCollider2D[] areas;
-    private RectTransform marker;
     private CanvasGroup group;
     private int currentSegment = -1;
     private float lastOnRouteTime = float.NegativeInfinity;
@@ -42,20 +37,17 @@ public class CheeseRouteHUD : MonoBehaviour
     void Awake()
     {
         group = GetComponent<CanvasGroup>();
-        if (group == null)
-        {
-            group = gameObject.AddComponent<CanvasGroup>();
-        }
         group.alpha = 0f;
-        group.blocksRaycasts = false;
-        group.interactable = false;
 
         if (route == null)
         {
             route = new ConveyorBelt[0];
         }
+        if (segments == null || segments.Length != route.Length)
+        {
+            Debug.LogWarning($"{name} needs one segment per route belt ({route.Length}).", this);
+        }
         MeasureRoute();
-        BuildStrip();
     }
 
     void OnEnable()
@@ -81,7 +73,6 @@ public class CheeseRouteHUD : MonoBehaviour
         areas = new BoxCollider2D[count];
         beltStart = new Vector2[count];
         beltLength = new float[count];
-        rideTime = new float[count];
         for (int i = 0; i < count; i++)
         {
             ConveyorBelt belt = route[i];
@@ -92,57 +83,12 @@ public class CheeseRouteHUD : MonoBehaviour
             areas[i] = belt.GetComponent<BoxCollider2D>();
             beltLength[i] = Mathf.Max(0.01f, belt.Length);
             beltStart[i] = (Vector2)belt.transform.position - belt.Direction * (belt.Length / 2f);
-            rideTime[i] = beltLength[i] / Mathf.Max(0.01f, belt.Speed);
         }
-    }
-
-    void BuildStrip()
-    {
-        int count = route.Length;
-        segmentImages = new Image[count];
-        segmentStart = new float[count];
-        segmentWidth = new float[count];
-
-        float total = 0f;
-        foreach (float time in rideTime)
-        {
-            total += time;
-        }
-        float usable = Mathf.Max(0f, stripWidth - segmentGap * Mathf.Max(0, count - 1));
-
-        float x = 0f;
-        for (int i = 0; i < count; i++)
-        {
-            segmentStart[i] = x;
-            segmentWidth[i] = total > 0f ? usable * rideTime[i] / total : 0f;
-            segmentImages[i] = MakeRect("Segment_" + (i + 1), new Vector2(segmentWidth[i], stripHeight), route[i].SurfaceColor);
-            ((RectTransform)segmentImages[i].transform).anchoredPosition = new Vector2(-stripWidth / 2f + x + segmentWidth[i] / 2f, 0f);
-            x += segmentWidth[i] + segmentGap;
-        }
-
-        //Cheese marker is a yellow square with a dark border, drawn over the strip
-        Image outline = MakeRect("Marker", new Vector2(markerSize, markerSize), markerOutline);
-        marker = (RectTransform)outline.transform;
-        Image fill = MakeRect("Fill", new Vector2(markerSize - 4f, markerSize - 4f), markerColor);
-        fill.transform.SetParent(marker, false);
-    }
-
-    Image MakeRect(string objectName, Vector2 size, Color color)
-    {
-        var go = new GameObject(objectName, typeof(RectTransform), typeof(Image));
-        go.transform.SetParent(transform, false);
-        var rt = (RectTransform)go.transform;
-        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
-        rt.sizeDelta = size;
-        Image image = go.GetComponent<Image>();
-        image.color = color;
-        image.raycastTarget = false;
-        return image;
     }
 
     void Update()
     {
-        if (cheese == null || route.Length == 0)
+        if (cheese == null || route.Length == 0 || segments.Length != route.Length)
         {
             return;
         }
@@ -152,7 +98,7 @@ public class CheeseRouteHUD : MonoBehaviour
         {
             currentSegment = found;
             lastOnRouteTime = Time.time;
-            marker.anchoredPosition = new Vector2(-stripWidth / 2f + segmentStart[found] + along * segmentWidth[found], 0f);
+            PlaceMarker(found, along);
         }
 
         bool onGoal = goal != null && goal.CheeseHeld;
@@ -162,6 +108,18 @@ public class CheeseRouteHUD : MonoBehaviour
         {
             TintSegments();
         }
+    }
+
+    void PlaceMarker(int index, float along)
+    {
+        if (marker == null)
+        {
+            return;
+        }
+        RectTransform segment = segments[index].rectTransform;
+        Rect rect = segment.rect;
+        Vector3 local = segment.localPosition;
+        marker.localPosition = new Vector3(local.x + rect.xMin + along * rect.width, local.y + rect.center.y, marker.localPosition.z);
     }
 
     //Last route belt under the cheese's center (later wins where corners overlap), with how far along it the cheese is
@@ -189,15 +147,15 @@ public class CheeseRouteHUD : MonoBehaviour
             bool running = route[i] != null && route[i].gameObject.activeInHierarchy;
             if (running)
             {
-                segmentImages[i].color = route[i].SurfaceColor;
+                segments[i].color = route[i].SurfaceColor;
             }
             else if (i == currentSegment + 1)
             {
-                segmentImages[i].color = flashOn ? dangerColor : offColor;
+                segments[i].color = flashOn ? dangerColor : offColor;
             }
             else
             {
-                segmentImages[i].color = offColor;
+                segments[i].color = offColor;
             }
         }
     }
@@ -207,5 +165,46 @@ public class CheeseRouteHUD : MonoBehaviour
         lastOnRouteTime = float.NegativeInfinity;
         currentSegment = -1;
         group.alpha = 0f;
+    }
+
+    //Sizes each segment by how long the cheese rides its belt (length / speed) and lines them up across this strip.
+    //Run it from the component's menu after changing the route.
+    [ContextMenu("Fit Segments To Route")]
+    void FitSegmentsToRoute()
+    {
+        if (route == null || segments == null || segments.Length != route.Length)
+        {
+            Debug.LogWarning($"{name} needs one segment per route belt before fitting.", this);
+            return;
+        }
+
+        float[] rideTime = new float[route.Length];
+        float total = 0f;
+        for (int i = 0; i < route.Length; i++)
+        {
+            rideTime[i] = route[i] != null ? Mathf.Max(0.01f, route[i].Length) / Mathf.Max(0.01f, route[i].Speed) : 0f;
+            total += rideTime[i];
+        }
+
+        float stripWidth = ((RectTransform)transform).rect.width;
+        float usable = Mathf.Max(0f, stripWidth - segmentGap * Mathf.Max(0, route.Length - 1));
+        float x = -stripWidth / 2f;
+        for (int i = 0; i < route.Length; i++)
+        {
+            RectTransform rt = segments[i].rectTransform;
+#if UNITY_EDITOR
+            UnityEditor.Undo.RecordObjects(new Object[] { rt, segments[i] }, "Fit Segments To Route");
+#endif
+            float width = total > 0f ? usable * rideTime[i] / total : 0f;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(width, rt.sizeDelta.y);
+            rt.anchoredPosition = new Vector2(x + width / 2f, 0f);
+            if (route[i] != null)
+            {
+                segments[i].color = route[i].SurfaceColor;
+            }
+            x += width + segmentGap;
+        }
     }
 }

@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class SkillTreeOverlay : MonoBehaviour {
     
-    //Variables
     public GameObject skillTreePanel;
     
     [Header ("Menu Panels")]
@@ -19,7 +18,7 @@ public class SkillTreeOverlay : MonoBehaviour {
         CloseSkillTree();
     }
 
-    //Method that opens the skill tree if all skill tree objects exist.
+    //Opens the skill tree if all its objects exist.
     internal bool openSkillTree() {
         player = Player.instance;
         if (player == null || skillTreePanel == null || overviewPanel == null || shieldPanel == null || speedPanel == null || controlPanel == null || skillTreeUI == null) {
@@ -32,7 +31,6 @@ public class SkillTreeOverlay : MonoBehaviour {
         return true;
     }
 
-    //Method which closes the skill tree.
     public void CloseSkillTree() {
         if (skillTreePanel != null) {
             skillTreePanel.SetActive(false);

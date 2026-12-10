@@ -32,7 +32,6 @@ public class EnemyCollisionDamage : MonoBehaviour
         int damage = settings.GetDamage(player.ImpactSpeed);
         if (damage <= 0) return;
 
-        Debug.Log("Player hit " + name + " at speed " + player.ImpactSpeed.ToString("0.0") + " for " + damage + " damage");
         if (other.TryGetComponent(out PlayerHealth playerHealth))
         {
             playerHealth.RegisterRam();

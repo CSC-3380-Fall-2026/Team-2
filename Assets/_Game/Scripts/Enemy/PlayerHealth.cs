@@ -32,11 +32,9 @@ public class PlayerHealth : MonoBehaviour
 
         if (player.TryUseShield())
         {
-            Debug.Log("Shield absorbed an enemy hit. Shields left: " + player.numOfShield);
             return;
         }
 
-        Debug.Log("Player defeated by an enemy");
         player.Death();
     }
 }

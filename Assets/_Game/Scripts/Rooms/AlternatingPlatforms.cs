@@ -26,21 +26,19 @@ public class AlternatingPlatforms : MonoBehaviour
             // Solo active period
             yield return new WaitForSeconds(platformDuration);
 
-            // Determine which set is arriving and which is about to vanish
             GameObject incoming = isRedActive ? purplePlatforms : redPlatforms;
             GameObject outgoing = isRedActive ? redPlatforms : purplePlatforms;
 
-            // 1. Turn on incoming platforms so both exist at once
+            // Turn on incoming platforms so both exist at once
             if (incoming != null) incoming.SetActive(true);
 
-            // 2. Flash outgoing platform during the overlap window
+            // Flash outgoing platform during the overlap window
             if (outgoing != null)
             {
                 yield return StartCoroutine(BlinkRoutine(outgoing, overlapDuration, blinkCount));
                 outgoing.SetActive(false);
             }
 
-            // Flip state
             isRedActive = !isRedActive;
         }
     }

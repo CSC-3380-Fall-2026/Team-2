@@ -64,20 +64,6 @@ public class CombatSettings : ScriptableObject
     [Tooltip("The Boss summons its second minion wave at this fraction of its health.")]
     [Range(0f, 1f)] public float bossSecondSummonPercent = 0.33f;
 
-    [Header("Enemy Health Bar")]
-    [Min(0.1f)] public float healthBarWidth = 1.2f;
-    [Min(0.02f)] public float healthBarHeight = 0.15f;
-    [Tooltip("Gap between the top of the enemy sprite and the bar, in world units.")]
-    public float healthBarOffset = 0.2f;
-    public Color healthBarFill = new Color(0.85f, 0.15f, 0.15f, 1f);
-    public Color healthBarBackground = new Color(0.15f, 0.15f, 0.18f, 0.9f);
-
-    [Header("Boss Health Bar")]
-    [Tooltip("Size in pixels on a 1920x1080 screen.")]
-    public Vector2 bossBarSize = new Vector2(800f, 24f);
-    [Tooltip("Distance from the top of the screen, in pixels on a 1920x1080 screen.")]
-    [Min(0f)] public float bossBarTopMargin = 40f;
-
     private static CombatSettings instance;
 
     public static CombatSettings Instance

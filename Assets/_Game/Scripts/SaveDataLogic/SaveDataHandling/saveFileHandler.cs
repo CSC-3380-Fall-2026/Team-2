@@ -3,21 +3,18 @@ using System.Collections;
 using System.Collections.Generic;
 using System;
 using System.IO;
-//Current File Path is iirc: 
+//Save files live in:
 //"C:\Users\(USERNAMEHERE)\AppData\LocalLow\ZABCU Games\AtomPhaser-unity"
 
 //Handles the loading and saving of data to a file.
 public class saveFileHandler {
     
-    //Path to the save file.
     private readonly string fullPath;
 
-    //Establishes the information within the fullPath variable.
     public saveFileHandler(string saveFilePath, string saveFileName) {
         fullPath = Path.Combine(saveFilePath, saveFileName);
     }
 
-    //Loads savedata from the save file.
     public SaveData Load() {
         if (!File.Exists(fullPath)) {
             return null;
@@ -31,13 +28,11 @@ public class saveFileHandler {
         }
     }
 
-    //Writes savedata to the save file.
     public void Save(SaveData data) {
         trySave(data, true);
     }
 
-    //Writes fresh save data temporarily, then transfers it into 
-    //the user's selected save file.
+    //Writes to a temp file first, then moves it over the save file.
     public bool trySave(SaveData data, bool overwrite) {
         string tempPath = fullPath + "." + Guid.NewGuid().ToString() + ".tmp";
         try {
@@ -67,7 +62,6 @@ public class saveFileHandler {
         }
     }
 
-    //Deletes the savefile related to the current handler when requested.
     public bool tryDelete() {
         try {
             File.Delete(fullPath);

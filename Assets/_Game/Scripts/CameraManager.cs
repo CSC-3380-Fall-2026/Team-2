@@ -11,7 +11,6 @@ public class CameraManager : MonoBehaviour
     public RoomData roomData;
     [SerializeField] public GameObject cameraBounds;
     [SerializeField] public Vector2 cameraCenter;
-    public bool isCameraBound = true;
     [SerializeField] private CinemachineConfiner2D confiner;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -39,7 +38,6 @@ public class CameraManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        Debug.Log($"Scene loaded: {scene.name}");
         StartCoroutine(FindPlayer());
     }
 
@@ -99,25 +97,21 @@ public class CameraManager : MonoBehaviour
         if (roomDirection == Vector2.left)
         {
             cameraCenter.x = cameraCenter.x -38;
-            //Debug.Log(cameraCenter);
             nextRoomData = roomData.leftRoom;
         }
         if (roomDirection == Vector2.right)
         {
             cameraCenter.x = cameraCenter.x + 38;
-            //Debug.Log(cameraCenter);
             nextRoomData = roomData.rightRoom;
         }
         if (roomDirection == Vector2.up)
         {
             cameraCenter.y = cameraCenter.y + 20;
-            //Debug.Log(cameraCenter);
             nextRoomData = roomData.upRoom;
         }
         if (roomDirection == Vector2.down)
         {
             cameraCenter.y = cameraCenter.y - 20;
-            //Debug.Log(cameraCenter);
             nextRoomData = roomData.downRoom;
         }
         if (nextRoomData == null)
@@ -174,14 +168,5 @@ public class CameraManager : MonoBehaviour
         {
             confiner.InvalidateBoundingShapeCache();
         }
-
-        Debug.Log($"Camera center updated: {cameraCenter}");
-    }
-
-    public void ToggleCameraBound()
-    {
-        CenterCamera(cameraCenter, cameraBounds.transform.localScale);
-        isCameraBound = !isCameraBound;
-        Debug.Log(isCameraBound);
     }
 }

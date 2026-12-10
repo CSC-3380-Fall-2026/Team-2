@@ -1,6 +1,6 @@
 using UnityEngine;
 
-//One place for the color of each belt pattern. Belts, switches and the route strip all read it, so changing a color here changes it everywhere.
+//Color for each belt pattern, shared by belts, switches and the route strip.
 [CreateAssetMenu(fileName = "BeltPatternColors", menuName = "Map 2/Belt Pattern Colors")]
 public class BeltPatternColors : ScriptableObject
 {

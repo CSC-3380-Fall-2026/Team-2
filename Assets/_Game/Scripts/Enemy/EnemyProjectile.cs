@@ -72,6 +72,5 @@ public class EnemyProjectile : MonoBehaviour
 
         direction = reflected.normalized;
         deflected = true;
-        Debug.Log("Player deflected a projectile");
     }
 }

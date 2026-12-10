@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 //Pressure button that holds the key box open while something sits on it.
-//The player can stand on it to see what it does, but the box shuts as soon as they step off, so only the cheese can keep it open.
-//The box never closes on top of the player. It stays open once keyId is picked up (dying with it reloads the room) or has been collected.
+//The player can stand on it, but only the cheese keeps the box open after they step off.
+//Never closes on the player, and stays open once keyId is picked up or collected.
 public class BlockPressureButton : MonoBehaviour, iSaveData
 {
     [SerializeField] private PushableBlock block;
@@ -167,6 +167,5 @@ public class BlockPressureButton : MonoBehaviour, iSaveData
         }
     }
 
-    //Keys are written by KeyItem, the button only reads them
     public void saveData(ref SaveData data) { }
 }

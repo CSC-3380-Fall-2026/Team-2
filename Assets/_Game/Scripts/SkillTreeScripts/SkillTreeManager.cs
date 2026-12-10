@@ -64,7 +64,6 @@ public class SkillTree : MonoBehaviour, iSaveData
 
         if (!meetsPrereq(index))
         {
-            Debug.Log("unlock earlier skills in this branch first.");
             return;
         }
 
@@ -75,23 +74,13 @@ public class SkillTree : MonoBehaviour, iSaveData
             player.skillPoints -= skill.skillCost;
             skill.isUnlocked = true;
             ApplySkills();
-            Debug.Log("Unlocked Skill: " + skill.skillName);
-            Debug.Log("Remainging SKill Points: " + player.skillPoints);
 
             //Keep the run's data current so the next scene load doesn't undo the purchase
             if (saveDataHandler.instance != null)
             {
                 saveDataHandler.instance.recordPlayerProgress();
             }
-
-            return;
         }
-        else
-        {
-            Debug.Log("Not enough skill points");
-            return;
-        }
-
     }
 
     private void OnEnable()
@@ -222,7 +211,6 @@ public class SkillTree : MonoBehaviour, iSaveData
             decelerationEffect = player.BaseDeceleration * 0.35f
         });
     }
-    //save unlocked skills to save data
     public void saveData(ref SaveData data)
     {
         data.unlockedSkills = new List<int>();

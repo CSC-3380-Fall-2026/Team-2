@@ -32,7 +32,6 @@ public class Timer : MonoBehaviour
         UpdateText();
     }
 
-    // Update is called once per frame
     void Update()
     {
         elapsedTime += Time.deltaTime;

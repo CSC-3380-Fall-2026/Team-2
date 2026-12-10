@@ -2,14 +2,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-//Checkpoint Handler that manages saving data when the player interacts with a checkpoint (via pressing O).
-//Additional implementations like the UI will also eventually be added here.
+//Saves when the player interacts with a checkpoint (press O).
 public class checkpointHandler : MonoBehaviour {
     
     //intRange = interaction range for checkpoints (currently 12 tiles).
     [SerializeField, Min(0f)] private float intRange = 4f;
     
-    //Method verifies if the user has pressed the O key. 
     private void Update() {
         Keyboard keyboard = Keyboard.current;
 
@@ -41,7 +39,7 @@ public class checkpointHandler : MonoBehaviour {
         }
     }
 
-    //Searches for nearest checkpoint in range, via math calculations.
+    //Finds the nearest checkpoint in range.
     private checkpointIdent findNearestCheckpoint() {
         checkpointIdent nearestCheckpoint = null;
         float nearestDistanceSquared = intRange * intRange;

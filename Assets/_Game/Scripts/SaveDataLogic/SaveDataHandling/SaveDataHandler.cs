@@ -3,22 +3,18 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.SceneManagement;
-using UnityEngine.InputSystem;
 using System.Text.RegularExpressions;
 using System.IO;
 
-//Save Data Handler, manages all the logic that relating to save files currently.
 public class saveDataHandler : MonoBehaviour {
 
     [SerializeField] private string saveName;
     [SerializeField] private DefaultSaveData defaultSaveData;   
 
-    //From SaveData.cs Script
     private SaveData saveData;
     private List<iSaveData> SaveDataObjects;
     private SceneData sceneData;
 
-    //Creates a new instance of the saveFileHandler class, which is used to load and save data to a file.
     private saveFileHandler saveHandler;
     public static saveDataHandler instance { get; private set; }
     public bool isLoading {get; private set;}
@@ -40,23 +36,19 @@ public class saveDataHandler : MonoBehaviour {
         pendingSlot = (fileName, data, restoreCheckpoint, startPath, startMarker, defaults);
     }
 
-    //Clears the pending slot when requested.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     public static void clearSlotLaunch() {
         pendingSlot = null;
     }
 
-    //Builds the path to the save file inside unity.
     public static string savePath(string fileName) {
         return System.IO.Path.Combine(Application.persistentDataPath, fileName);
     }
 
-    //Checks if a savefile exists for a given slot.
     public static bool hasSave(string fileName) {
         return !string.IsNullOrEmpty(fileName) && System.IO.File.Exists(savePath(fileName));
     }
 
-    //Deletes a save file for a given slot.
     public static void deleteSave(string fileName) {
         if (hasSave(fileName)) {
             System.IO.File.Delete(savePath(fileName));
@@ -87,13 +79,11 @@ public class saveDataHandler : MonoBehaviour {
         saveData = saveHandler.Load() ?? createNewSave(defaultSaveData, 1);
     }
     
-    //Listens for scene loads, to properly manage save manager.
     private void OnEnable() {
         if (instance == this)
             SceneManager.sceneLoaded += onSceneLoaded;
     }
 
-    //opposite of the above, stops listening.
     private void OnDisable() {
         SceneManager.sceneLoaded -= onSceneLoaded;
     }
@@ -190,7 +180,6 @@ public class saveDataHandler : MonoBehaviour {
         StartCoroutine(loadFileRoutine());
     }
     
-    //Deletes the selected save slot when requested.
     internal bool tryDeleteActive() {
         return !isLoading && saveHandler != null && saveHandler.tryDelete();
     }
@@ -221,27 +210,6 @@ public class saveDataHandler : MonoBehaviour {
         SceneManager.LoadScene(sceneName);
     }
 
-    //Debug method for saving and loading data manually pre-checkpoints.
-    //MUST BE HOLDING CTRL, O = Save, L = Load
-    private void Update() {
-        if (instance != this || SceneManager.GetActiveScene().name == "Start Menu" || pauseMenu.isPaused) {
-            return;
-        }
-
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || !keyboard.ctrlKey.isPressed) {
-            return;
-        }
-        if (keyboard.oKey.wasPressedThisFrame) {
-            Debug.Log("Debug Save Called.");
-            saveFile();
-        }
-        else if (keyboard.lKey.wasPressedThisFrame) {
-            Debug.Log("Debug Load Called.");
-            loadFile();
-        }
-    }
-
     //Selects a checkpoint and writes the checkpoint to the save file.
     //if the write fails, keep the previous data saved.
     public bool saveCheckpoint(checkpointIdent checkpoint) {
@@ -266,7 +234,6 @@ public class saveDataHandler : MonoBehaviour {
         saveData.checkpointId = checkpoint.checkpointId;
         saveData.checkpointScene = scenePath;
         if (saveFile()) {
-            Debug.Log("Save Called.");
             return true;
         }
 
@@ -280,7 +247,6 @@ public class saveDataHandler : MonoBehaviour {
         forceSceneReload = true;
     }
 
-    //Starts the routine for loading the save file when requested.
     public IEnumerator loadFileRoutine() {
         return restoreCheckpoint(null);
     }    
@@ -418,8 +384,7 @@ public class saveDataHandler : MonoBehaviour {
         room.isEnemyAbleRespawnList[index] = false;
     }
 
-    //Writes XP, skill points and unlocked skills into the current run's data as soon as they change (like
-    //enemy deaths above). Scene loads re-apply this data, so without this they rolled back to the last save.
+    //Writes XP, skill points and unlocked skills into the run's data as soon as they change, so scene loads don't roll them back.
     //Dying still restores the last saved file, so progress since the last checkpoint is lost along with the kills.
     internal void recordPlayerProgress() {
         if (saveData == null || isLoading || Player.instance == null) {
@@ -443,7 +408,6 @@ public class saveDataHandler : MonoBehaviour {
         }
     }
 
-    //fixed line to a non depreciated version.
     private List<iSaveData> findSaveDataObjects() {
         return FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include).OfType<iSaveData>().ToList(); 
     }

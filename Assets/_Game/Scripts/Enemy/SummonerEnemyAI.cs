@@ -25,7 +25,7 @@ public class SummonerEnemyAI : MonoBehaviour
 
     private List<GameObject> minions = new List<GameObject>();
 
-    private int totalMinionsSpawned = 0; //tracks how many enemies spawn
+    private int totalMinionsSpawned = 0;
 
 
     void Start()
@@ -33,7 +33,6 @@ public class SummonerEnemyAI : MonoBehaviour
         nextSummonTime = Time.time + summonInterval;
     }
 
-    //Function to clear summoned enemies. 
     internal void resetSummons() {
         foreach (GameObject minion in minions) {
             if (minion != null) {
@@ -133,12 +132,9 @@ public class SummonerEnemyAI : MonoBehaviour
         if (minion.TryGetComponent(out EnemyHealth minionHealth))
             minionHealth.MarkAsMinion();
 
-        // Plays sound when a minion is summoned
         if (audioHandler.Instance != null && summonSound != null)
         {
             audioHandler.Instance.playSfx(summonSound);
         }
-
-        Debug.Log("Summoner spawned a minion!");
     }
 }

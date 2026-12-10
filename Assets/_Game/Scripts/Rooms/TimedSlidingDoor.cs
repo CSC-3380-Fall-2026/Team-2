@@ -116,6 +116,5 @@ public class TimedSlidingDoor : MonoBehaviour, iSaveData
         }
     }
 
-    //Keys are written by KeyItem, the door only reads them
     public void saveData(ref SaveData data) { }
 }

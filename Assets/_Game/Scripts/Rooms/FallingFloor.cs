@@ -6,8 +6,8 @@ using UnityEngine.SceneManagement;
 
 public class FallingFloor : MonoBehaviour
 {
-    [SerializeField] private Tilemap tilemap;        // drag FallingFloor's Tilemap here
-    [SerializeField] private Transform player;       // drag the Player here
+    [SerializeField] private Tilemap tilemap;
+    [SerializeField] private Transform player;
     [SerializeField] private float fallDelay = 1.5f;   // seconds before the tile disappears
 
     // cells that have already started falling
@@ -46,7 +46,6 @@ public class FallingFloor : MonoBehaviour
     private IEnumerator FallRoutine(Vector3Int cell)
     {
         yield return new WaitForSeconds(fallDelay);
-        // TODO: remove the tile from the tilemap
         removeTile(cell);
         removeTile(cell + Vector3Int.up);
         removeTile(cell + Vector3Int.down);
@@ -54,8 +53,7 @@ public class FallingFloor : MonoBehaviour
         removeTile(cell + Vector3Int.right);
     }
 
-    //Stores in memory tiles original state before removing it.
-    //any overlaps result in keeping the original record.
+    //Remembers each tile's original state before removing it. The first record wins.
     private void removeTile(Vector3Int cell) {
         TileBase tile = tilemap.GetTile(cell);
         if (tile == null) {
@@ -69,8 +67,7 @@ public class FallingFloor : MonoBehaviour
         tilemap.SetTile(cell, null);
     }
 
-    //Cancels "falls" that are pending, restores tiles, and refreshes 
-    //collisions. History is then cleared so tiles fall again. 
+    //Cancels pending falls and restores every tile so the floor can fall again.
     private void ResetFloor() {
         StopAllCoroutines();
         triggeredCells.Clear();
@@ -88,7 +85,6 @@ public class FallingFloor : MonoBehaviour
         removedTiles.Clear();
     }
 
-    //Resets all falling floors that are activly loaded.
     public static void ResetInScene(Scene scene) {
         foreach (FallingFloor floor in FindObjectsByType<FallingFloor>(FindObjectsInactive.Include)) {
             if (floor.gameObject.scene == scene) {

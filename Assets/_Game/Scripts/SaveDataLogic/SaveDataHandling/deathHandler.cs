@@ -1,19 +1,14 @@
 using System;
 using System.Collections;
-using NUnit.Framework;
 using UnityEngine;
 
-//Death Handler that manages death and properly restoring to previous checkpoints.
-//Additional UI implementations will be added later.
+//Handles death and restores the player to the last checkpoint.
 public class deathHandler : MonoBehaviour
 {
-    //Death Delay currently set to 3 seconds before respawning (3f).
     [SerializeField, Min(0f)] private float deathDelay = 3f;
     private const float messageDelay = 3f;    
-    private bool isHandlingDeath; //default = false
+    private bool isHandlingDeath;
 
-    //Method checks if death is already being handled & saveDataHandler exist.
-    //If true, then starts handling death loading.
     public bool handleDeath(Action onFinished = null, IEnumerator deathAnim = null) {
         if (isHandlingDeath) {
             return false;
@@ -28,8 +23,6 @@ public class deathHandler : MonoBehaviour
         return true;
     }
 
-    //Method that does all the death function handling, restores
-    //the player to the previous checkpoint after finishing.
     private IEnumerator loadAfterDeath(Action onFinished, IEnumerator deathAnim) {
         deathUI screen = FindAnyObjectByType<deathUI>();
 

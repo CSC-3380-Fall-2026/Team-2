@@ -17,7 +17,7 @@ public class BossEnemyAI : MonoBehaviour
     public float shootingRange = 8f;
     public float attackCooldown = 2f;
 
-    public AudioClip projectileSound; //adds projectile sound
+    public AudioClip projectileSound;
 
     [Header("Summoning")]
     public GameObject minionPrefab;
@@ -25,16 +25,15 @@ public class BossEnemyAI : MonoBehaviour
 
 
 
-    public AudioClip summonSound; //adds sound
+    public AudioClip summonSound;
     private readonly List<GameObject> spawnedMinions = new();
 
     [Header("Boss Music")]
     public AudioClip bossMusic;
     public AudioClip explorationMusic;
 
-    private bool bossMusicPlaying = false; //entirely for the music
+    private bool bossMusicPlaying = false;
 
-    //True once the player has come within detection range. The boss health bar shows while this is on.
     public bool InFight { get; private set; }
 
     private Transform player;
@@ -54,14 +53,13 @@ public class BossEnemyAI : MonoBehaviour
         initMoveSpeed = moveSpeed;
     }
 
-    //Clears movement after reposition. restores original 
-    //speed, and boss phases after revival 
+    //Clears movement, and on revival restores the original speed and phases.
     internal void ResetRoomMovement(bool revived) {
         moveDirection = Vector2.zero;
         if (!revived) {
             return;
         }
-        StopBossMusic(); // resets music on player death/restart
+        StopBossMusic();
         InFight = false;
 
         if (phaseTwoStarted) {
@@ -117,7 +115,7 @@ public class BossEnemyAI : MonoBehaviour
         {
             audioHandler.Instance.playMusic(bossMusic);
             bossMusicPlaying = true;
-        } // For music
+        }
 
         Vector2 direction =
             (player.position - transform.position).normalized;
@@ -157,7 +155,6 @@ public class BossEnemyAI : MonoBehaviour
         if (projectile != null)
             projectile.SetDirection(direction);
 
-        // Plays the projectile shooting sound
         if (audioHandler.Instance != null && projectileSound != null)
         {
             audioHandler.Instance.playSfx(projectileSound);
@@ -192,13 +189,10 @@ public class BossEnemyAI : MonoBehaviour
                 minionHealth.MarkAsMinion();
         }
 
-        // Plays sound when the boss summons enemies
         if (audioHandler.Instance != null && summonSound != null)
         {
             audioHandler.Instance.playSfx(summonSound);
         }
-
-        Debug.Log("Boss spawned " + amount + " enemies!");
     }
 
     //Removes survivng minions from previous boss attempt.
@@ -224,7 +218,7 @@ public class BossEnemyAI : MonoBehaviour
         {
             audioHandler.Instance.playMusic(explorationMusic);
         }
-    } //restores background music
+    }
 
     private void OnDisable()
     {

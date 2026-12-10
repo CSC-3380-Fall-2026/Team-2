@@ -160,6 +160,5 @@ public class TorchPuzzle : MonoBehaviour, iSaveData
         }
     }
 
-    //Keys are written by KeyItem, the puzzle only reads them
     public void saveData(ref SaveData data) { }
 }

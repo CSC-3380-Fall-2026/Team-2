@@ -14,15 +14,12 @@ public class menuButtonSFX : MonoBehaviour, IPointerEnterHandler {
         button.onClick.AddListener(playClick);
     }
 
-    //Plays the hover sound effect when the mouse 
-    //"hovers" over the button.
     public void OnPointerEnter(PointerEventData eventData) {
         if (button.IsInteractable()) {
             audioHandler.Instance?.playHover();
         }
     }
 
-    //Plays click sound effect when the button is clicked.
     private void playClick() {
         audioHandler.Instance?.playClick();
     }

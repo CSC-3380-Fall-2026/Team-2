@@ -1,10 +1,8 @@
 using UnityEngine;
 
-//This script is attached to the checkpoint object, which 
-//assists in handling important checkpoint information.
+//Holds the information a checkpoint needs.
 public class checkpointIdent : MonoBehaviour {
 
-//Variables
 public string checkpointId;
 internal const string Start = "default";
 internal bool isStart => checkpointId == Start;

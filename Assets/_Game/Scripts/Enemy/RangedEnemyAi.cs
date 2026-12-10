@@ -21,7 +21,7 @@ public class RangedEnemyAI : MonoBehaviour
     public Transform firePoint;
     public LayerMask wallLayers;
 
-    public AudioClip projectileSound; //adds projectile sound
+    public AudioClip projectileSound;
 
     private Rigidbody2D rb;
     private Transform player;
@@ -115,7 +115,6 @@ public class RangedEnemyAI : MonoBehaviour
         EnemyProjectile bullet =  projectile.GetComponent<EnemyProjectile>();
 
         if (bullet != null) bullet.SetDirection(direction);
-    // Plays sound when the enemy shoots
         if (audioHandler.Instance != null && projectileSound != null)
         {
             audioHandler.Instance.playSfx(projectileSound);

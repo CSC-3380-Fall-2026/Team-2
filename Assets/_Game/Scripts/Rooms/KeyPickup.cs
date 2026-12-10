@@ -4,7 +4,6 @@ using UnityEngine;
 //Goes back to where it started when the player respawns after dying
 public class KeyPickup : MonoBehaviour
 {
-    //Makes the key trail slightly behind the player
     [SerializeField] private Vector2 followOffset = new Vector2(-0.8f, 0.8f);
     [SerializeField] private float followSmoothTime = 0.15f;
 
@@ -56,7 +55,6 @@ public class KeyPickup : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    //Resets the Key whenever the player respawns
     public void ResetKey()
     {
         if (IsCollected)

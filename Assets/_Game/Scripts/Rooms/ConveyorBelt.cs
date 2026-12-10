@@ -3,8 +3,6 @@ using UnityEngine;
 
 //One straight run of the conveyor belt. Anything whose center is on the belt gets carried along at speed tiles per second.
 //Sits on the Floor layer, so while it is active the player is safe over the pit underneath it.
-//Pattern, length, width and direction shape and tint the belt in the editor, so a prefab can be dropped in and resized from the Inspector.
-//The BeltPatternController turns belts on and off by their pattern (Bridge belts are always on).
 [RequireComponent(typeof(BoxCollider2D))]
 public class ConveyorBelt : MonoBehaviour
 {
@@ -68,7 +66,6 @@ public class ConveyorBelt : MonoBehaviour
         ApplyShape();
     }
 
-    //Sizes the trigger and the surface strip to length x width and tints the strip with the pattern color
     void ApplyShape()
     {
         bool horizontal = direction == BeltDirection.Left || direction == BeltDirection.Right;

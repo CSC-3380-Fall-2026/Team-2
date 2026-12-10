@@ -7,9 +7,7 @@ using UnityEngine.UI;
 using System.IO;
 using System.Collections;
 
-//Start Menu Logic.
 public class StartMenu : MonoBehaviour {
-    //Vars & Constructors
     private const string map1ScenePath = "Assets/Scenes/Actual Rooms/Game.unity";
     private const string map2ScenePath = "Assets/Scenes/Actual Rooms/Map 2/Map2 Hub.unity";
     private const int slotCount = 3;
@@ -46,7 +44,6 @@ public class StartMenu : MonoBehaviour {
         showTitle();
     }
 
-    //Methods for the default main menu.
     public void showTitle() => showPanel(titlePanel);
     public void openSettings() => showPanel (sharedSettingsPanel);
     public void quit() => Application.Quit(); //only works in .exe
@@ -122,8 +119,7 @@ public class StartMenu : MonoBehaviour {
     public void askOverwrite() => showPanel(overwritePanel);
     public void cancelOverwrite() => showSlotAction();
 
-    //Allows for selected slot to be overwritten, only overwrites if 
-    //you choose a difficulty, if you go back it keeps the file. 
+    //Only overwrites the slot once a difficulty is chosen. Going back keeps the file.
     public void confirmOverwrite() {
         overwrite = true;
         showPanel(difficultyPanel);
@@ -170,7 +166,6 @@ public class StartMenu : MonoBehaviour {
         showPanel(slotActionsPanel);
     }
 
-    //Shows the requested menu panel.
     private void showPanel(GameObject panel) {
         bool showMap = panel != titlePanel && panel != sharedSettingsPanel;
         titlePanel.SetActive(panel == titlePanel);
@@ -197,8 +192,7 @@ public class StartMenu : MonoBehaviour {
         }
     }
 
-    //Finds the selected map's starting scene and checks if it
-    //can be loaded.
+    //Finds the selected map's starting scene and checks it can be loaded.
     private bool tryGetMapScene(out int sceneIndex) {
         sceneIndex = SceneUtility.GetBuildIndexByScenePath(selectedMap == 2 ? map2ScenePath : map1ScenePath);
 
@@ -210,8 +204,7 @@ public class StartMenu : MonoBehaviour {
         return false;
     }
 
-    //Gives the selected slot to the save handler and loads the
-    //the starting scene of the selected map.
+    //Hands the selected slot to the save handler and loads the map's starting scene.
     private void launchMap(int sceneIndex, string fileName, SaveData data, bool restoreCheckpoint) {
 
     

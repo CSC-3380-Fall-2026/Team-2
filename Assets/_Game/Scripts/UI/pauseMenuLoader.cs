@@ -5,11 +5,9 @@ using UnityEngine.EventSystems;
 
 //Handles loading the pauseMenu prefab into scenes.
 public class pauseMenuLoader {
-    //Pause Menu object reference.
     private static GameObject pauseMenu;
 
-    //Finds the pauseMenu prefab, sets it up for use in 
-    //scene changes, and checks the current starting scene.
+    //Finds the pauseMenu prefab and checks the starting scene.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] 
     private static void Initialize() {
         SceneManager.sceneLoaded -= onSceneLoaded;
@@ -23,8 +21,7 @@ public class pauseMenuLoader {
         ensurePauseMenu(SceneManager.GetActiveScene());
     }
 
-    //Checks new scene loads, additive loads are ignored 
-    //and wont replace the current loaded scene.
+    //Additive loads are ignored.
     private static void onSceneLoaded(Scene scene, LoadSceneMode mode) {
         if (mode == LoadSceneMode.Additive) {
             return;
@@ -33,8 +30,7 @@ public class pauseMenuLoader {
         ensurePauseMenu(scene);
     }
 
-    //Creates the pause menu when inside supported 
-    //gameplay scenes marked in the referenced array.
+    //Creates the pause menu in the gameplay scenes listed in the array.
     private static void ensurePauseMenu(Scene scene) {
         pauseMenu scenes = pauseMenu.GetComponent<pauseMenu>();
         if (!scenes.isntGameplayScene(scene)) {

@@ -1,6 +1,5 @@
 using UnityEngine;
 
-//This script is used to load the audioHandler prefab.
 public static class audioHandlerLoader {
     
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

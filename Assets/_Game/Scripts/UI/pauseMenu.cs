@@ -3,10 +3,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using TMPro;
 
-//Pause Menu System
 public class pauseMenu : MonoBehaviour {
     
-    //Variables related to functions associated with the pause menu system.
     [Header("Pause Vars")]
     internal static pauseMenu instance { get; private set; }
     public static bool isPaused => instance != null && (instance.paused || instance.returningToMenu);
@@ -134,7 +132,6 @@ public class pauseMenu : MonoBehaviour {
         Cursor.visible = true;
     }
 
-    //Main method for resuming the game, hides the pause menu and unfreezes gameplay.
     public void Resume() {
         if (instance != this || !paused || returningToMenu || vicOpen) {
             return;
@@ -145,7 +142,6 @@ public class pauseMenu : MonoBehaviour {
 
     }
 
-    //Main method for opening the settings panel while the game is paused.
     public void openSettings() {
         if (instance != this || !paused || returningToMenu) {
             return;
@@ -155,7 +151,6 @@ public class pauseMenu : MonoBehaviour {
         settingsPanel.SetActive(true);
     }
 
-    //Main method for closing the settings panel and returning to the pause menu.
     public void closeSettings() {
         if (instance != this || !paused || returningToMenu) {
             return;
@@ -194,7 +189,6 @@ public class pauseMenu : MonoBehaviour {
         return true;
     }
 
-    //Functions calls the resume function upon above being true.
     public void saveCheckpointResume() {
         if (checkpointOpen && skillTree == null && saveOpenCheckpoint()) {
                 audioHandler.Instance?.playCheckpointClose();
@@ -218,7 +212,6 @@ public class pauseMenu : MonoBehaviour {
     checkpointPanel.SetActive(false);
     }
 
-    //Returns to checkpoint panel when called.
     internal void skillTreeReturn(SkillTreeOverlay overlay) {
         if (!checkpointOpen || skillTree == null || skillTree != overlay) {
             return;
@@ -230,8 +223,7 @@ public class pauseMenu : MonoBehaviour {
     }
     
 
-    //Method handles returning to the main menu scene "start menu" from whatever gameplay scene
-    //the player is currently in, and cleans up gameplay objects to prevent duplicates.
+    //Returns to the start menu and cleans up gameplay objects so they aren't duplicated.
     public void returnToMenu() {
         if (instance != this || !paused || returningToMenu || vicOpen) {
             return;
@@ -246,8 +238,7 @@ public class pauseMenu : MonoBehaviour {
         loadMainMenu();
     }
 
-    //Freezes gameplay and opens the win screen
-    //when the player collects the pi.
+    //Freezes gameplay and opens the win screen when the player collects the pi.
     internal bool tryWin() {
         saveDataHandler save = saveDataHandler.instance;
         if (instance != this || paused || returningToMenu || vicPanel == null || save == null || save.isLoading) {
@@ -287,8 +278,7 @@ public class pauseMenu : MonoBehaviour {
         loadMainMenu();
     }
 
-    //Clears all gameplay objects in scope and then returns
-    //to the main menu.
+    //Clears all gameplay objects, then returns to the main menu.
     private void loadMainMenu() {
         returningToMenu = true;
         hidePanels();
@@ -302,8 +292,7 @@ public class pauseMenu : MonoBehaviour {
     }
 
 
-    //Method reacts to the currently loaded scene, determines what scene is loaded and whether
-    //to resume gameplay or destroy the pause menu instance.
+    //Resumes gameplay or destroys the pause menu, depending on the loaded scene.
     private void onSceneLoaded(Scene scene, LoadSceneMode mode) {
         if (mode == LoadSceneMode.Additive) {
             return;
@@ -357,8 +346,7 @@ public class pauseMenu : MonoBehaviour {
         activeCheckpoint = null;
     }
 
-    //Function determines whether the loaded scene isn't 
-    //a gameplay scene related to the serialized string array.
+    //True if the loaded scene is not in the gameplay scene list.
     public bool isntGameplayScene(Scene scene) {
         if(!scene.IsValid()) {
             return false;
@@ -389,7 +377,6 @@ public class pauseMenu : MonoBehaviour {
         }
     }
 
-    //Method called to clean up the pause menu object when it is destroyed.
     private void OnDestroy() {
         if (instance != this) {
             return;

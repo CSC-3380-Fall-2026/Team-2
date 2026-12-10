@@ -16,36 +16,23 @@ public class EnemyHealth : MonoBehaviour
     
     [Header("Enemy Sound Effects")]
     public AudioClip hitSound;
-    public AudioClip deathSound; // add sound
+    public AudioClip deathSound;
     
 
     void Awake()
     {
         health = maxHealth;
-
-        bool isBoss = enemyType == EnemyType.Boss || enemyType == EnemyType.PhaseBoss;
-        if (isBoss && !TryGetComponent(out BossHealthBar _))
-        {
-            gameObject.AddComponent<BossHealthBar>();
-        }
-        else if (!isBoss && !TryGetComponent(out EnemyHealthBar _))
-        {
-            gameObject.AddComponent<EnemyHealthBar>();
-        }
     }
 
-    //Applies damage. tracks enemy death so death can be turned on or off. (Reworked with adding sounds)
     public void TakeDamage(int damage)
     {
         if (damage <= 0 || health <= 0) return;
 
         health = Mathf.Max(0, health - damage);
         HasBeenHit = true;
-        Debug.Log(name + " took " + damage + " damage (" + health + "/" + maxHealth + " HP left)");
 
         if (health > 0)
         {
-            // Plays sound when enemy takes damage
             if (audioHandler.Instance != null && hitSound != null)
             {
                 audioHandler.Instance.playSfx(hitSound);
@@ -56,7 +43,6 @@ public class EnemyHealth : MonoBehaviour
 
         GrantKillXp();
 
-        // Plays sound when enemy dies
         if (audioHandler.Instance != null && deathSound != null)
         {
             audioHandler.Instance.playSfx(deathSound);

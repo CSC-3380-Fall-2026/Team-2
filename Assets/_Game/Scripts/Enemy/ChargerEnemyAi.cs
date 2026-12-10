@@ -109,7 +109,7 @@ public class ChargerEnemyAI : MonoBehaviour
 
                     timer = chargeDuration;
                     hasHitPlayer = false;
-                    currentState = State.Charging; // last change on test run
+                    currentState = State.Charging;
                 }
 
                 break;
@@ -141,7 +141,6 @@ public class ChargerEnemyAI : MonoBehaviour
 
                 break;
                 
-                //note to self: finish seri if needed
         }
     }
     void OnCollisionEnter2D(Collision2D collision)

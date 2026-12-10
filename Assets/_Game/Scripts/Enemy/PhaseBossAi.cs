@@ -37,7 +37,6 @@ public class PhaseBossAI : MonoBehaviour
 
     private bool bossMusicPlaying = false;
 
-    //True once the player has come within detection range. The boss health bar shows while this is on.
     public bool InFight { get; private set; }
 
     private Rigidbody2D rb;
@@ -173,7 +172,6 @@ public class PhaseBossAI : MonoBehaviour
         currentPhase = newPhase;
         chargeTimer = 0f;
 
-        Debug.Log("Boss entered phase " + currentPhase);
 
         if (sprite != null)
         {

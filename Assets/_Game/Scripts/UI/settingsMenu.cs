@@ -3,7 +3,6 @@ using UnityEngine.UI;
 using TMPro;
 using System;
 
-//
 [DisallowMultipleComponent]
 public class settingsMenu : MonoBehaviour {
     
@@ -30,22 +29,18 @@ public class settingsMenu : MonoBehaviour {
         showSettings();
     }
 
-    //Lowers music volume by one step (10%).
     public void musicDown() {
         changeVolume(audioHandler.Channel.Music, -1, musicRow);
     }
 
-    //Raises music volume by one step (10%).
     public void musicUp() {
         changeVolume(audioHandler.Channel.Music, 1, musicRow);
     }
 
-    //Lowers sfx volume by one step (10%).
     public void sfxDown() {
         changeVolume(audioHandler.Channel.SFX, -1, sfxRow);
     }
 
-    //Raises sfx volume by one step (10%).
     public void sfxUp() {
         changeVolume(audioHandler.Channel.SFX, 1, sfxRow);
 
@@ -66,8 +61,7 @@ public class settingsMenu : MonoBehaviour {
         refreshRow(sfxRow, audioHandler.Channel.SFX);
     }
 
-    //Passes the volume change to the audio handler, which saves it
-    //and then redraws the relevant row.
+    //Passes the change to the audio handler (which saves it) and redraws the row.
     private void changeVolume(audioHandler.Channel channel, int change, VolumeRow row) {
         audioHandler audio = audioHandler.Instance;
 
@@ -80,8 +74,7 @@ public class settingsMenu : MonoBehaviour {
         refreshRow(row, channel);
     }
 
-    //Converts saved steps into a percentage, and fills the blocks in
-    //from left to right based on said percentages.
+    //Fills the blocks left to right based on the saved volume.
     private void refreshRow(VolumeRow row, audioHandler.Channel channel) {
         int step = audioHandler.getStep(channel);
         int percent = step * 100 / audioHandler.maxStep;

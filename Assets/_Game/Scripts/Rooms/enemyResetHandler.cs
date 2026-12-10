@@ -2,9 +2,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-//File handles reseting enemy positions on both checkpoint and scene loads.
+//Resets enemy positions on checkpoint and scene loads.
 public class enemyResetHandler : MonoBehaviour {
-    //Vars
     [SerializeField] private RoomData roomData;
     [SerializeField] private EnemyHealth[] enemies;
 
@@ -28,7 +27,6 @@ public class enemyResetHandler : MonoBehaviour {
         }
     }
 
-    //Records room id and enemy name death to save data.
     internal void RecordDeath(EnemyHealth enemy) {
         if (saveDataHandler.instance != null) {
             saveDataHandler.instance.recordRoomEnemyDeath(roomData.roomID, enemy.name);
@@ -55,8 +53,7 @@ public class enemyResetHandler : MonoBehaviour {
         }
     }
 
-    //Applies room defaults for enemies without records, conversly applies one
-    //when an dead/alive state exists. living enemies return to start pos.
+    //Enemies without a saved record use room defaults. Living enemies go back to their start position.
     private void Apply(SaveData data, bool checkpointReload) {
         if (enemies == null) {
             return;

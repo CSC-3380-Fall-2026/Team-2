@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 //Key the player has to carry back to a KeyDropOff (the Map 2 Hub) before it counts.
-//Touching it picks it up: it trails the player, survives room changes and fires PickedUp so the room can let the player out.
-//Reaching a KeyDropOff collects it for good and saves. Dying while carrying it drops it and reloads the checkpoint scene, so the puzzle has to be done again.
+//Picking it up makes it trail the player across rooms.
+//Dying while carrying it drops it and reloads the checkpoint scene.
 public class KeyItem : MonoBehaviour, iSaveData
 {
     [SerializeField] private string keyId;

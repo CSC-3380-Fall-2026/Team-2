@@ -1,8 +1,7 @@
 using UnityEngine;
 
-//Floor button that turns on a belt pattern. The button is tinted the same color as the belts it turns on.
-//Stays pressed in while its pattern is the active one, and pops back up when another pattern is chosen.
-//Finds the scene's BeltPatternController by itself when none is assigned, so the prefab works as soon as it is dropped in.
+//Floor button that turns on a belt pattern and stays pressed while that pattern is active.
+//Finds the scene's BeltPatternController if none is assigned.
 [RequireComponent(typeof(Collider2D))]
 public class BeltSwitchButton : MonoBehaviour
 {

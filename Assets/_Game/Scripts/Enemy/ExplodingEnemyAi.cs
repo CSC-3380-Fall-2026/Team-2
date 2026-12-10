@@ -12,7 +12,7 @@ public class ExplodingEnemyAI : MonoBehaviour
     public float triggerRange = 2f;
     public float explosionRadius = 3f;
     public float warningTime = 1.2f;
-    public GameObject explosionPrefab; // for effects
+    public GameObject explosionPrefab;
     [Header("Sound Effects")]
     public AudioClip explosionSound;
 
@@ -108,14 +108,13 @@ public class ExplodingEnemyAI : MonoBehaviour
             }
         }
 
-        Debug.Log("Enemy exploded!");
         if (explosionSound != null)
         {
             audioHandler.Instance?.playSfx(explosionSound);
         }
         if (explosionPrefab != null)
         {
-            Instantiate(explosionPrefab, transform.position, explosionPrefab.transform.rotation); // for particle and presave rotation
+            Instantiate(explosionPrefab, transform.position, explosionPrefab.transform.rotation);
         }
         Destroy(gameObject);
     }
