@@ -19,7 +19,7 @@ MonoBehaviour:
   leftRoom: {fileID: 11400000, guid: 1748e9d558ad8f54293affac7f28b2b7, type: 2}
   rightRoom: {fileID: 11400000, guid: c6a43d3edfedb4f4dbea8e241addc4d7, type: 2}
   upRoom: {fileID: 11400000, guid: b37c0eb2ee298ca4a9f37e4f49100d17, type: 2}
-  downRoom: {fileID: 11400000, guid: 6581b4add4902ed408cc883d714d9343, type: 2}
+  downRoom: {fileID: 11400000, guid: d771a9b4bdeedde4f860e486f34d1de0, type: 2}
   isPuzzleSolved: 0
   isEnemyAliveList: 
   isEnemyAbleRespawnList: 

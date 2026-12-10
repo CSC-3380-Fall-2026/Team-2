@@ -18,7 +18,7 @@ MonoBehaviour:
   roomBounds: {x: 38, y: 20}
   leftRoom: {fileID: 11400000, guid: 2781b114a37b2c24d8d2923a9e1ff758, type: 2}
   rightRoom: {fileID: 11400000, guid: 64785e21d69e6f14196b2409f18a788f, type: 2}
-  upRoom: {fileID: 11400000, guid: 6581b4add4902ed408cc883d714d9343, type: 2}
+  upRoom: {fileID: 11400000, guid: d771a9b4bdeedde4f860e486f34d1de0, type: 2}
   downRoom: {fileID: 0}
   isPuzzleSolved: 0
   isEnemyAliveList: 

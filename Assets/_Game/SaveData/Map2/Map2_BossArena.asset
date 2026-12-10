@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb77a415363d77548bb833a97bd3f33b, type: 3}
+  m_Name: Map2_BossArena
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  roomID: Map2_BossArena
+  currentScene: Map2 Boss Room
+  roomCenter: {x: 38, y: 50}
+  roomBounds: {x: 114, y: 40}
+  leftRoom: {fileID: 0}
+  rightRoom: {fileID: 0}
+  upRoom: {fileID: 0}
+  downRoom: {fileID: 11400000, guid: d771a9b4bdeedde4f860e486f34d1de0, type: 2}
+  isPuzzleSolved: 0
+  isEnemyAliveList: 
+  isEnemyAbleRespawnList: 
+  enemyLocationList:
+  - {x: 38, y: 54}
+  enemyNameList:
+  - PhaseBossEnemy
