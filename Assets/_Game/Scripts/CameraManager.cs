@@ -29,23 +29,17 @@ public class CameraManager : MonoBehaviour
 
     private void OnEnable()
     {
-        // Subscribe to the sceneLoaded event when the script becomes active
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void OnDisable()
     {
-        // Always unsubscribe to prevent memory leaks and duplicate execution
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    // This method runs automatically every time a new scene is finished loading
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         Debug.Log($"Scene loaded: {scene.name}");
-        
-        // Put the code you want to run every time here:
-        //ResetLevelVariables();
         StartCoroutine(FindPlayer());
     }
 
@@ -95,12 +89,6 @@ public class CameraManager : MonoBehaviour
         sceneCamera.Follow = player.transform;
         sceneCamera.PreviousStateIsValid = false;
     }
-
-    private void ResetLevelVariables()
-    {
-        // Your logic here
-    }
-
 
     public void EnterRoom(Vector2 roomDirection)
     {
