@@ -115,16 +115,6 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
-                },
-                {
-                    "name": "UnBindCamera",
-                    "type": "Button",
-                    "id": "5ae94ba5-a0d8-4c9f-a688-548d002f9421",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
                 }
             ],
             "bindings": [
@@ -521,17 +511,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Spin",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "de2dc1fc-306b-42c6-9cba-72f877111751",
-                    "path": "<Keyboard>/#(=)",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "UnBindCamera",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

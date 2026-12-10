@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Floor
   layers:
   - Default
   - TransparentFX
@@ -11,8 +12,10 @@ TagManager:
   - Phase
   - Water
   - UI
-  - 
-  - 
+  - Walls
+  - EnemyProjectile
+  - Floor
+  - Hazard
   - 
   - 
   - 
@@ -38,6 +41,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Hazard Floor
+    uniqueID: 805447919
+    locked: 0
   - name: floor
     uniqueID: 2834393105
     locked: 0

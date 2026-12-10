@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fa2e0e66a5e42ea8c778ab2dbc2dcd4, type: 3}
+  m_Name: CombatSettings
+  m_EditorClassIdentifier: Assembly-CSharp::CombatSettings
+  normalHealth: 50
+  explodingHealth: 50
+  rangedHealth: 50
+  chargerHealth: 100
+  summonerHealth: 150
+  tankHealth: 200
+  bossHealth: 750
+  phaseBossHealth: 750
+  normalXp: 50
+  explodingXp: 50
+  rangedXp: 75
+  chargerXp: 75
+  summonerXp: 100
+  tankXp: 150
+  bossXp: 500
+  phaseBossXp: 500
+  xpPerSkillPoint: 100
+  minionXpMultiplier: 1
+  speedThreshold: 20
+  baseDamage: 50
+  maxDamage: 250
+  maxDamageSpeed: 60
+  enemyHitCooldown: 0.3
+  ramGraceTime: 0.5
+  deflectedProjectileDamage: 25
+  bossFirstSummonPercent: 0.66
+  bossSecondSummonPercent: 0.33
+  healthBarWidth: 1.2
+  healthBarHeight: 0.15
+  healthBarOffset: 0.2
+  healthBarFill: {r: 0.85, g: 0.15, b: 0.15, a: 1}
+  healthBarBackground: {r: 0.15, g: 0.15, b: 0.18, a: 0.9}
+  bossBarSize: {x: 800, y: 24}
+  bossBarTopMargin: 40

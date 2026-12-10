@@ -3,58 +3,73 @@ using System.Collections;
 using System.Collections.Generic;
 using System;
 using System.IO;
-//Current File Path is iirc: 
+//Save files live in:
 //"C:\Users\(USERNAMEHERE)\AppData\LocalLow\ZABCU Games\AtomPhaser-unity"
 
 //Handles the loading and saving of data to a file.
 public class saveFileHandler {
-    private string saveFilePath = ""; //decide later
-    private string saveFileName = ""; //decide later
+    
+    private readonly string fullPath;
 
-    //Creates a new instance of the saveFileHandler class, which is used to load and save data to a file.
     public saveFileHandler(string saveFilePath, string saveFileName) {
-        this.saveFilePath = saveFilePath;
-        this.saveFileName = saveFileName;
+        fullPath = Path.Combine(saveFilePath, saveFileName);
     }
 
-    //Loads the save file from the given path and returns the data as a SaveData object. If the file doesn't exist, it will return null.
     public SaveData Load() {
-        string fullPath = Path.Combine(saveFilePath, saveFileName);
-        SaveData loadedData = null;
-        if (File.Exists(fullPath)) {
-            try {
-                string loadData = "";
-                using (FileStream dataStream = new FileStream(fullPath, FileMode.Open)) {
-                    using (StreamReader reader = new StreamReader(dataStream)) {
-                        loadData = reader.ReadToEnd();  
-                    }
-                }
-                loadedData = JsonUtility.FromJson<SaveData>(loadData);
-            } 
-            catch (Exception e) {
-                Debug.LogError($"Failed to load data: saveFileHandler ln30 {e}");
-            }
+        if (!File.Exists(fullPath)) {
+            return null;
         }
-        else {
-            Debug.LogWarning("Save file not found: saveFileHandler ln34 ");
+        try {
+            return JsonUtility.FromJson<SaveData>(File.ReadAllText(fullPath));
         }
-        return loadedData;
+        catch (Exception e) {
+            Debug.LogError($"Can't read save file '{fullPath}':{e.Message}");
+            return null;
+        }
     }
 
-    //Saves the given SaveData object to the save file at the specified path.
     public void Save(SaveData data) {
-        string fullPath = Path.Combine(saveFilePath, saveFileName);
+        trySave(data, true);
+    }
+
+    //Writes to a temp file first, then moves it over the save file.
+    public bool trySave(SaveData data, bool overwrite) {
+        string tempPath = fullPath + "." + Guid.NewGuid().ToString() + ".tmp";
         try {
             Directory.CreateDirectory(Path.GetDirectoryName(fullPath));
-            string writeData = JsonUtility.ToJson(data, true);
-            using (FileStream dataStream = new FileStream(fullPath, FileMode.Create)) {
-                using (StreamWriter writer = new StreamWriter(dataStream)) {
-                    writer.Write(writeData);
-                }
+            File.WriteAllText(tempPath, JsonUtility.ToJson(data, true));
+
+            if (overwrite && File.Exists(fullPath)) {
+                File.Replace(tempPath, fullPath, null);
+            } 
+            else {
+                File.Move(tempPath, fullPath);
             }
-        } 
-        catch (Exception e) {
-            Debug.LogError($"$Failed to save data: saveFileHandler ln57 {e}");
+            return true;
         }
+        catch (Exception e) {
+            Debug.LogError($"Can't Write to File'{fullPath}':{e.Message}");
+            return false;
+        }
+        
+        finally {
+            try {
+                File.Delete(tempPath);
+            }
+            catch (Exception e) {
+                Debug.LogWarning($"Temp file '{tempPath}' unable to be removed: {e.Message}");
+            }
+        }
+    }
+
+    public bool tryDelete() {
+        try {
+            File.Delete(fullPath);
+            return true;
+        }
+        catch (Exception e) {
+            Debug.LogError($"Couldn't delete requested save file '{fullPath}': {e.Message}");
+            return false;
+        }  
     }
 }

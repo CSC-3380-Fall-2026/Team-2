@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 36, y: 20, z: 1}
+  m_LocalScale: {x: 38, y: 20, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -92,3 +92,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraManager
   playerScript: {fileID: 0}
+  sceneData:
+    roomID: 
+    isPuzzleSolved: 0
+    isEnemyAliveList: 
+    isEnemyAbleRespawnList: 
+    enemyLocationList: []
+    enemyNameList: []
+  roomData: {fileID: 0}
+  cameraBounds: {fileID: 7625893720212126129}
+  cameraCenter: {x: 0, y: 0}
+  isCameraBound: 1
+  confiner: {fileID: 0}
