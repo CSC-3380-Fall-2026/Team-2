@@ -141,5 +141,6 @@ For the Maze4 scene in Map #1, you are racing through a maze with falling floors
 For Map #2, inside the left room (Room #1) you have to make it to the key before the sliding doors close. Inside the the upper room, you have to light the torches in the correct order before the player burns. Finally in the right room, you have to push a cheese block onto the conveyor in the middle of the room and activate the correct buttons to move the cheese block to the end button without destroying it (cheese respawns on destruction). Do all of these and the boss room will open.
 
 # Credits
-
+- Sprites outside of the one's created by the design lead were taken from [CraftPix.Net](https://craftpix.net/)
+- Sound Effects and Music were taken from [Pixabay](https://pixabay.com/sound-effects/) & [OpenGameArt](https://opengameart.org/)
 
