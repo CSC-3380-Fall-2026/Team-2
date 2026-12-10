@@ -96,19 +96,19 @@ git lfs install
 
 ### 1. Clone the Project
 
-Open **Git Bash** on Windows or **Terminal** on macOS. Replace the placeholder with the clone URL under the code option above.
+Open **Git Bash** on Windows or **Terminal** on macOS. Clone the project using the below commands.
 
 ```bash
 mkdir -p "$HOME/Projects"
 cd "$HOME/Projects"
-git clone "https://github.com/CSC-3380-Fall-2026/Team-2.git" rattom-phaser && cd rattom-phaser && git lfs pull
+git clone https://github.com/CSC-3380-Fall-2026/Team-2.git rattom-phaser && cd rattom-phaser && git lfs pull
 ```
 
 After cloning, the project is in `~/Projects/rattom-phaser`. Select the folder containing `Assets`, `Packages`, and `ProjectSettings` when opening it in Unity.
 
 ### 2. Open the Source Project in Unity
 
-In **Unity Hub → Projects → Add project from disk**, select the `rattom-phaser` folder and open it with Unity Editor `6000.6.2f1`**. Wait for Unity to finish importing assets and compiling scripts. 
+In **Unity Hub → Projects → Add project from disk**, select the `rattom-phaser` folder and open it with Unity Editor `6000.6.2f1`. Wait for Unity to finish importing assets and compiling scripts. 
   see [Open a project in Unity Hub](https://docs.unity.com/en-us/hub/project-manage)
 
 You can also open the source project from the terminal. These commands use Unity Hub’s default Editor installation paths. 
@@ -147,4 +147,3 @@ For Map #2, inside the left room (Room #1) you have to make it to the key before
 # Credits
 - Sprites outside of the one's created by the design lead were taken from [CraftPix.Net](https://craftpix.net/)
 - Sound Effects and Music were taken from [Pixabay](https://pixabay.com/sound-effects/) & [OpenGameArt](https://opengameart.org/)
-
