@@ -44,7 +44,7 @@ Use **Unity Editor `6000.6.2f1`** to run Rattom Phaser™. Unity will compile th
 
 ### IDE
 
-Overall, we recommend using the VSCode IDE to develop on the project. We choose this because the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit#license) is free for academic use, the IDE is also recommended for a lot of different LSU courses. Below are the minimum extensions required to use VSCode with our project and make developments. Of course, you can also use other IDE's for the project like Rider, or Cursor.
+Overall, we recommend using the VS Code IDE to develop on the project. We choose this because the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit#license) is free for academic use, the IDE is also recommended for a lot of different LSU courses. Below are the minimum extensions required to use VS Code with our project and make developments. Of course, you can also use other IDE's for the project like Rider, or Cursor.
 | Extension | Minimum Version | Marketplace ID |
 |:---:|:---:|:---:|
 | [.NET Install Tool](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.vscode-dotnet-runtime) | `3.2.0` | `ms-dotnettools.vscode-dotnet-runtime` |
@@ -56,8 +56,8 @@ Overall, we recommend using the VSCode IDE to develop on the project. We choose 
 
 #### 1. Install Git and Git LFS
 
-- **Windows:** Run the Git for Windows installer and leave **Git LFS** selected. Open **Git Bash** from the Start menu. [Download Git for Windows](https://git-scm.com/install/windows)
-- **macOS:** Open **Terminal**. If Homebrew is installed, run `brew install git git-lfs`. You can also run `xcode-select --install` to install Git through Apple’s Command Line Tools, then install Git LFS separately. [Git for macOS](https://git-scm.com/install/mac) · [Git LFS downloads](https://git-lfs.com/)
+- **Windows:** Run the Git for Windows installer and leave **Git LFS** selected. Open **Git Bash** from the Start menu. see [Downloading Git for Windows](https://git-scm.com/install/windows)
+- **macOS:** Open **Terminal**. If Homebrew is installed, run `brew install git git-lfs`. You can also run `xcode-select --install` to install Git through Apple’s Command Line Tools, then install Git LFS separately. see [Git LFS downloads](https://git-lfs.com/) or [Git for macOS](https://git-scm.com/install/mac)
 
 Verify the installation and enable Git LFS:
 
@@ -75,7 +75,7 @@ git lfs install
 
 #### 3. Install VS Code and Its Extensions
 
-1. Install **VS Code Stable**. On Windows, select **Add to PATH** in the installer if offered. On macOS, move VS Code into **Applications**, open it, press **Cmd+Shift+P**, and search for **Install `code` command in PATH**. Reopen your terminal afterward. [VS Code downloads](https://code.visualstudio.com/Download) · [VS Code command-line setup](https://code.visualstudio.com/docs/configure/command-line)
+1. Install **VS Code Stable**. On Windows, select **Add to PATH** in the installer if offered. On macOS, move VS Code into **Applications**, open it, press **Cmd+Shift+P**, and search for **Install `code` command in PATH**. Reopen your terminal afterward. see [VS Code downloads](https://code.visualstudio.com/Download) · [VS Code command-line setup](https://code.visualstudio.com/docs/configure/command-line)
 2. Install the listed extension versions from Git Bash or Terminal:
 
    ```bash
@@ -86,7 +86,7 @@ git lfs install
    code --list-extensions --show-versions
    ```
 
-3. After opening the project in Unity, open **Package Manager** and confirm **Visual Studio Editor** is installed. In Unity’s **Preferences → External Tools**, set **External Script Editor** to **Visual Studio Code**. Double-click any C# script in Unity to verify it opens in VS Code. [Unity setup for VS Code](https://code.visualstudio.com/docs/other/unity)
+3. After opening the project in Unity, open **Package Manager** and confirm **Visual Studio Editor** is installed. In Unity’s **Preferences → External Tools**, set **External Script Editor** to **Visual Studio Code**. Double-click any C# script in Unity to verify it opens in VS Code. see [Unity setup for VS Code](https://code.visualstudio.com/docs/other/unity)
 
 ## Commands for Running the Project from Code
 
@@ -106,9 +106,9 @@ After cloning, the project is in `~/Projects/rattom-phaser`. Select the folder c
 
 ### 2. Open the Source Project in Unity
 
-In **Unity Hub → Projects → Add project from disk**, select the `rattom-phaser` folder and open it with **`6000.6.2f1`**. Wait for Unity to finish importing assets and compiling scripts. [Open a project in Unity Hub](https://docs.unity.com/en-us/hub/project-manage)
+In **Unity Hub → Projects → Add project from disk**, select the `rattom-phaser` folder and open it with Unity Editor `6000.6.2f1`**. Wait for Unity to finish importing assets and compiling scripts. see [Open a project in Unity Hub](https://docs.unity.com/en-us/hub/project-manage)
 
-You can also open the source project from the terminal. These commands use Unity Hub’s default Editor installation paths. [Unity Editor command-line guide](https://docs.unity.com/en-us/engine/6000.6/manual/unity-editor/command-line-arguments/run-unity)
+You can also open the source project from the terminal. These commands use Unity Hub’s default Editor installation paths. see [Unity Editor command-line guide](https://docs.unity.com/en-us/engine/6000.6/manual/unity-editor/command-line-arguments/run-unity)
 
 **Windows — Git Bash**
 
@@ -130,6 +130,16 @@ cd "$HOME/Projects/rattom-phaser"
 
 1. In Unity’s **Project** window, go to **Assets → Scenes → Actual Rooms**.
 2. Double-click **Start Menu** to open the starting scene.
-3. Click **Play** at the top of the Unity Editor.
+3. Click **Play** at the top of the Unity Editor, maximize the gameplay window by clicking the vertical triple dots in the corner and clicking **Maximize**.
 4. Click inside the **Game** tab, select a map and save slot, then start a new game.
 5. Click **Play** again to stop.
+
+## Puzzle Objectives Ingame
+
+For the Maze4 scene in Map #1, you are racing through a maze with falling floors to get to the key in the middle of the maze, and then going the opposite way to return back to the entrance to proceed to the boss room.
+
+For Map #2, inside the left room (Room #1) you have to make it to the key before the sliding doors close. Inside the the upper room, you have to light the torches in the correct order before the player burns. Finally in the right room, you have to push a cheese block onto the conveyor in the middle of the room and activate the correct buttons to move the cheese block to the end button without destroying it (cheese respawns on destruction). Do all of these and the boss room will open.
+
+# Credits
+
+
