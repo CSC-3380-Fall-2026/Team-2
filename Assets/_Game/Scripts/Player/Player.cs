@@ -52,6 +52,10 @@ public class Player : MonoBehaviour
     [SerializeField] public float baseMaxSpeed = 20f;
 
     public float skillMaxSpeedBonus = 0f;
+    private float appliedAccelerationBonus;
+    private float appliedDecelerationBonus;
+    private float appliedShieldBonus;
+    private float baseShieldCount = -1f; //shields before skills, captured once
     private float bounceMaxSpeedBonus = 0f;
 
     public float maxSpeed => baseMaxSpeed + skillMaxSpeedBonus + bounceMaxSpeedBonus;
@@ -86,6 +90,8 @@ public class Player : MonoBehaviour
 
     [Header("Skill Points")]
     [SerializeField] public double skillPoints;
+    [Tooltip("XP toward the next skill point. Every CombatSettings.xpPerSkillPoint XP becomes 1 skill point.")]
+    [SerializeField] public double xp;
 
     [Header("Active xpMultiplier")]
     [SerializeField] public double xpMultiplier = 1.0;
@@ -496,4 +502,58 @@ public class Player : MonoBehaviour
 
         return skillPoints;
     }
+
+    //Adds kill XP (scaled by the difficulty's xpMultiplier) and turns every full bar into a skill point.
+    public void AddXp(double baseXp)
+    {
+        if (baseXp <= 0)
+        {
+            return;
+        }
+
+        int xpPerPoint = Mathf.Max(1, CombatSettings.Instance.xpPerSkillPoint);
+        double gained = baseXp * xpMultiplier;
+        xp += gained;
+
+        int pointsEarned = 0;
+        while (xp >= xpPerPoint)
+        {
+            xp -= xpPerPoint;
+            skillPoints += 1;
+            pointsEarned++;
+        }
+
+        Debug.Log("Gained " + gained + " XP (" + System.Math.Floor(xp) + "/" + xpPerPoint + ")" +
+            (pointsEarned > 0 ? ", earned " + pointsEarned + " skill point(s). Total: " + skillPoints : ""));
+
+        //Keep the run's data current so the next scene load doesn't roll XP back
+        if (saveDataHandler.instance != null)
+        {
+            saveDataHandler.instance.recordPlayerProgress();
+        }
+    }
+
+    //Applies the summed effects of all unlocked skills. Only the change since the last call is applied,
+    //so re-applying on every scene load or save load never stacks the same skill twice.
+    public void ApplySkillTotals(float accelerationBonus, float decelerationBonus, float maxSpeedBonus, float shieldBonus)
+    {
+        acceleration += accelerationBonus - appliedAccelerationBonus;
+        deceleration += decelerationBonus - appliedDecelerationBonus;
+        //Shields refill to full (base + skill shields) whenever skills are applied: every scene load,
+        //checkpoint respawn and skill unlock. Before, each scene load added the skill shields again on top.
+        if (baseShieldCount < 0f)
+        {
+            baseShieldCount = Mathf.Max(0f, numOfShield - appliedShieldBonus);
+        }
+        numOfShield = baseShieldCount + shieldBonus;
+        skillMaxSpeedBonus = maxSpeedBonus;
+
+        appliedAccelerationBonus = accelerationBonus;
+        appliedDecelerationBonus = decelerationBonus;
+        appliedShieldBonus = shieldBonus;
+    }
+
+    //Movement stats before any skills, used to size skill effects so they're the same in every scene
+    public float BaseAcceleration => acceleration - appliedAccelerationBonus;
+    public float BaseDeceleration => deceleration - appliedDecelerationBonus;
 }

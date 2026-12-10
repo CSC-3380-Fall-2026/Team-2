@@ -139,7 +139,8 @@ public class saveDataHandler : MonoBehaviour {
         if(Player.instance != null)
         {
             Player.instance.skillPoints = saveData.skillPoints;
-        
+            Player.instance.xp = saveData.xp;
+
             //each difficulty has seperate xp multiplier 
          switch (saveData.difficulty) {
             case 0:
@@ -164,6 +165,7 @@ public class saveDataHandler : MonoBehaviour {
         if (Player.instance != null)
         {
             saveData.skillPoints = Player.instance.skillPoints;
+            saveData.xp = Player.instance.xp;
         }
     }
 
@@ -412,7 +414,24 @@ public class saveDataHandler : MonoBehaviour {
         room.isEnemyAbleRespawnList[index] = false;
     }
 
-    //Uses current run's enemy state when player enters new room inside 
+    //Writes XP, skill points and unlocked skills into the current run's data as soon as they change (like
+    //enemy deaths above). Scene loads re-apply this data, so without this they rolled back to the last save.
+    //Dying still restores the last saved file, so progress since the last checkpoint is lost along with the kills.
+    internal void recordPlayerProgress() {
+        if (saveData == null || isLoading || Player.instance == null) {
+            return;
+        }
+
+        saveData.skillPoints = Player.instance.skillPoints;
+        saveData.xp = Player.instance.xp;
+
+        SkillTree skillTree = FindAnyObjectByType<SkillTree>();
+        if (skillTree != null) {
+            skillTree.saveData(ref saveData);
+        }
+    }
+
+    //Uses current run's enemy state when player enters new room inside
     //the same scene, checkpoints restore state thru restoreCheckpoint().
     internal void applyEnemyRoom(Scene scene, RoomData room) {
         if (!isLoading) {

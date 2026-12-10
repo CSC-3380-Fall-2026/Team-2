@@ -188,6 +188,8 @@ public class BossEnemyAI : MonoBehaviour
                 Quaternion.identity
             );
             spawnedMinions.Add(minion);
+            if (minion.TryGetComponent(out EnemyHealth minionHealth))
+                minionHealth.MarkAsMinion();
         }
 
         // Plays sound when the boss summons enemies

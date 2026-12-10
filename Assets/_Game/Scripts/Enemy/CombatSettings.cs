@@ -14,7 +14,6 @@ public enum EnemyType
 }
 
 //All combat numbers in one place. The asset lives at ScriptableObjects/Resources/CombatSettings.asset.
-[CreateAssetMenu(fileName = "CombatSettings", menuName = "Combat/Combat Settings")]
 public class CombatSettings : ScriptableObject
 {
     [Header("Enemy Health")]
@@ -26,6 +25,20 @@ public class CombatSettings : ScriptableObject
     [Min(1)] public int tankHealth = 200;
     [Min(1)] public int bossHealth = 750;
     [Min(1)] public int phaseBossHealth = 750;
+
+    [Header("XP Per Kill")]
+    [Min(0)] public int normalXp = 10;
+    [Min(0)] public int explodingXp = 10;
+    [Min(0)] public int rangedXp = 15;
+    [Min(0)] public int chargerXp = 20;
+    [Min(0)] public int summonerXp = 30;
+    [Min(0)] public int tankXp = 40;
+    [Min(0)] public int bossXp = 300;
+    [Min(0)] public int phaseBossXp = 300;
+    [Tooltip("XP needed for one skill point. Kill XP is multiplied by the save's difficulty (Easy x1.5, Medium x1, Hard x0.5).")]
+    [Min(1)] public int xpPerSkillPoint = 100;
+    [Tooltip("Fraction of normal XP given by enemies spawned by a Summoner or the Boss.")]
+    [Range(0f, 1f)] public float minionXpMultiplier = 0.25f;
 
     [Header("Player Damage")]
     [Tooltip("The player must be going at least this fast to damage an enemy.")]
@@ -96,6 +109,21 @@ public class CombatSettings : ScriptableObject
             case EnemyType.Boss: return bossHealth;
             case EnemyType.PhaseBoss: return phaseBossHealth;
             default: return normalHealth;
+        }
+    }
+
+    public int GetKillXp(EnemyType type)
+    {
+        switch (type)
+        {
+            case EnemyType.Exploding: return explodingXp;
+            case EnemyType.Ranged: return rangedXp;
+            case EnemyType.Charger: return chargerXp;
+            case EnemyType.Summoner: return summonerXp;
+            case EnemyType.Tank: return tankXp;
+            case EnemyType.Boss: return bossXp;
+            case EnemyType.PhaseBoss: return phaseBossXp;
+            default: return normalXp;
         }
     }
 

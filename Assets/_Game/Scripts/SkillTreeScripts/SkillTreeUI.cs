@@ -37,11 +37,26 @@ public class SkillTreeUI : MonoBehaviour
         }
     }
 
+    private float baseFontSize = -1f;
+
+    //Shows points plus progress to the next one, e.g. "Skill Points: 2  XP 40/100".
+    //Auto-sizes on one line so the longer text stays inside the existing box.
     public void UpdateSkillPointsUI()
     {
         if (player != null && skillPointsText != null)
         {
-            skillPointsText.text = "Skill Points: " + player.skillPoints;
+            if (baseFontSize < 0f)
+            {
+                baseFontSize = skillPointsText.fontSize;
+                skillPointsText.enableAutoSizing = true;
+                skillPointsText.fontSizeMax = baseFontSize;
+                skillPointsText.textWrappingMode = TextWrappingModes.NoWrap;
+            }
+
+            int xpPerPoint = Mathf.Max(1, CombatSettings.Instance.xpPerSkillPoint);
+            int xpShown = Mathf.FloorToInt((float)player.xp);
+            skillPointsText.text = "Skill Points: " + player.skillPoints +
+                "  <size=60%>XP " + xpShown + "/" + xpPerPoint + "</size>";
         }
     }
 

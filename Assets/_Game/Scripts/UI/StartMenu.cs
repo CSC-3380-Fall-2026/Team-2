@@ -151,6 +151,7 @@ public class StartMenu : MonoBehaviour {
         string fileName = getFileName(selectedSlot);
         SaveData data = saveDataHandler.createNewSave(selectedMap == 2 ? map2Defaults : map1Defaults, difficulty);
         data.skillPoints = 0.0;
+        data.xp = 0.0;
         if (!openFile(fileName).trySave(data, overwrite)) {
             status.text = "Could not write in this save slot.";
             return;

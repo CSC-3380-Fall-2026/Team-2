@@ -10,10 +10,6 @@ public class SkillTree : MonoBehaviour, iSaveData
     public List<Skill> skills = new List<Skill>();
     private static SkillTree instance;
 
-    private float baseAcceleration;
-    private float baseDeceleration;
-    private float baseShield;
-
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -23,18 +19,14 @@ public class SkillTree : MonoBehaviour, iSaveData
         }
         instance = this;
         DontDestroyOnLoad(gameObject);
-        player = FindAnyObjectByType<Player>();
+        //Player.instance is the player that carries over between scenes; a scene's own copy deletes itself
+        player = Player.instance != null ? Player.instance : FindAnyObjectByType<Player>();
         if (player == null)
         {
             Debug.LogError("Player Not Found!");
             return;
         }
 
-        //Apply Previously unlocked skills upon load
-
-     baseAcceleration = player.acceleration;
-     baseDeceleration = player.deceleration;
-     baseShield = player.numOfShield;
         AddSkills();
     }
 
@@ -82,9 +74,15 @@ public class SkillTree : MonoBehaviour, iSaveData
 
             player.skillPoints -= skill.skillCost;
             skill.isUnlocked = true;
-            ApplySkills(skill);
+            ApplySkills();
             Debug.Log("Unlocked Skill: " + skill.skillName);
             Debug.Log("Remainging SKill Points: " + player.skillPoints);
+
+            //Keep the run's data current so the next scene load doesn't undo the purchase
+            if (saveDataHandler.instance != null)
+            {
+                saveDataHandler.instance.recordPlayerProgress();
+            }
 
             return;
         }
@@ -108,7 +106,7 @@ public class SkillTree : MonoBehaviour, iSaveData
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        player = FindAnyObjectByType<Player>();
+        player = Player.instance != null ? Player.instance : FindAnyObjectByType<Player>();
 
         if (player == null)
         {
@@ -119,17 +117,27 @@ public class SkillTree : MonoBehaviour, iSaveData
 
 
 
-    public void ApplySkills(Skill skill)
+    //Sums every unlocked skill and hands the totals to the player, which applies only the difference.
+    //Safe to call repeatedly: scene loads and save loads re-run this without stacking effects.
+    public void ApplySkills()
     {
         if (player == null)
         {
             Debug.LogError("player not found");
             return;
         }
-        player.numOfShield += skill.shieldEffect;
-        player.acceleration += skill.accelerationEffect;
-        player.deceleration += skill.decelerationEffect;
-        player.skillMaxSpeedBonus += skill.maxSpeedEffect;
+
+        float acceleration = 0f, deceleration = 0f, maxSpeed = 0f, shields = 0f;
+        foreach (Skill skill in skills)
+        {
+            if (!skill.isUnlocked) continue;
+            acceleration += skill.accelerationEffect;
+            deceleration += skill.decelerationEffect;
+            maxSpeed += skill.maxSpeedEffect;
+            shields += skill.shieldEffect;
+        }
+
+        player.ApplySkillTotals(acceleration, deceleration, maxSpeed, shields);
     }
 
 
@@ -141,7 +149,7 @@ public class SkillTree : MonoBehaviour, iSaveData
             skillBranch = 1,
             skillCost = 1.0,
             shieldEffect = 1,
-            accelerationEffect = -player.acceleration * 0.35f
+            accelerationEffect = -player.BaseAcceleration * 0.35f
         });
 
         skills.Add(new Skill
@@ -150,8 +158,8 @@ public class SkillTree : MonoBehaviour, iSaveData
             skillBranch = 1,
             skillCost = 1.0,
             shieldEffect = 1,
-            accelerationEffect = -player.acceleration * 0.325f,
-            decelerationEffect = player.deceleration * 0.45f
+            accelerationEffect = -player.BaseAcceleration * 0.325f,
+            decelerationEffect = player.BaseDeceleration * 0.45f
         });
 
         skills.Add(new Skill
@@ -160,7 +168,7 @@ public class SkillTree : MonoBehaviour, iSaveData
             skillBranch = 1,
             skillCost = 1.0,
             shieldEffect = 1,
-            maxSpeedEffect = -player.maxSpeed * 0.1f
+            maxSpeedEffect = -player.baseMaxSpeed * 0.1f
         });
 
         skills.Add(new Skill
@@ -168,7 +176,7 @@ public class SkillTree : MonoBehaviour, iSaveData
             skillName = "Speed 1\nCost: 1\nAcceleration+",
             skillBranch = 2,
             skillCost = 1.0,
-            accelerationEffect = player.acceleration * 0.10f
+            accelerationEffect = player.BaseAcceleration * 0.10f
         });
 
         skills.Add(new Skill
@@ -176,8 +184,8 @@ public class SkillTree : MonoBehaviour, iSaveData
             skillName = "Speed 2\nCost: 1\nTop Speed+\nDeceleration-",
             skillBranch = 2,
             skillCost = 1.0,
-            maxSpeedEffect = player.maxSpeed * 0.5f,
-            decelerationEffect = -player.deceleration * 0.25f
+            maxSpeedEffect = player.baseMaxSpeed * 0.5f,
+            decelerationEffect = -player.BaseDeceleration * 0.25f
         });
 
         skills.Add(new Skill
@@ -185,9 +193,9 @@ public class SkillTree : MonoBehaviour, iSaveData
             skillName = "Speed 3\nCost: 1\nTop Speed+\nAcceleration+\nDeceleration-",
             skillBranch = 2,
             skillCost = 1.0,
-            maxSpeedEffect = player.maxSpeed * 0.5f,
-            accelerationEffect = player.acceleration * 0.5f,
-            decelerationEffect = -player.deceleration * 0.25f
+            maxSpeedEffect = player.baseMaxSpeed * 0.5f,
+            accelerationEffect = player.BaseAcceleration * 0.5f,
+            decelerationEffect = -player.BaseDeceleration * 0.25f
         });
 
         skills.Add(new Skill
@@ -195,7 +203,7 @@ public class SkillTree : MonoBehaviour, iSaveData
             skillName = "Control 1\n Deceleration+",
             skillBranch = 3,
             skillCost = 1.0,
-            decelerationEffect = player.deceleration * 0.35f
+            decelerationEffect = player.BaseDeceleration * 0.35f
         });
 
         skills.Add(new Skill
@@ -203,7 +211,7 @@ public class SkillTree : MonoBehaviour, iSaveData
             skillName = "Control 2\nCost: 1\nDeceleration+",
             skillBranch = 3,
             skillCost = 1.0,
-            decelerationEffect = player.deceleration * 0.35f
+            decelerationEffect = player.BaseDeceleration * 0.35f
         });
 
         skills.Add(new Skill
@@ -211,7 +219,7 @@ public class SkillTree : MonoBehaviour, iSaveData
             skillName = "Control 3\nCost: 1\nDeceleration+",
             skillBranch = 3,
             skillCost = 1.0,
-            decelerationEffect = player.deceleration * 0.35f
+            decelerationEffect = player.BaseDeceleration * 0.35f
         });
     }
     //save unlocked skills to save data
@@ -233,11 +241,8 @@ public class SkillTree : MonoBehaviour, iSaveData
         for (int i = 0; i < skills.Count; i++)
         {
             skills[i].isUnlocked = data.unlockedSkills != null && data.unlockedSkills.Contains(i);
-            if (skills[i].isUnlocked)
-            {
-                ApplySkills(skills[i]);
-            }
         }
+        ApplySkills();
     }
 
 }

@@ -9,6 +9,7 @@ public class EnemyHealth : MonoBehaviour
     public int maxHealth => CombatSettings.Instance.GetMaxHealth(enemyType);
     public int CurrentHealth => health;
     public bool HasBeenHit { get; private set; } //health bars stay hidden until this is true
+    public bool IsMinion { get; private set; } //spawned by a Summoner or the Boss; gives reduced XP
     internal enemyResetHandler RoomReset { get; set; }
 
     [Header("Enemy Sound Effects")]
@@ -50,6 +51,8 @@ public class EnemyHealth : MonoBehaviour
             return;
         }
 
+        GrantKillXp();
+
         // Plays sound when enemy dies
         if (audioHandler.Instance != null && deathSound != null)
         {
@@ -65,6 +68,26 @@ public class EnemyHealth : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    //Called by Summoners and the Boss on enemies they spawn
+    public void MarkAsMinion()
+    {
+        IsMinion = true;
+    }
+
+    //Kill XP goes to the player when this enemy dies from damage (not when an exploding enemy blows itself up)
+    void GrantKillXp()
+    {
+        if (Player.instance == null) return;
+
+        CombatSettings settings = CombatSettings.Instance;
+        double xp = settings.GetKillXp(enemyType);
+        if (IsMinion)
+        {
+            xp *= settings.minionXpMultiplier;
+        }
+        Player.instance.AddXp(xp);
     }
 
     internal void applyRoomState(Vector2 startPosition, bool alive, bool checkpointReload) {

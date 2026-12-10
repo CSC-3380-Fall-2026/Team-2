@@ -17,6 +17,7 @@ public class SaveData {
     public int difficulty;
 
     public double skillPoints = 0.0;
+    public double xp = 0.0;
 
     public List<SceneData> rooms = new List<SceneData>();
 

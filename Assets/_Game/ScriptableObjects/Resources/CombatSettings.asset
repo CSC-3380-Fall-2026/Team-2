@@ -20,6 +20,16 @@ MonoBehaviour:
   tankHealth: 200
   bossHealth: 750
   phaseBossHealth: 750
+  normalXp: 50
+  explodingXp: 50
+  rangedXp: 75
+  chargerXp: 75
+  summonerXp: 100
+  tankXp: 150
+  bossXp: 500
+  phaseBossXp: 500
+  xpPerSkillPoint: 100
+  minionXpMultiplier: 1
   speedThreshold: 20
   baseDamage: 50
   maxDamage: 250
