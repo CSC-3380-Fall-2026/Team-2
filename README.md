@@ -56,8 +56,10 @@ Overall, we recommend using the VS Code IDE to develop on the project. We choose
 
 #### 1. Install Git and Git LFS
 
-- **Windows:** Run the Git for Windows installer and leave **Git LFS** selected. Open **Git Bash** from the Start menu. see [Downloading Git for Windows](https://git-scm.com/install/windows)
-- **macOS:** Open **Terminal**. If Homebrew is installed, run `brew install git git-lfs`. You can also run `xcode-select --install` to install Git through Apple’s Command Line Tools, then install Git LFS separately. see [Git LFS downloads](https://git-lfs.com/) or [Git for macOS](https://git-scm.com/install/mac)
+- **Windows:** Run the Git for Windows installer and leave **Git LFS** selected. Open **Git Bash** from the Start menu.
+  see [Downloading Git for Windows](https://git-scm.com/install/windows)
+- **macOS:** Open **Terminal**. If Homebrew is installed, run `brew install git git-lfs`. You can also run `xcode-select --install` to install Git through Apple’s Command Line Tools, then install Git LFS separately.
+  see [Git LFS downloads](https://git-lfs.com/) or [Git for macOS](https://git-scm.com/install/mac)
 
 Verify the installation and enable Git LFS:
 
@@ -75,8 +77,9 @@ git lfs install
 
 #### 3. Install VS Code and Its Extensions
 
-1. Install **VS Code Stable**. On Windows, select **Add to PATH** in the installer if offered. On macOS, move VS Code into **Applications**, open it, press **Cmd+Shift+P**, and search for **Install `code` command in PATH**. Reopen your terminal afterward. see [VS Code downloads](https://code.visualstudio.com/Download) · [VS Code command-line setup](https://code.visualstudio.com/docs/configure/command-line)
-2. Install the listed extension versions from Git Bash or Terminal:
+1. Install **VS Code Stable**. On Windows, select **Add to PATH** in the installer if offered. On macOS, move VS Code into **Applications**, open it, press **Cmd+Shift+P**, and search for **Install `code` command in PATH**. Reopen your terminal afterward.
+  see [VS Code downloads](https://code.visualstudio.com/Download) & [VS Code command-line setup](https://code.visualstudio.com/docs/configure/command-line)
+3. Install the listed extension versions from Git Bash or Terminal:
 
    ```bash
    code --install-extension ms-dotnettools.vscode-dotnet-runtime@3.2.0
@@ -86,7 +89,8 @@ git lfs install
    code --list-extensions --show-versions
    ```
 
-3. After opening the project in Unity, open **Package Manager** and confirm **Visual Studio Editor** is installed. In Unity’s **Preferences → External Tools**, set **External Script Editor** to **Visual Studio Code**. Double-click any C# script in Unity to verify it opens in VS Code. see [Unity setup for VS Code](https://code.visualstudio.com/docs/other/unity)
+4. After opening the project in Unity, open **Package Manager** and confirm **Visual Studio Editor** is installed. In Unity’s **Preferences → External Tools**, set **External Script Editor** to **Visual Studio Code**. Double-click any C# script in Unity to verify it opens in VS Code.
+  see [Unity setup for VS Code](https://code.visualstudio.com/docs/other/unity)
 
 ## Commands for Running the Project from Code
 
@@ -106,9 +110,11 @@ After cloning, the project is in `~/Projects/rattom-phaser`. Select the folder c
 
 ### 2. Open the Source Project in Unity
 
-In **Unity Hub → Projects → Add project from disk**, select the `rattom-phaser` folder and open it with Unity Editor `6000.6.2f1`**. Wait for Unity to finish importing assets and compiling scripts. see [Open a project in Unity Hub](https://docs.unity.com/en-us/hub/project-manage)
+In **Unity Hub → Projects → Add project from disk**, select the `rattom-phaser` folder and open it with Unity Editor `6000.6.2f1`**. Wait for Unity to finish importing assets and compiling scripts. 
+  see [Open a project in Unity Hub](https://docs.unity.com/en-us/hub/project-manage)
 
-You can also open the source project from the terminal. These commands use Unity Hub’s default Editor installation paths. see [Unity Editor command-line guide](https://docs.unity.com/en-us/engine/6000.6/manual/unity-editor/command-line-arguments/run-unity)
+You can also open the source project from the terminal. These commands use Unity Hub’s default Editor installation paths. 
+  see [Unity Editor command-line guide](https://docs.unity.com/en-us/engine/6000.6/manual/unity-editor/command-line-arguments/run-unity)
 
 **Windows — Git Bash**
 
