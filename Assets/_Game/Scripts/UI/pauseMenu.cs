@@ -272,9 +272,18 @@ public class pauseMenu : MonoBehaviour {
         if (!Application.CanStreamedLevelBeLoaded(mainMenuScene)) {
             if (vicStatus != null) {
                 vicStatus.text = "Main Menu can not be found.";
+                }
+            return;
             }
-        return;
-        }
+
+        saveDataHandler save = saveDataHandler.instance;
+            if (save == null || !save.tryDeleteActive()) {
+                if (vicStatus != null) {
+                vicStatus.text = "Couldn't delete the current save. Try again.";
+                }
+            return;
+            }
+
         loadMainMenu();
     }
 
