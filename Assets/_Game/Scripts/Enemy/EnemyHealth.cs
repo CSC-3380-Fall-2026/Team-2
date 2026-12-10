@@ -11,9 +11,12 @@ public class EnemyHealth : MonoBehaviour
     public bool HasBeenHit { get; private set; } //health bars stay hidden until this is true
     internal enemyResetHandler RoomReset { get; set; }
 
+    [SerializeField] private GameObject piPickup;
+    
     [Header("Enemy Sound Effects")]
     public AudioClip hitSound;
     public AudioClip deathSound; // add sound
+    
 
     void Awake()
     {
@@ -56,6 +59,10 @@ public class EnemyHealth : MonoBehaviour
             audioHandler.Instance.playSfx(deathSound);
         }
 
+        if (piPickup != null) {
+            piPickup.SetActive(true);
+        }
+
         if (RoomReset != null)
         {
             RoomReset.RecordDeath(this);
@@ -74,6 +81,10 @@ public class EnemyHealth : MonoBehaviour
         
         if (restartFight) {
             boss.ClearSpawnedMinions();
+        }
+
+        if (piPickup != null) {
+            piPickup.SetActive(!alive);
         }
 
         if (!alive) {

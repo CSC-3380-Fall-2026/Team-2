@@ -188,6 +188,10 @@ public class saveDataHandler : MonoBehaviour {
         StartCoroutine(loadFileRoutine());
     }
     
+    //Deletes the selected save slot when requested.
+    internal bool tryDeleteActive() {
+        return !isLoading && saveHandler != null && saveHandler.tryDelete();
+    }
 
     //Saves the current data to the file, reports whether it was written.
     public bool saveFile() {

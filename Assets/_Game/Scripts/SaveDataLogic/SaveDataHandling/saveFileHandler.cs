@@ -66,4 +66,16 @@ public class saveFileHandler {
             }
         }
     }
+
+    //Deletes the savefile related to the current handler when requested.
+    public bool tryDelete() {
+        try {
+            File.Delete(fullPath);
+            return true;
+        }
+        catch (Exception e) {
+            Debug.LogError($"Couldn't delete requested save file '{fullPath}': {e.Message}");
+            return false;
+        }  
+    }
 }

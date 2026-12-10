@@ -32,6 +32,11 @@ public class pauseMenu : MonoBehaviour {
     private checkpointIdent activeCheckpoint;
     private SkillTreeOverlay skillTree;
 
+    [Header("Victory Menu")]
+    [SerializeField] private GameObject vicPanel;
+    [SerializeField] private TMP_Text vicStatus;
+    private bool vicOpen => vicPanel != null && vicPanel.activeSelf;
+
     //Preps the pause menu system for general use, includes error checks before init.
     private void Awake() {
         if (instance != null && instance != this) {
@@ -75,7 +80,7 @@ public class pauseMenu : MonoBehaviour {
     
     //Handles exiting the pause menu's with key presses, ESC closes the menu.
     private void Update() {
-        if (instance != this || returningToMenu || (Player.instance != null && Player.instance.isDead)) {
+        if (instance != this || returningToMenu || vicOpen || (Player.instance != null && Player.instance.isDead)) {
             return;
         }
 
@@ -131,7 +136,7 @@ public class pauseMenu : MonoBehaviour {
 
     //Main method for resuming the game, hides the pause menu and unfreezes gameplay.
     public void Resume() {
-        if (instance != this || !paused || returningToMenu) {
+        if (instance != this || !paused || returningToMenu || vicOpen) {
             return;
         }
 
@@ -228,7 +233,7 @@ public class pauseMenu : MonoBehaviour {
     //Method handles returning to the main menu scene "start menu" from whatever gameplay scene
     //the player is currently in, and cleans up gameplay objects to prevent duplicates.
     public void returnToMenu() {
-        if (instance != this || !paused || returningToMenu) {
+        if (instance != this || !paused || returningToMenu || vicOpen) {
             return;
         }
         if (!Application.CanStreamedLevelBeLoaded(mainMenuScene)) {
@@ -238,6 +243,44 @@ public class pauseMenu : MonoBehaviour {
             return;
         }
 
+        loadMainMenu();
+    }
+
+    //Freezes gameplay and opens the win screen
+    //when the player collects the pi.
+    internal bool tryWin() {
+        saveDataHandler save = saveDataHandler.instance;
+        if (instance != this || paused || returningToMenu || vicPanel == null || save == null || save.isLoading) {
+            return false;
+        }
+
+        hidePanels();
+        if(vicStatus != null) {
+            vicStatus.text = "";
+        }
+        pauseGameplay();
+        vicPanel.SetActive(true);
+        return true;
+    }
+
+    //Deletes the completed runs save before returning to the main menu.
+    public void returnAfterWin() {
+        if (instance != this || returningToMenu || !vicOpen) {
+            return;
+        }
+
+        if (!Application.CanStreamedLevelBeLoaded(mainMenuScene)) {
+            if (vicStatus != null) {
+                vicStatus.text = "Main Menu can not be found.";
+            }
+        return;
+        }
+        loadMainMenu();
+    }
+
+    //Clears all gameplay objects in scope and then returns
+    //to the main menu.
+    private void loadMainMenu() {
         returningToMenu = true;
         hidePanels();
         restoreGameplay();
@@ -248,6 +291,7 @@ public class pauseMenu : MonoBehaviour {
         removeGameplayObjects();
         SceneManager.LoadScene(mainMenuScene);
     }
+
 
     //Method reacts to the currently loaded scene, determines what scene is loaded and whether
     //to resume gameplay or destroy the pause menu instance.
@@ -295,6 +339,9 @@ public class pauseMenu : MonoBehaviour {
         }
         if (checkpointPanel != null) {
             checkpointPanel.SetActive(false);
+        }
+        if (vicPanel != null) {
+            vicPanel.SetActive(false);
         }
 
         checkpointOpen = false;
